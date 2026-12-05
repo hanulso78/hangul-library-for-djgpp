@@ -12,8 +12,8 @@ mode DOS, DPMI). All the assembly code of the original was rewritten in C. VGA
 and SVGA (VESA) are supported.
 
 <p>
-<img src="images/hlpro30-books.webp" alt="Hanla Pro 3.0 manuals and CD" width="520">
-<img src="images/hlpro30-box.webp" alt="Hanla Pro 3.0 package" width="250">
+<img src="images/hlpro30-books.webp" alt="Hanla Pro 3.0 manuals and CD" height="320">
+<img src="images/hlpro30-box.webp" alt="Hanla Pro 3.0 package" height="320">
 </p>
 
 *The original package: library reference, update notes, user's guide and the
