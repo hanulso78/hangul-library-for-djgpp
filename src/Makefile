@@ -66,4 +66,9 @@ port:
 fonts:
 	$(PYTHON) tools/mkfonts.py $(ORIG)/HLIB/FONTS fonts
 
-.PHONY: all clean port fonts
+# The Unicode table of hanout/code/c_utf8.c (from the Johab codec of Python)
+
+utf8tbl:
+	$(PYTHON) tools/mkutf8.py hanout/code/c_utftbl.c
+
+.PHONY: all clean port fonts utf8tbl

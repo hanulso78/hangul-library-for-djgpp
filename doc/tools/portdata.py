@@ -393,8 +393,8 @@ MOUSE = [
      "마우스 커서가 화면에 표시되어 있더라도, 한글 라이브 함수들로 출력할 "
      "때 마우스 커서에 관련된 어떠한 조치도 필요치 "),
     ("line", "⑩ 마우스 이벤트 핸들러의 인터럽트 처리 루틴을 설치한다.",
-     "⑩ 마우스 이벤트 핸들러를 마우스 구동기의 폴링(polling) 루틴에 "
-     "연결한다(DJGPP 판)."),
+     "⑩ 마우스 이벤트 핸들러의 인터럽트 처리 루틴(DJGPP 판에서는 DPMI "
+     "리얼 모드 콜백)을 설치한다."),
     ("repall", "hanmoux.lib", "libhanla.a "),
     ("cut", "1 클럭 틱의 근사적인 주파수값인 18.2는 터보 C의 헤더 time.h",
      "hanmeq.h에도 정의되어 있다.",
@@ -494,7 +494,7 @@ EDITS = {"out": OUT, "in": IN, "font": FONT, "mouse": MOUSE, "dev": DEV}
 DROP = {}
 
 _HOOK = """\
-DJGPP 판의 마우스 이벤트 핸들러는 인터럽트에 의해 호출되지 않는다. 한글 라이브는 글쇠 입력을 기다리거나 마우스 상태를 알아낼 때마다 마우스 구동기를 폴링(polling)해서 그 사이에 일어난 이벤트를 처리하고, 이 함수는 그 때 호출된다. 따라서 램상주 프로그램의 작성법에 따른 제약은 없지만, 한글 라이브 함수를 부르지 않고 오랫동안 기다리는 동안에는 호출되지 않는다. 자체적인 대기 루프에서는 hl_idle()을 호출해 준다."""
+DJGPP 판에서도 이 함수는 원래처럼 마우스 인터럽트 중에 호출될 수 있다. 마우스 구동기가 DPMI 리얼 모드 콜백을 거쳐 한글 라이브의 이벤트 핸들러를 부르기 때문이다. 그러므로 램상주 프로그램의 작성법에 따른 제약이 원래와 같이 적용된다. 다만 한글 라이브의 장치 구동 함수가 화면에 그리는 중이거나 마우스가 얼어 있을 때 일어난 이벤트는 큐에 보관되었다가 그 함수가 끝날 때, 다음 마우스 인터럽트 때, 또는 hl_idle()이 호출될 때 처리되므로, 이 함수가 주 프로그램 안에서 호출되기도 한다. _mouipolling을 true로 설정해서 폴링 방식으로 동작할 때에는 인터럽트 중에 호출되지 않는다."""
 
 NOTES = {
     "out": {
@@ -505,12 +505,12 @@ NOTES = {
         "hrestorecrtmode": "DJGPP 판은 한글 라이브를 초기화할 때 atexit 함수로 closehan을 등록한다. 따라서 프로그램이 main 함수에서 복귀하거나 exit 함수로 끝나면 텍스트 모드로 자동 복귀한다.",
         "기본 자료형": "DJGPP 판에서 int형은 32비트이다. word형은 원래대로 16비트이고, longword형은 32비트이다. 파일이나 버퍼에 저장되는 자료의 형식(예컨대 hgetimage의 머리 부분)은 원래의 16비트 형식 그대로이다.",
         "error_t": "ERR_BGINOTLINKED와 ERR_BGINOTFOUND는 BGI 방식에 쓰이던 것으로 DJGPP 판에서는 발생하지 않는다. 지원하지 않는 그래픽 모드(HANHGC, HANCGA, HANXMODE...)나 VESA BIOS가 없는 SVGA 모드로 초기화하면 ERR_NOTDETECTED가 된다.",
-        "__CPPARGS": "DJGPP에는 interrupt 함수형이 없으므로 위의 사용 예는 그대로 컴파일되지 않는다. 보호 모드에서 하드웨어 인터럽트를 가로채려면 DJGPP의 _go32_dpmi_get_protected_mode_interrupt_vector, _go32_dpmi_allocate_iret_wrapper, _go32_dpmi_set_protected_mode_interrupt_vector 등의 함수를 쓴다. __CPPARGS는 옛 소스와의 호환을 위해 남겨 둔 것이다.",
+        "__CPPARGS": "DJGPP에는 interrupt 함수형이 없으므로 위의 사용 예는 그대로 컴파일되지 않는다. 보호 모드에서 하드웨어 인터럽트를 가로채려면 DJGPP의 _go32_dpmi_get_protected_mode_interrupt_vector, _go32_dpmi_allocate_iret_wrapper, _go32_dpmi_set_protected_mode_interrupt_vector 등의 함수를 쓴다. 사용법은 DJGPP 판으로 옮긴 예제 ex_timer.c(타이머 인터럽트), hanterm.c, hanvt100.c, textterm.c(직렬 포트 인터럽트)를 참고한다. 인터럽트 처리 루틴이 쓰는 메모리는 _crt0_startup_flags에 _CRT0_FLAG_LOCK_MEMORY를 설정해서 잠가 둔다. __CPPARGS는 옛 소스와의 호환을 위해 남겨 둔 것이다.",
     },
     "mouse": {
-        "mou_init": "원래의 한글 라이브는 마우스 구동기에 이벤트 핸들러를 등록해서 마우스가 움직이거나 버튼이 눌릴 때마다 인터럽트 중에 마우스 커서를 그렸다. DJGPP 판은 마우스 구동기를 폴링(polling)한다. 한글 라이브는 글쇠 입력을 기다리거나 mou_get..., mou_is... 등으로 마우스 상태를 알아낼 때마다 마우스 구동기의 상태를 읽어서 이벤트를 만들고 마우스 커서를 옮긴다.\n그러므로 한글 라이브 함수를 부르지 않는 자체적인 대기 루프에서는 마우스 커서가 움직이지 않는다. 그럴 때에는 루프 안에서 hl_idle()을 호출해 준다.\n\n    while (!done) {\n        hl_idle();  ←  마우스 커서를 움직이고 이벤트를 처리한다.\n        ......\n    }",
-        "meq_init": "이벤트 큐도 마우스 구동기를 폴링해서 채워진다. 자세한 사항은 mou_init의 DJGPP 판 설명을 참고한다.",
-        "meq_getclock": "이벤트의 생성 시각은 이벤트가 일어난 순간이 아니라 한글 라이브가 마우스 구동기를 폴링해서 그 이벤트를 알아낸 시각이다.",
+        "mou_init": "DJGPP 판도 원래처럼 마우스 인터럽트 중에 마우스 커서를 그린다. 마우스 구동기에는 DPMI 리얼 모드 콜백을 이벤트 핸들러로 등록하고(마우스 함수 0Ch), 인터럽트 중에 페이지 폴트가 일어나지 않도록 프로그램의 모든 메모리를 잠근다. 이 때 _crt0_startup_flags에 _CRT0_FLAG_LOCK_MEMORY가 설정되므로 이후에 할당되는 메모리도 잠긴다.\n한글 라이브의 장치 구동 함수가 화면에 그리는 중에 일어난 이벤트는 큐에 보관되었다가 그 함수가 끝나면 처리된다. 따라서 한글 라이브 함수를 부르지 않는 자체적인 대기 루프에서도 마우스 커서는 저절로 움직인다.\nmou_init을 호출하기 전에 외부 변수 _mouipolling을 true로 설정하면 인터럽트를 쓰지 않고 마우스 구동기를 폴링(polling)한다. 리얼 모드 콜백을 할당할 수 없을 때에도 폴링 방식으로 동작한다. 이 때에는 한글 라이브가 글쇠 입력을 기다리거나 mou_get..., mou_is... 등으로 마우스 상태를 알아낼 때에만 마우스 커서가 움직이므로, 자체적인 대기 루프에서는 루프 안에서 hl_idle()을 호출해 준다.\n\n    _mouipolling = true;  ←  폴링 방식(DJGPP 판)\n    mou_init(MOU_ARROW);\n    ......\n    while (!done) {\n        hl_idle();  ←  마우스 커서를 움직이고 이벤트를 처리한다.\n        ......\n    }",
+        "meq_init": "이벤트 큐도 원래처럼 마우스 인터럽트 중에 채워진다. 자세한 사항은 mou_init의 DJGPP 판 설명을 참고한다.",
+        "meq_getclock": "한글 라이브가 화면에 그리는 중에 일어난 이벤트의 생성 시각은 그 출력이 끝나서 이벤트가 처리된 시각이다. 폴링 방식(_mouipolling)에서는 한글 라이브가 마우스 구동기를 폴링해서 그 이벤트를 알아낸 시각이다.",
         "_meqhookoverflow": _HOOK,
         "_mouhooklbtn": _HOOK,
         "_mouhookmove": _HOOK,

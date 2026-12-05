@@ -45,6 +45,8 @@ $CC -c -o "$RUN"/autopilot.o "$HERE"/autopilot.c || exit 1
 
 CONF=$RUN/pilot.conf
 sed '/^\[autoexec\]/,$d' "$DEVSYS"/dosbox/dosbox.conf > "$CONF"
+# SERIAL2=modem (for instance) gives COM2 the soft modem of DOSBox
+[ -n "$SERIAL2" ] && sed -i "s/^serial2=.*/serial2=$SERIAL2/" "$CONF"
 printf '[autoexec]\n@echo off\nmount c "%s"\nc:\ncall runall.bat\nexit\n' \
        "$(cygpath -w "$RUN")" >> "$CONF"
 

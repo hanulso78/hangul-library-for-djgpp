@@ -6976,7 +6976,7 @@ extern int _page;</pre>
 </div>
 <div class="sec port">
 <h4>DJGPP 판</h4>
-<p>DJGPP에는 interrupt 함수형이 없으므로 위의 사용 예는 그대로 컴파일되지 않는다. 보호 모드에서 하드웨어 인터럽트를 가로채려면 DJGPP의 _go32_dpmi_get_protected_mode_interrupt_vector, _go32_dpmi_allocate_iret_wrapper, _go32_dpmi_set_protected_mode_interrupt_vector 등의 함수를 쓴다. __CPPARGS는 옛 소스와의 호환을 위해 남겨 둔 것이다.</p>
+<p>DJGPP에는 interrupt 함수형이 없으므로 위의 사용 예는 그대로 컴파일되지 않는다. 보호 모드에서 하드웨어 인터럽트를 가로채려면 DJGPP의 _go32_dpmi_get_protected_mode_interrupt_vector, _go32_dpmi_allocate_iret_wrapper, _go32_dpmi_set_protected_mode_interrupt_vector 등의 함수를 쓴다. 사용법은 DJGPP 판으로 옮긴 예제 ex_timer.c(타이머 인터럽트), hanterm.c, hanvt100.c, textterm.c(직렬 포트 인터럽트)를 참고한다. 인터럽트 처리 루틴이 쓰는 메모리는 _crt0_startup_flags에 _CRT0_FLAG_LOCK_MEMORY를 설정해서 잠가 둔다. __CPPARGS는 옛 소스와의 호환을 위해 남겨 둔 것이다.</p>
 </div>
 </section>
 <section class="entry" id="DEFCHARSIZE">

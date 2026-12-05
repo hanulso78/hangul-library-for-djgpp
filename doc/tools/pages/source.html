@@ -57,8 +57,11 @@ patches.py   port.py가 적용하는 개별 소스 수정 사항
 skip.txt     변환하지 않고 새로 작성한 모듈의 목록
 mkfonts.py   원래의 글꼴 파일에서 내장 글꼴용 C 소스(src\fonts) 생성
 u2johab.py   UTF-8 소스를 조합형 코드로 변환
+mkutf8.py    UTF-8 변환 함수가 쓰는 기호·한자 표(hanout\code\c_utftbl.c) 생성
 autopilot.c  DOSBox에서 예제를 무인 실행하기 위한 자동 글쇠 입력 도구
-runpilot.sh  autopilot을 써서 예제들을 차례로 실행하는 스크립트</pre>
+runpilot.sh  autopilot을 써서 예제들을 차례로 실행하는 스크립트
+moutest.c    인터럽트 방식 마우스의 시험 프로그램(마우스 구동기의 호출을
+             타이머 인터럽트로 흉내 낸다)</pre>
 <ul>
 <li>원래의 소스에서 변환된 소스를 다시 생성하려면 make port를, 글꼴 소스를 다시 생성하려면 make fonts를 실행한다(파이썬 3 필요). 새로 작성한 모듈은 덮어쓰지 않는다.</li>
 <li>port.py로 변환된 모듈을 직접 수정했다면 make port를 실행할 때 그 수정이 사라지므로, 수정 사항을 patches.py에 넣어 두어야 한다.</li>

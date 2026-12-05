@@ -79,8 +79,11 @@ back to the 3-byte or 4-byte mode if the card has only one of them.
 - **Not supported**: CGA, Hercules (HGC), Mode X, the BGI modes (`hanbgi.h`,
   `initbgihan` ...), and driving SVGA chipsets without a VESA BIOS.
   Initializing such a mode fails with `ERR_NOTDETECTED`. The nine BGI
-  examples and the four examples with interrupt service routines
-  (`ex_timer`, `hanterm`, `hanvt100`, `textterm`) are not ported yet.
+  examples are not ported.
+- **Interrupt handlers**: there are no `interrupt` functions, `getvect` or
+  `setvect`; the examples with interrupt service routines (`ex_timer`: timer,
+  `hanterm`, `hanvt100`, `textterm`: serial port) install them with the
+  `_go32_dpmi_...` functions and lock their memory.
 - **Mouse**: as in the original, the cursor is moved by the mouse interrupt.
   The library gives the mouse driver a DPMI real mode callback (INT 33h
   function 0Ch) and locks the memory of the program. While a device driver
@@ -100,6 +103,26 @@ back to the 3-byte or 4-byte mode if the card has only one of them.
   address` (build with `-g`).
 - The device drivers always clip to the screen.
 
+## UTF-8 (added in this port)
+
+The library works in Johab. `hanutf8.h` converts strings between Johab and
+UTF-8, so programs can read and write UTF-8 text files:
+
+```c
+#include "hanutf8.h"
+
+size_t code_hantoutf8(byte *dest, const byte *src, size_t destsize);
+size_t code_utf8tohan(byte *dest, const byte *src, size_t destsize);
+long   code_hantoucs(byte c1, byte c2);      /* one character -> Unicode */
+int    code_ucstohan(long ucs, byte *dest);  /* Unicode -> 1 or 2 bytes  */
+```
+
+All 11,172 Hangul syllables and the Hangul letters are converted by
+calculation, the KS C 5601 symbols and Hanja through a table generated from
+Python's `johab` codec (`tools/mkutf8.py`). `code_utf8tohan` skips a BOM and
+joins decomposed Hangul (U+1100..U+11FF); characters with no Johab code become
+`?`. See `demo/ex_utf8.c`.
+
 ## Source layout (`src/`)
 
 - `handev/` — the new device layer: `devplan.c` (16-color planar),
@@ -111,14 +134,14 @@ back to the 3-byte or 4-byte mode if the card has only one of them.
   converted mechanically by `tools/port.py`. Rewritten by hand:
   `hanout/sys/hlinit.c` (mode setting), `hlpal.c`, `hsetbank.c`, `puterr.c`,
   `hanout/attr/fontattr.c` (character attributes), `hanout/getch/bioskey.c`,
-  `hanmou/moui/moui.c`, `hanmou/mou/mevnhand.c`
+  `hanmou/moui/moui.c`, `hanmou/mou/mevnhand.c`; new: `hanout/code/c_utf8.c`
 - `fonts/` — built-in fonts as C arrays, generated from the font files by
   `tools/mkfonts.py`
 - `include/hlcompat.h` — 16-bit keywords such as `far` and Turbo C functions
   mapped to DJGPP
 - `tools/` — conversion scripts (`port.py`, `patches.py`, `skip.txt`), font
-  generation, and the unattended DOSBox test tools (`autopilot.c`,
-  `runpilot.sh`, `moutest.c`)
+  generation (`mkfonts.py`), the UTF-8 table (`mkutf8.py`), and the
+  unattended DOSBox test tools (`autopilot.c`, `runpilot.sh`, `moutest.c`)
 
 `make port` and `make fonts` regenerate the converted sources and the fonts
 from the original distribution; they need the complete original `HLPRO30`
@@ -137,10 +160,17 @@ Tested in DOSBox 0.74 (svga_s3, CWSDPMI):
 - `moutest` feeds mouse events through the driver's callback from the timer
   interrupt while the program draws without calling `hl_idle()`, and checks
   that the cursor follows and leaves no trace.
+- `ex_timer` updates its status line from the timer interrupt; `hanterm` and
+  `hanvt100` talk to the soft modem of DOSBox (`serial2=modem`) through the
+  serial port interrupt (`ATZ` / `OK`).
+- The UTF-8 functions give the same result as Python's `johab` codec for
+  every Johab code; `ex_utf8` writes and reads back a UTF-8 file in DOSBox.
 
 Not tested: real hardware, a real mouse, 1280x1024 modes, the 24-bit
-(3-byte) True-Color mode on screen (DOSBox has none), and the deeper features
-of each example that the automatic keys do not reach.
+(3-byte) True-Color mode on screen (DOSBox has none), a real modem or serial
+line, `textterm` running (it reads the keyboard with `conio`, which the
+automatic keys do not reach; it only builds), and the deeper features of each
+example that the automatic keys do not reach.
 
 ## Copyright
 

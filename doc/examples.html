@@ -62,11 +62,19 @@ C:\HLPRO\DEMO\BIN&gt;ex_clrsc</pre></li>
 
 <h2 id="list">예제의 종류</h2>
 <ul>
-<li>원래의 예제 중에서 BGI를 쓰는 예제와 인터럽트 서비스 루틴을 쓰는 예제(ex_timer, hanterm, hanvt100, textterm)는 DJGPP 판으로 옮기지 않았다. 나머지 예제들은 소스를 거의 고치지 않고 그대로 동작한다.</li>
+<li>원래의 예제 중에서 BGI를 쓰는 예제는 DJGPP 판으로 옮기지 않았다. 나머지 예제들은 소스를 거의 고치지 않고 그대로 동작한다.</li>
+<li>인터럽트 서비스 루틴을 쓰는 예제는 인터럽트를 설치하는 부분을 DJGPP의 _go32_dpmi_... 함수로 바꾸고, 프로그램의 메모리를 잠그도록 고쳤다.
+<pre class="code">ex_timer.c  타이머 인터럽트 중에 창에 시각을 출력하는 예제
+hanterm.c   간이 한글 단말기 에뮬레이터(직렬 포트 인터럽트, COM2)
+hanvt100.c  간이 한글 VT-100 단말기 에뮬레이터(모뎀 자동 검출)
+textterm.c  간이 텍스트 단말기 에뮬레이터(한글 라이브를 쓰지 않음)</pre>
+DOSBox에서 단말기 예제를 시험하려면 dosbox.conf의 [serial] 절에 serial2=modem처럼 가상 모뎀을 지정한다.</li>
 <li>DJGPP 판에서 새로 추가된 예제는 다음과 같다.
 <pre class="code">hltest.c    여러 그래픽 모드에서 각종 출력 기능을 시험하는 자체 점검 프로그램
 svgatest.c  VESA BIOS의 SVGA 모드 설정을 시험하는 프로그램
-hlbench.c   문자 출력, 스크롤 등의 속도를 재는 프로그램</pre></li>
+hlbench.c   문자 출력, 스크롤 등의 속도를 재는 프로그램
+ex_utf8.c   UTF-8 텍스트 파일을 쓰고 읽어서 출력하는 예제</pre></li>
+<li>ex_timer.c, hlbench.c, ex_utf8.c는 UTF-8로 작성한 원본(.u8)을 src\tools\u2johab.py로 조합형으로 변환한 것이다.</li>
 </ul>
 
 <h2 id="debug">디버깅 정보</h2>
