@@ -1,0 +1,427 @@
+﻿찾아보기 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 찾아보기
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+┌───────────┐ 
+│  찾아보기 │ 
+└───────────┘ 
+
+(ㄱ~ㅎ)
+기본 자료형                      257
+기존 BGI 함수                    569
+사용자 정의 한글 자판의 설정       407
+좌표 변환 함수                     3
+출력창 기반의 글꼴 등록 함수       725
+출력창 기반의 문자 출력 함수       721
+출력창 기반의 속성 설정 함수       723
+출력창 기반의 좌표 변환 함수       726
+출력창 기반의 질의 함수           729
+출력창 기반의 커서 이동 함수       731
+출력창 기반의 행간·자간 설정 함수  732
+출력창 기반의 화면 조작 함수       733
+표준 ASCII 코드                   489
+한글 색인 코드                    492
+확장 글쇠 코드                    495
+
+(...)
+...CURSOR                      501
+...ERROR                       248
+...font_t                         563
+
+(A)
+_allowcanceldelline                 411
+_allowfirstdelline                   412
+_allowinitialcall                    413
+_allowmistyping                    414
+_allowmodesetting                  221
+alpha2han                        273
+ALT...COLOR                    239
+
+(B)
+BGI                             573
+_blockheight                      223
+
+(C)
+change...font                     519
+changehan                        761
+_charkind                        416
+charkind_t                        507
+_checkfontsize                     543
+checkhanjakey                     274
+checkhankey                      275
+_checknumpicture                  224
+_clearblank                       225
+_clearblankline                    226
+closehan                         764
+codeidx_t                         262
+codekind_t                        263
+CODE_...                       241
+code_cnvt...                       7
+code_cnvthanja                      9
+code_freehanjalist                   18
+code_get                          10
+code_gethanjalist                   12
+code_gethanjatbl                    16
+code_ishanja                       19
+code_set                          20
+code_setcurhanja                   22
+code_sethanjatbl                    24
+code_t                           260
+_confirm                         417
+__CPPARGS                      243
+_cursordelaytime                   419
+cursor_t                          508
+_cuttail                          420
+_CW                            741
+
+(D)
+DEF...FONT                     553
+DEFAULTCOLOR                  503
+DEFAULTCURSOR                 504
+DEFCHARSIZE                    244
+DEFCODE                       246
+_defwin                          742
+DEFWIN                         751
+
+(E)
+_enable...key                     421
+_endcursor                       422
+eputch                            26
+_eputch                           27
+eputs...                          28
+error_t                           264
+
+(F)
+_filltailblankzero                   227
+_finalkey                         423
+_fixinputmode                     424
+FNT...                          554
+_fontindex...                     545
+FSG...                          558
+_FW                            743
+
+(G)
+get...font                        521
+getkey                           276
+getxch                           278
+getxkey                          280
+
+(H)
+H...                            249
+haddattrxf                         30
+haddfontxf                         32
+hallowautoscroll                    34
+_hangulmode                      425
+_hanjamode                       427
+_hanmode                        228
+han_t                            266
+hbackscroll...                     35
+hchecknumpicture                  37
+hclearkeybuf                      282
+hclrscr...                         39
+HCOLOR                          41
+hget...                           42
+hgetallrgbpalette                    43
+hgetbank                          45
+hgetbankseg                       46
+hgetbkcolor                        49
+hgetbkcolor24                      50
+hgetCCW                         51
+hgetch                           283
+hgetch...                        297
+hgetcharspace                      52
+hgetcolor                          53
+hgetcolor24                        55
+hgetcursormode                   298
+hgetdata                         299
+hgetimage                         56
+hgetline                          306
+hgetlinespace                      58
+hgetln                           308
+hgetlongline                      311
+hgetls                           320
+hgetmax...                        59
+hgetmaxcolor                      62
+hgetmaxcolor24                    64
+hgetnumdata                      313
+hgetp...                          65
+hgetpalette                        66
+hgetpixel                          67
+hgetrgbpalette                      68
+hgets                            322
+hgettext                           71
+hgettinypadsize                    324
+hgettpadln                        326
+hgetusertemplate                  329
+hgetxch                          330
+hgoto...                          73
+hgrapherrormsg                    74
+hgraphresult                       75
+hhline                            77
+hicolor...                         78
+hicolor..._t                       267
+himagesize                        80
+HINFO...                        560
+hkbhit                           332
+hlastcurwindow                    734
+hlastwindow                       82
+hnormattr                         83
+_hookclosehan                    779
+_hookgetxkey                     428
+_hookhangulmodetoggle             429
+_hookhanjabox                    431
+_hookhanjamodetoggle              437
+_hookhgetdata                     439
+_hookhgetline                     443
+_hookhgetln                      448
+_hookhgetls                       452
+_hookhgetnumdata                 453
+_hookhgets                       457
+_hookhtinypad                     460
+_hookhwaitkey                    462
+_hookinsertmodetoggle              463
+_hookmistyping                    465
+_hooknocode                      229
+_hookputch                       745
+_hookscroll                       748
+_hooktemplate                     467
+_hookxfmt                        231
+hpause                           334
+hprintf...                         84
+hprintxf...                        86
+hputch                            93
+_hputch                           95
+hputimage                         97
+hputnumdata                       99
+hputpixel                         104
+hputs...                         105
+hputsprite                        108
+hputtext                          118
+hrectangle                        120
+hremovecursor                    335
+hresetallrgbpalette                  121
+hresetpalette                      122
+hresetpalette                      180
+hrestartcursor                     336
+hrestorecrtmode                   123
+hscanf                           337
+hscroll...                        125
+hset...                          127
+hsetallcolormap                    130
+hsetallrgbpalette                   133
+hsetbank                         136
+hsetbkcolor                       140
+hsetbkcolor24                     142
+hsetbufcursor                     338
+hsetcharspace                     143
+hsetclip                          144
+hsetclipwin...                     146
+hsetcolor                         149
+hsetcolor24                       152
+hsetcolormap                      154
+hsetcurclipwin                     156
+hsetcursorbuf                     341
+hsetcursormode                   342
+hsetcurwindow                    735
+hsetenlarge                       158
+hsetgraphmode                    159
+hsethan...board                   344
+hsethanjakey                      346
+hsethankey                       348
+hsetlinespace                      160
+hsetoutputmode                   161
+hsetpalette                        165
+hsetputch                        167
+hsetrgbpalette                     169
+hsettabsize                       172
+hsettextjustify                     173
+hsettinypad                       351
+hsetundercursor                   353
+hsetusertemplate                   354
+hsetvcoord                        174
+hsetwindow...                    736
+hsetwindowspalette                 176
+hsolidbar...                      178
+hstrnumtopic                      356
+htempcurwindow                   740
+htempwindow...                  181
+htextsize                         183
+htinypad                         358
+hvline                           186
+hwaitkey                         361
+hwhere...                        187
+hwindow...                      188
+
+(I)
+_index2code                      469
+inithan                           765
+inithanlib                         190
+_insertmode                      472
+is...                            202
+isclip                            204
+_isgraphmode                     233
+ishan...board                     362
+ishangul...                       363
+_islinefeednewline                  234
+issplitmode                       364
+_isstdmode                       235
+isvcoord                          205
+iswhat                           365
+IS_...                           505
+
+(K)
+_key                            473
+keypressed                       367
+key_t                            509
+
+(L)
+_lastkey                          475
+_lastp                            477
+_lastxkey                         478
+_leftmark                         479
+line_...                          368
+line_calcurp                       379
+line_get...                       383
+line_getstr                        384
+line_iscombi                      380
+line_isend                        381
+line_isinfield                      382
+line_putstr                        386
+line_setcurp                       387
+line_setpxy0                      389
+line_setstr                        390
+line_str...                        392
+LINK_...                        768
+load...font...                    523
+loadhanjafont...                   529
+
+(M)
+_markbkcolor                     480
+_markcolor                       481
+_max...font                      549
+_maxstore...font                  551
+_meqdblclickthres                  699
+_meqhookoverflow                 700
+_meqlen                         703
+_meqmaxoverflowcnt               704
+_meqoverflowcnt                   705
+_meqstore...btnmovevn             706
+meq_close                        584
+meq_clrallevn                     583
+meq_findevn                      585
+meq_findnextevn                   587
+meq_genevn                      589
+meq_get...                       591
+meq_getbtnstat                    594
+meq_getclock                     596
+meq_getcurevn                    597
+meq_getevn                       598
+meq_getevnnum                   605
+meq_getlwrlimit                   606
+meq_getmsec                     607
+meq_gettime                      608
+meq_getuprlimit                   609
+meq_have...                     610
+meq_init                         613
+meq_is...                        619
+meq_isactive                      628
+meq_isempty                      629
+meq_isoverflowed                  630
+meq_popevn                      638
+meq_scanevn                      631
+meq_skipevn                      634
+meq_skiptoevn                    636
+_moudetectbios                    708
+_moudisablebios                   709
+_mouforceinit                     710
+_mouhooklbtn                     711
+_mouhookmove                    713
+_mouhookrbtn                     715
+_moumaxhidarea                   717
+_mouswapbtn                     718
+mou_BGIentry                     575
+mou_BGIexit                      578
+mou_changecursor                 640
+mou_changeshape                  642
+mou_close                        644
+mou_clrevn                       645
+mou_entry                        206
+mou_evnwait                      646
+mou_exit                         210
+mou_freeze                       647
+mou_get...                       648
+mou_getbtnnum                   650
+mou_getbtnstat                    651
+mou_getver                       653
+mou_gotoxy                      654
+mou_have...                     655
+mou_hide                        657
+mou_init                         659
+mou_is...                        676
+mou_isactive                      680
+mou_isdisplayed                   681
+mou_isfrozen                      682
+mou_ishidarea                     683
+mou_isinhidarea                   684
+mou_ismelted                     685
+mou_isshown                     686
+mou_linkcursor                    687
+mou_melt                        690
+mou_moveto                      691
+mou_removehidarea                692
+mou_sethidarea...                 693
+mou_setwindow...                 695
+mou_show                        697
+
+(N)
+_noctrlcode                       236
+_numdataleftjustify                 482
+
+(P)
+_page                            237
+_passwordmask                    483
+_pathtodriver                      579
+pause                            395
+printerr                          211
+puterr                           212
+
+(R)
+register...font                    534
+release...font                     531
+releasehanjafont                   533
+restore...font                     539
+_restoreline                       484
+rgbpalette_t                       269
+_rightmark                       485
+
+(S)
+SELECT_...                      775
+shiftstatus                        396
+shiftstatus_t                       510
+_showcursor                      486
+store...font                      541
+str...                           398
+
+(T)
+T...                            252
+TBC                             213
+TC                              214
+tpadinfo_t                        512
+_tpadkey                         487
+tpadkey_t                         514
+truebkcolor                       215
+truecolor                         217
+
+(U)
+ungetxch                         401
+ungetxkey                        403
+
+(W)
+W...                            254
+WCOLOR                        219
+wincoord_t                       753
+window_t                         755
+
+(X)
+xkey_...                         404
+xkey_t                           515

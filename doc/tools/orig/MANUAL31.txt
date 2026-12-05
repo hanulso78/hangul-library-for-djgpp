@@ -1,0 +1,879 @@
+﻿글꼴 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 글꼴 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+
+
+
+ 글꼴 라이브러리
+ Font Library
+
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제1장 함수
+
+
+change...font
+═════════════════════════════════════════════════
+
+         기능
+적재되어 있는 다른 글꼴로 변경 등록한다.
+
+         문법
+실제 함수
+int changeauxfont(int id);
+int changeegrfont(int id);
+int changeengfont(int id);
+int changehanfont(int id);
+int changehgrfont(int id);
+int changekssfont(int id);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+현재의 글꼴을 적재되어 있는 다른 글꼴로 변경 등록한다. 이 때 변경
+될 글꼴은 load...font... 함수로 적재된 것이라야 한다. 매개 변수 
+id는 load...font... 함수에 사용자가 지정했던 글꼴 식별 번호이다. 
+change...font로 변경되는 글꼴 종류는 각각 다음 표와 같다. 여기서 
+글꼴의 형식이나 크기에는 상관없음에 유의한다.
+┌─────────────────┬─────────────────────┐ 
+│  글꼴 변경 함수 │  변경되는 글꼴 종류 │ 
+├─────────────────┼─────────────────────┤ 
+│  changeauxfont  │  영문 보조 글꼴     │ 
+│  changeegrfont  │  영문 그래픽 글꼴   │ 
+│  changeengfont  │  영문 글꼴          │ 
+│  changehanfont  │  한글 글꼴          │ 
+│  changehgrfont  │  한글 그래픽 글꼴   │ 
+│  changekssfont  │  KS 특수 문자 글꼴  │ 
+└─────────────────┴─────────────────────┘ 
+
+         반환
+성공적으로 글꼴이 변경되면 NOERROR를 반환한다. 만약 id가 적재되어 
+있지 않은 글꼴의 식별 번호라면 ERROR를 반환한다.
+
+   관련 함수
+load...font..., release...font
+
+     사용 예
+    loadhanfont(1, "han10md1.fnt", HINFO10X4X4);
+    loadhanfont(2, "han8md1.fnt", HINFO8X4X4);
+    ......
+    switch (c) {
+    case ALT_1:
+        changehanfont(1);
+        break;
+    case ALT_2:
+        changehanfont(2);
+        break;
+        ......
+    }
+    hputs("한글 라이브");
+get...font
+═════════════════════════════════════════════════
+
+         기능
+현재 등록되어 있는 글꼴을 알아낸다.
+
+         문법
+실제 함수
+auxfont_t getauxfont(void);
+egrfont_t getegrfont(void);
+engfont_t getengfont(void);
+hanfont_t gethanfont(void);
+hgrfont_t gethgrfont(void);
+kssfont_t getkssfont(void);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+현재 등록되어 있는 글꼴이 무엇인지 알아낸다. get...font의 반환값
+은 각종 글꼴 매크로 상수와 비교하거나 해당 ...font_t형 변수에 대
+입하거나 할 수 있다. 각종 글꼴에 대응하는 글꼴 질의 함수는 다음 
+표와 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.
+┌─────────────────┬─────────────────┬─────────────────────┐ 
+│  글꼴 질의 함수 │  반환값 자료형  │  반환하는 글꼴 종류 │ 
+├─────────────────┼─────────────────┼─────────────────────┤ 
+│  getauxfont     │  auxfont_t      │  영문 보조 글꼴     │ 
+│  getegrfont     │  egrfont_t      │  영문 그래픽 글꼴   │ 
+│  getengfont     │  engfont_t      │  영문 글꼴          │ 
+│  gethanfont     │  hanfont_t      │  한글 글꼴          │ 
+│  gethgrfont     │  hgrfont_t      │  한글 그래픽 글꼴   │ 
+│  getkssfont     │  kssfont_t      │  KS 특수 문자 글꼴  │ 
+└─────────────────┴─────────────────┴─────────────────────┘ 
+
+         반환
+현재 등록되어 있는 글꼴을 반환한다. 이 반환값은 글꼴 매크로 상수
+와 비교하거나 해당 ...font_t형 변수에 대입하거나 할 수 있다.
+
+   관련 함수
+load...font..., register...font, restore...font, store...font
+
+   관련 상수
+FNT..., FSG...
+
+ 관련 자료형
+...font_t
+
+         주의
+다른 함수와 달리 gethanfont는 loadhanfont 함수에 의해 적재된 글꼴
+을 인식하지 못한다. 구체적으로 말해서 현재 한글 표준 글꼴이 
+loadhanfont 함수에 의해 적재되었다면 gethanfont는 NULL을 반환한
+다. loadhanfont 함수에 의해 적재된 한글 표준 글꼴을 알아낼 수 있
+는 명시적인 방법은 없다.
+만약 글꼴이 load...font... 함수에 의해 적재되었다면, 당연히 
+get...font 함수에 의해 반환된 값은 글꼴 매크로 상수와 비교될 수 
+없다.
+
+     사용 예
+    if (c == ' ')
+        if (gethanfont() == FNT16_HAN10MD1)
+            registerhanfont(HAN8GD1);
+        else registerhanfont(FNT16_HAN10MD1);
+
+위의 예는 c가 ' '일 때 한글 표준 글꼴을 명조체에서 고딕체로 또는 
+고딕체에서 명조체로 서로 전환(toggle)한다.
+
+    hanfont_t hanfont;
+
+    hanfont = gethanfont();
+    registerhanfont(FNT16_HAN8GD1);
+    hputs("한글 고딕체");
+    registerhanfont(hanfont);
+
+위의 예는 임시로 한글 글꼴을 고딕체로 지정하여 문자열을 출력한 후
+에 다시 글꼴을 원상 복귀시켜 놓는다. 이전의 글꼴은 변수 hanfont에 
+대피되어 있다가 registerhanfont(hanfont)에 의해 다시 복귀된다. 다
+만 이러한 용도로는 store...font와 restore...font 함수를 쓰는 것이 
+더욱 간결하고 편리하므로 참고한다.
+load...font...
+═════════════════════════════════════════════════
+
+         기능
+외부 글꼴 파일을 적재하여 등록한다.
+
+         문법
+실제 함수
+int loadauxfont(int id, char *engfont);
+int loadegrfont(int id, char *egrfont);
+int loadengfont(int id, char *engfont);
+int loadhanfont(int id, char *hanfont, haninfo_t *hinfo);
+int loadhgrfont(int id, char *hgrfont);
+int loadkssfont(int id, char *egrfont);
+
+int loadauxfont24(int id, char *auxfont);
+int loadegrfont24(int id, char *egrfont);
+int loadengfont24(int id, char *engfont);
+int loadhanfont24(int id, char *hanfont, haninfo_t *hinfo);
+int loadhgrfont24(int id, char *hgrfont);
+int loadkssfont24(int id, char *kssfont);
+
+int loadengfontseg(int id, char *engfont);
+int loadhanfontseg(int id, char *hanfont);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+외부 글꼴 파일을 적재(load)하여 등록한다. 이 함수에 의해 등록되는 
+글꼴은 모두 외부 적재 글꼴이며 register...font 함수로 등록되는 내
+장 글꼴과 구별된다. 등록된 글꼴은 각종 문자 출력 함수로 즉시 출력 
+가능하다. 적재할 수 있는 글꼴을 분류하면 다음과 같다.
+┌───────┬─────────────────────────────────┐ 
+│  형식 │  표준 글꼴(보조 및 그래픽 포함) │ 
+│       │  글꼴 세그먼트                  │ 
+├───────┼─────────────────────────────────┤ 
+│  크기 │  16 크기(8× 16 및 16× 16)       │ 
+│       │  24 크기(12× 24 및 24× 24)      │ 
+├───────┼─────────────────────────────────┤ 
+│  종류 │  한글, 한글 그래픽,             │ 
+│       │  영문, 영문 보조, 영문 그래픽   │ 
+│       │  KS 특수 문자                   │ 
+└───────┴─────────────────────────────────┘ 
+
+각종 글꼴에 대응하는 글꼴 적재 함수는 다음 표와 같다. 여기서 다른 
+함수들과 달리 load...font... 함수는 글꼴 종류뿐만 아니라 글꼴 형
+식과 크기에 따라서도 달라짐에 유의한다.
+┌─────────────────┬─────────────────────┬───────────────┬─────────────────────┐ 
+│  글꼴 적재 함수 │  글꼴 형식 및 종류  │  글꼴 크기    │  글꼴 파일          │ 
+├─────────────────┼─────────────────────┼───────────────┼─────────────────────┤ 
+│  loadauxfont    │  영문 보조 글꼴     │  반각  8× 16  │  engaux?.fnt        │ 
+│  loadegrfont    │  영문 그래픽 글꼴   │  반각  8× 16  │  egr?.fnt           │ 
+│  loadengfont    │  영문 표준 글꼴     │  반각  8× 16  │  eng???.fnt         │ 
+│  loadhanfont    │  한글 표준 글꼴     │  전각 16× 16  │  han?????.fnt       │ 
+│  loadhgrfont    │  한글 그래픽 글꼴   │  전각 16× 16  │  hgr?.fnt, ispc.fnt │ 
+│  loadkssfont    │  KS 특수 문자 글꼴  │  전각 16× 16  │  kss?.fnt, iks.fnt  │ 
+├─────────────────┼─────────────────────┼───────────────┼─────────────────────┤ 
+│  loadauxfont24  │  영문 보조 글꼴     │  반각 12× 24  │  engaux?.f24        │ 
+│  loadegrfont24  │  영문 그래픽 글꼴   │  반각 12× 24  │  미제공             │ 
+│  loadengfont24  │  영문 표준 글꼴     │  반각 12× 24  │  미제공             │ 
+│  loadhanfont24  │  한글 표준 글꼴     │  전각 24× 24  │  han?????.f24       │ 
+│  loadhgrfont24  │  한글 그래픽 글꼴   │  전각 24× 24  │  ispc.f24           │ 
+│  loadkssfont24  │  KS 특수 문자 글꼴  │  전각 24× 24  │  iks.f24            │ 
+├─────────────────┼─────────────────────┼───────────────┼─────────────────────┤ 
+│  loadhanfontseg │  한글 글꼴 세그먼트 │  반각 16× 16  │  hg??16.fsg         │ 
+│                 │                     │  전각 24× 24  │  hg??24.fsg         │ 
+├─────────────────┼─────────────────────┼───────────────┼─────────────────────┤ 
+│  loadengfontseg │  영문 글꼴 세그먼트 │  반각  8× 16  │  en??16.fsg         │ 
+│                 │                     │  전각 12× 24  │  en??24.fsg         │ 
+└─────────────────┴─────────────────────┴───────────────┴─────────────────────┘ 
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+외부 글꼴 파일로부터 적재된 각종 글꼴을 구별하기 위하여, 새로운 
+글꼴을 적재할 때마다 글꼴 종류별로 고유한 식별 번호(ID number) 
+id를 매개 변수로 지정해야 한다. 이 식별 번호는 차후에 글꼴을 변경
+하거나 글꼴을 해제하고자 할 때 쓰인다. 식별 번호의 값은 사용자가 
+임의로 정할 수 있는데, 다만 그 식별 번호의 범위는 외부 변수 
+_max...font의 값에 의해 제한된다.
+외부 글꼴 파일의 명칭은 매개 변수 ...font에 문자열로 지정한
+다. 이 때 파일명은 경로(path)를 포함할 수도 있으며, 경로가 생략되
+면 현재 디렉토리에서 파일을 찾는다. 확장자(extension)는 생략할 수 
+없다.
+특별히 한글 표준 글꼴의 경우 글꼴 파일명과 동시에 글꼴 구조 
+정보를 지정해 주어야 한다. 이는 글꼴 파일 내에 글꼴 구조에 대한 
+정보가 내장되어 있지 않기 때문이다. 글꼴 구조 정보는 매개 변수 
+hinfo에 매크로 상수로 지정하는데, 지정할 수 있는 매크로 상수와 해
+당 글꼴 구조는 다음 표와 같다. 여기서 글꼴 크기는 상관없음에 유의
+한다.
+┌───────────────┬───────┬───────┬───────┐ 
+│  매크로 상수  │  초성 │  중성 │  종성 │ 
+├───────────────┼───────┼───────┼───────┤ 
+│  HINFO10X4X4  │  10벌 │  4벌  │  4벌  │ 
+│  HINFO8X4X4   │  8벌  │  4벌  │  4벌  │ 
+│  HINFO7X2X3   │  7벌  │  2벌  │  3벌  │ 
+│  HINFO7X2X2   │  7벌  │  2벌  │  2벌  │ 
+│  HINFO5X2X2   │  5벌  │  2벌  │  2벌  │ 
+│  HINFO4X1X2   │  4벌  │  1벌  │  2벌  │ 
+│  HINFO2X1X3   │  2벌  │  1벌  │  3벌  │ 
+│  HINFO2X1X2   │  2벌  │  1벌  │  2벌  │ 
+│  HINFO1X1X3   │  1벌  │  1벌  │  3벌  │ 
+│  HINFO1X2X1   │  1벌  │  2벌  │  1벌  │ 
+└───────────────┴───────┴───────┴───────┘ 
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+각 함수별로, 즉 하나의 함수에 대하여, 일단 새로운 글꼴이 등록되면 
+이전의 글꼴은 비활성화된다. 즉, 이전의 글꼴이 새로운 글꼴로 대치
+(변경)된다. 그렇다고 이전의 글꼴이 메모리에서까지 완전히 사라지는 
+것은 아니므로 차후에 얼마든지 다시 재등록할 수 있다. 
+load...font...에 의해 적재된 글꼴은 release...font 함수에 의해 해
+제될 때까지는 메모리에 그대로 존재한다.
+이 때 글꼴을 재등록(글꼴 변경)을 하고 싶으면 load...font...가 
+아니라 change...font에 의하여 행해야 한다. 내장 글꼴의 경우 
+register...font가 등록과 변경을 같이 행하지만, 외부 적재 글꼴의 
+경우에 적재 및 등록은 load...font...로, 변경은 change...font로, 
+해제는 release...font로 행하도록 각기 용도가 분리되어 있다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+글꼴은 그 형식, 크기 및 종류에 상관없이 언제든지 적재할 수 있다. 
+다만 각 글꼴 종류별로 가장 최근에 적재된 글꼴은 동일한 글꼴 형식
+과 크기를 가져야 하며, hsetoutputmode와 hsetputch 함수에 의해서 
+설정된 글꼴의 형식 및 크기와 동일해야 함에 유의한다. 그렇지 않으
+면 화면에 글꼴이 깨져서 출력된다.
+예를 들어 hsetoutputmode와 hsetputch 함수에 의해서 24 크기의 
+글꼴 세그먼트가 설정되어 있다면(또는 설정할 예정이면), 글꼴 종류
+별로 가장 최근에 적재된 글꼴은 load...fontseg 함수로 적재된 24 크
+기의 글꼴이어야 한다.
+
+    load...fontseg(0, ......);  ←  24 크기의 글꼴
+    ......
+    hsetoutputmode(OVERWRITE24);  ←  적재하기 전에 설정해도 됨
+    hsetputch(PUTCH24_FSG);
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+load...font... 함수는 외부 글꼴 파일을 적재하기 전에 그 파일의 바
+이트 크기가 해당 글꼴의 전체 바이트 크기와 일치하는지 검사한다. 
+만약 이러한 검사를 수행하지 않도록 하려면 외부 변수 
+_checkfontsize를 false로 설정하면 된다.
+
+         반환
+외부 글꼴 파일을 성공적으로 적재했을 경우 NOERROR를 반환한다. 그
+렇지 않으면 상황에 따라 다음과 같은 값을 반환한다.
+
+ERR_NOTFOUND   글꼴 파일을 찾을 수 없다.
+ERR_OUTOFMEM   글꼴 파일을 적재하는 데 필요한 메모리가 부족하다.
+ERR_OUTOFRANGE id의 값이 제한 범위를 벗어났거나 해제되어 있지 않
+은 id를 지정했다.
+ERR_READERROR  글꼴 파일을 읽는 도중에 오류가 발생했다.
+ERR_WRONGSIZE  글꼴 파일의 바이트 크기가 틀리다.
+
+   관련 함수
+change...font, eputs...(출력), get...font, hprintf...(출력), 
+hputs...(출력), hsetoutputmode(출력), hsetputch(출력), 
+loadhanjafont..., register...font, release...font, 
+releasehanjafont, restore...font, store...font
+
+   관련 변수
+_checkfontsize, _max...font
+
+   관련 상수
+HINFO...
+
+ 관련 자료형
+...font_t, error_t(출력)
+
+         주의
+글꼴은 그 형식, 크기 및 종류에 상관없이 언제든지 적재할 수 있다. 
+다만 각 글꼴 종류별로 가장 최근에 적재된 글꼴은 동일한 글꼴 형식
+과 크기를 가져야 하며, hsetoutputmode와 hsetputch 함수에 의해서 
+설정된 글꼴의 형식 및 크기와 동일해야 한다.
+식별 번호 id는 글꼴 종류별로 고유해야 한다. 각 함수별로 고유
+한 게 아니다.
+사용자는 load...font... 함수를 호출할 때 그 반환값인 
+ERR_NOTFOUND, ERR_READERROR, ERR_WRONGSIZE와 ERR_OUTOFMEM을 반드
+시 검사해 주어야 한다. 이는 입출력 및 메모리 할당 오류들이기 때문
+이다.
+영문 보조 글꼴을 비활성화시키기 위해서는 registerauxfont 함수
+에 NULL을 지정해야 한다. 이 때 다음 번 영문 출력 직전까지는 반드
+시 영문 표준 글꼴이 적재 또는 등록되어 있어야 함에 유의한다.
+최초의 사용자 동적 메모리 할당이 있기 이전에 필요한 글꼴 종류
+별로 load...font... 함수를 한 번씩 호출해 주는 것이 좋다. 그렇지 
+않으면 그 함수 내부에서 동적으로 할당하는 메모리로 인해서 힙
+(heap) 영역이 단편화되는(fragmented)되어 ...coreleft 함수의 반환
+값이 남은 메모리의 총량을 반영하지 못하는 일이 생긴다.
+
+     사용 예
+    result = loadhanfont(1, "han8gd1.fnt", HINFO8X4X4);
+    if (result < NOERROR) ......
+
+외부 글꼴 파일 han8gd1.fnt를 현재 디렉토리에서 찾아서 메모리에 적
+재하고 16 크기의 한글 표준 글꼴로 등록한다. han8gd1.fnt는 내장 글
+꼴 FNT16_HAN8GD1(초성 8벌 복선 고딕체 1)에 상당한다.
+
+    result = loadengfont(1, "engmd1.fnt");
+    if (result < NOERROR) ......
+
+이 예는 외부 글꼴 파일 engmd1.fnt를 적재하고 16 크기의 영문 표준 
+글꼴로 등록한다. engmd1.fnt는 내장 글꼴 FNT16_ENGMD1(복선 명조체 
+1)에 상당한다.
+
+    result = loadauxfont(1, "engaux5.fnt");
+    if (result < NOERROR) ......
+
+외부 글꼴 파일 engaux5.fnt를 적재하고 16 크기의 영문 보조 글꼴로 
+등록한다. engaux5.fnt는 내장 글꼴 FNT16_ENGAUX5(이탤릭체)에 상당
+한다. 이후부터 ASCII 코드 0x21～0x7e 범위의 문자들은 이탤릭체로 
+출력된다.
+그 외 범위의 문자들은 이미 등록되어 있는 영문 표준 글꼴(0x7f
+이하) 또는 영문 그래픽 글꼴(0x80 이상)로 출력된다. 만약 영문 표준 
+글꼴이나 그래픽 글꼴이 등록되어 있지 않으면 공백으로 출력된다.
+
+    registerauxfont(NULL);
+
+위의 예는 영문 보조 글꼴을 비활성화시킨다. 이 때 다음 번 영문 출
+력 직전까지는 반드시 영문 표준 글꼴이 적재 또는 등록되어 있어야 
+함에 유의한다.
+
+    loadhanfontseg(0, "hgmj24.fsg");
+    loadengfontseg(0, "enmj24.fsg");
+    ......
+    hsetoutputmode(OVERWRITE24);  ←  적재하기 전에 설정해도 됨
+    hsetputch(PUTCH24_FSG);
+
+외부 글꼴 파일 hgmj24.fsg와 enmj24.fsg를 적재하고 24 크기의 한글 
+및 영문 글꼴 세그먼트로 등록한다. 각 글꼴 파일은 내장 글꼴 
+FSG24_HGMJ(명조체)와 FSG24_ENMJ(명조체)에 상당한다. 글꼴의 형식과 
+크기가 바뀌었으므로 hsetoutputmode와 hsetputch 함수를 호출하여 
+24 크기의 글꼴 세그먼트로 설정하였음에 유의한다.
+
+    loadhanfont24(0, "han7md1.f24", HINFO7X2X3);
+    loadauxfont24(0, "engaux1.f24");  ←  보조 글꼴만 적재
+    ......
+    hsetoutputmode(OVERWRITE24);  ←  적재하기 전에 설정해도 됨
+    hsetputch(PUTCH24);
+
+외부 글꼴 파일 han7md1.f24와 engaux1.f24를 적재하고 24 크기의 한
+글 표준 및 영문 보조 글꼴로 등록한다. 각 글꼴 파일은 내장 글꼴 
+FNT24_HAN7MD1과 FNT24_ENGAUX1에 상당한다. 글꼴의 형식과 크기가 바
+뀌었으므로 hsetoutputmode와 hsetputch 함수를 호출하여 24 크기의 
+표준 글꼴로 설정하였음에 유의한다.
+loadhanjafont...
+═════════════════════════════════════════════════
+
+         기능
+한자 글꼴 파일을 적재하여 등록한다.
+
+         문법
+실제 함수
+int loadhanjafont(char *hanjafont);
+int loadhanjafont24(char *hanjafont);
+int loadhanjafontseg(char *hanjafont);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+한자 글꼴 파일을 적재(load)하여 등록한다. 한자 글꼴은 외부 적재만 
+가능하며 그 크기상 실행 파일에 내장시키는 것은 불가능하다. 또한 
+다른 load...font... 함수와 달리 한자 글꼴은 한 번에 하나의 글꼴만
+을 등록할 수 있으므로 별도의 식별 번호를 부여받지 않는다. 다음 표
+는 각 함수에 대응하는 한자 글꼴의 형식, 크기 및 제공되는 파일을 
+나타낸다.
+┌───────────────────┬─────────────────┬───────────────┬─────────────┐ 
+│  글꼴 적재 함수   │  글꼴 형식      │  글꼴 크기    │  글꼴 파일  │ 
+├───────────────────┼─────────────────┼───────────────┼─────────────┤ 
+│  loadhanjafont    │  표준 글꼴      │  전각 16× 16  │  hanja.fnt  │ 
+├───────────────────┼─────────────────┼───────────────┼─────────────┤ 
+│  loadhanjafont24  │  표준 글꼴      │  전각 24× 24  │  hanja.f24  │ 
+├───────────────────┼─────────────────┼───────────────┼─────────────┤ 
+│  loadhanjafontseg │  글꼴 세그먼트  │  전각 16× 16  │  hjmj16.fsg │ 
+│                   │                 │  전각 24× 24  │  hjmj24.fsg │ 
+└───────────────────┴─────────────────┴───────────────┴─────────────┘ 
+
+글꼴 파일명은 매개 변수 hanjafont에 문자열로 지정한다. 이 때 파일
+명은 경로(path)를 포함할 수도 있으며, 경로가 생략되면 현재 디렉토
+리에서 파일을 찾는다. 확장자(extension)는 생략할 수 없다.
+loadhanjafont... 함수는 외부 글꼴 파일을 적재하기 전에 그 파
+일의 바이트 크기가 해당 글꼴의 전체 바이트 크기와 일치하는지 검사
+한다. 만약 이러한 검사를 수행하지 않도록 하려면 외부 변수 
+_checkfontsize를 false로 설정하면 된다.
+한자 글꼴 파일은 KS 또는 KSSM 코드에 규정된 4888자의 한자 
+글꼴로 구성된다.
+
+         반환
+한자 글꼴 파일을 성공적으로 적재했을 경우 NOERROR를 반환한다. 그
+렇지 않으면 상황에 따라 다음과 같은 값을 반환한다.
+
+ERR_NOTFOUND  글꼴 파일을 찾을 수 없다.
+ERR_WRONGSIZE 글꼴 파일의 바이트 크기가 틀리다.
+
+   관련 함수
+hsetoutputmode(출력), hsetputch(출력), load...font..., 
+register...font, releasehanjafont
+
+   관련 변수
+_checkfontsize
+
+ 관련 자료형
+error_t(출력)
+
+         주의
+적재된 글꼴 형식과 크기는 hsetoutputmode와 hsetputch 함수에 의
+해서 설정된 글꼴의 형식 및 크기와 동일해야 한다.
+사용자는 loadhanjafont... 함수를 호출할 때 ERR_NOTFOUND, 
+ERR_WRONGSIZE를 반드시 검사해 주어야 한다. 이는 입출력 및 메모리 
+할당 오류이기 때문이다.
+
+     사용 예
+    result = loadhanjafont("hanja.fnt");
+    if (result < NOERROR) ......
+
+16 크기의 한자 글꼴 파일 hanja.fnt를 현재 디렉토리에서 적재하여 
+등록시킨다. 이후부터 각종 문자·문자열 출력 함수로 한자를 출력할 
+수 있다.
+release...font
+═════════════════════════════════════════════════
+
+         기능
+적재되어 있는 글꼴을 메모리에서 해제한다.
+
+         문법
+실제 함수
+void releaseauxfont(int id);
+void releaseegrfont(int id);
+void releaseengfont(int id);
+void releasehanfont(int id);
+void releasehgrfont(int id);
+void releasekssfont(int id);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+적재되어 있는 글꼴을 메모리에서 해제한다. 이 때 해제될 글꼴은 
+load...font... 함수로 적재된 것이라야 하며, 또한 반드시 비활성화
+되어 있는 글꼴, 즉 사용중이 아닌 글꼴이어야만 한다. 매개 변수 id
+는 load...font... 함수에 사용자가 지정했던 글꼴 식별 번호이다. 
+release...font로 해제되는 글꼴 종류는 각각 다음 표와 같다. 여기서 
+글꼴의 형식이나 크기에는 상관없음에 유의한다.
+┌─────────────────┬─────────────────────┐ 
+│  글꼴 해제 함수 │  해제되는 글꼴 종류 │ 
+├─────────────────┼─────────────────────┤ 
+│  releaseauxfont │  영문 보조 글꼴     │ 
+│  releaseegrfont │  영문 그래픽 글꼴   │ 
+│  releaseengfont │  영문 글꼴          │ 
+│  releasehanfont │  한글 글꼴          │ 
+│  releasehgrfont │  한글 그래픽 글꼴   │ 
+│  releasekssfont │  KS 특수 문자 글꼴  │ 
+└─────────────────┴─────────────────────┘ 
+
+만약 id가 적재되어 있는 글꼴의 식별 번호가 아니거나 id가 제한 범
+위를 벗어나면 release...font는 아무 일도 하지 않는다.
+
+   관련 함수
+change...font, load...font...
+
+         주의
+현재 등록되어 있는(사용중인) 글꼴을 해제하면 절대로 안 된다. 만약 
+등록되어 있는 글꼴을 해제하면 화면에 의도하지 않은 결과가 출력될 
+수 있다.
+
+     사용 예
+    releasehanfont(id);
+
+메모리에 적재되어 있던 식별 번호 id의 한글 글꼴을 해제한다. 결과
+적으로 여유 메모리(free memory)가 해제된 만큼 증가한다.
+
+    for (id = 0; id < _maxhanfont; id++)
+        releasehanfont(id);
+
+위의 예는 적재되어 있던 모든 한글 글꼴을 해제한다. 모든 한글 글꼴
+이 해제되기 때문에 프로그램이 종료될 때까지 단 한 번도 한글을 출
+력할 일이 없을 경우에만 행해야 한다.
+releasehanjafont
+═════════════════════════════════════════════════
+
+         기능
+적재되어 있는 한자 글꼴을 출력하기 위한 메모리를 해제한다.
+
+         문법
+실제 함수
+void releasehanjafont(void);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+적재되어 있는 한자 글꼴을 출력하기 위한 메모리를 해제한다. 이전에 
+loadhanjafont... 함수로 한자 글꼴을 적재한 적이 없으면 아무 일도 
+하지 않는다.
+
+         주의
+한자 글꼴 자체는 메모리에 적재되지 않는다. 따라서 
+releasehanjafont 함수는 한자 글꼴을 출력하는 데 필요해서 내부적으
+로 할당되었던 각종 버퍼 메모리들을 해제할 뿐이다.
+한자 글꼴 출력을 위하여 loadhanjafont... 함수가 내부적으로 할
+당하는 메모리는 소량이므로 굳이 해제할 필요는 없으나, 만약 메모리 
+단편(fragmentation) 등의 문제가 발생할 경우에는 해제할 필요가 있
+다. 아예 메모리 단편 문제가 원천적으로 생기지 않도록 하려면, 라이
+브러리 초기화 이후에 사용자의 메모리를 아무것도 할당하지 않은 상
+태에서 loadhanjafont... 함수를 호출하면 된다.
+
+   관련 함수
+load...font..., loadhanjafont...
+register...font
+═════════════════════════════════════════════════
+
+         기능
+각종 글꼴을 등록한다.
+
+         문법
+실제 함수
+void registerauxfont(auxfont_t auxfont);
+void registeregrfont(egrfont_t egrfont);
+void registerengfont(engfont_t engfont);
+void registerhanfont(hanfont_t hanfont);
+void registerhgrfont(hgrfont_t hgrfont);
+void registerkssfont(kssfont_t kssfont);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+각종 글꼴을 등록한다. 여기서 등록이란 글꼴을 새로 등록하거나 또는 
+이미 등록되어 있는 것을 다른 글꼴로 변경함을 일컫는다. 이 함수에 
+의해 등록되는 글꼴은 모두 내장 글꼴이며 이는 load...font... 함수
+로 등록되는 외부 적재 글꼴과 구별된다. 등록된 글꼴은 각종 문자 출
+력 함수로 즉시 출력 가능하다.
+register...font 함수로 등록할 수 있는 글꼴을 분류하면 다음 표
+와 같다.
+┌───────┬─────────────────────────────────┐ 
+│  형식 │  표준 글꼴(보조 및 그래픽 포함) │ 
+│       │  글꼴 세그먼트                  │ 
+├───────┼─────────────────────────────────┤ 
+│  크기 │  16 크기(8× 16 및 16× 16)       │ 
+│       │  24 크기(12× 24 및 24× 24)      │ 
+├───────┼─────────────────────────────────┤ 
+│  종류 │  한글, 한글 그래픽,             │ 
+│       │  영문, 영문 보조, 영문 그래픽   │ 
+│       │  KS 특수 문자                   │ 
+└───────┴─────────────────────────────────┘ 
+
+각종 글꼴에 대응하는 글꼴 등록 함수는 다음 표와 같다. 여기서 글꼴
+의 형식이나 크기에는 상관없음에 유의한다.
+┌───────────────────┬─────────────────────┐ 
+│  글꼴 등록 함수   │  등록되는 글꼴 종류 │ 
+├───────────────────┼─────────────────────┤ 
+│  registerauxfont  │  영문 보조 글꼴     │ 
+│  registeregrfont  │  영문 그래픽 글꼴   │ 
+│  registerengfont  │  영문 글꼴          │ 
+│  registerhanfont  │  한글 글꼴          │ 
+│  registerhgrfont  │  한글 그래픽 글꼴   │ 
+│  registerkssfont  │  KS 특수 문자 글꼴  │ 
+└───────────────────┴─────────────────────┘ 
+
+각 함수에 지정할 수 있는 글꼴은 종류별로 다음 표와 같다. 표에서 
+매크로 상수의 정확한 명칭은 FNT...와 FSG...의 설명을 참고한다.
+┌─────────────────────┬───────────────────────────────────────┐ 
+│  글꼴 형식 및 종류  │  글꼴 매크로 상수                     │ 
+├─────────────────────┼───────────────────────────────────────┤ 
+│  한글 표준 글꼴     │  FNT16_HAN..., FNT24_HAN...           │ 
+│  영문 표준 글꼴     │  FNT16_ENG..., 24 크기 미제공         │ 
+│  한글 그래픽 글꼴   │  FNT16_HGR..., FNT16_ISPC, FNT24_ISPC │ 
+│  영문 그래픽 글꼴   │  FNT16_EGR..., 24 크기 미제공         │ 
+│  영문 보조 글꼴     │  FNT16_ENGAUX..., FNT24_ENGAUX...     │ 
+│  KS 특수 문자 글꼴  │  FNT16_KSS..., FNT16_IKS, FNT24_IKS   │ 
+├─────────────────────┼───────────────────────────────────────┤ 
+│  한글 글꼴 세그먼트 │  FSG16_HG..., FSG24_HG...             │ 
+│  영문 글꼴 세그먼트 │  FSG16_EN..., FSG24_EN...             │ 
+└─────────────────────┴───────────────────────────────────────┘ 
+
+하나의 함수에 대하여 일단 새로운 글꼴이 등록되면 이전의 글꼴은 비
+활성화된다. 즉, 이전의 글꼴이 새로운 글꼴로 대치(변경)된다. 그렇다
+고 이전의 글꼴이 메모리에서까지 완전히 사라지는 것은 아니므로 차
+후에 얼마든지 다시 재등록할 수 있다. 여기서 비활성화는 메모리에서
+의 해제를 뜻하지 않음에 유의한다.  외부 적재 글꼴과 달리 구조적으
+로 내장 글꼴은 메모리에서 해제할 수 없다.
+이는 register...font에 의해 단 한 번이라도 등록이 된 글꼴은 
+링커에 의해 자동적으로 실행 파일 내에 내장(linked-in)되기 때문이
+다. 그래서 그런 글꼴을 내장 글꼴(linked-in font)이라고 부른다. 예
+를 들어 프로그램 전체에 걸쳐 register...font로 10개의 글꼴을 등
+록했다면 그 10개의 글꼴 전부가 실행 파일 내에 내장된다. 이처럼 사
+용하는 글꼴이 지나치게 많아서 실행 파일 내에 전부 내장시키는 것이 
+바람직하지 않을 때에는 load...font... 함수를 써서 외부 파일로부터 
+필요한 때에 적재하는 방법을 쓴다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+글꼴은 그 형식, 크기 및 종류에 상관없이 언제든지 등록할 수 있다. 
+다만 각 글꼴 종류별로 가장 최근에 등록된 글꼴은 동일한 글꼴 형식
+과 크기를 가져야 하며, hsetoutputmode와 hsetputch 함수에 의해서 
+설정된 글꼴의 형식 및 크기와 동일해야 함에 유의한다. 그렇지 않으
+면 화면에 글꼴이 깨져서 출력된다.
+예를 들어 hsetoutputmode와 hsetputch 함수에 의해서 24 크기의 
+글꼴 세그먼트가 설정되어 있다면(또는 설정할 예정이면), 글꼴 종류
+별로 가장 최근에 등록된 글꼴 역시 24 크기이어야 한다.
+
+    register...font(FSG24_...);  ←  24 크기의 글꼴
+    ......
+    hsetoutputmode(OVERWRITE24);  ←  등록하기 전에 설정해도 됨
+    hsetputch(PUTCH24_FSG);
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+글꼴명으로 NULL을 지정하면 해당 글꼴을 비활성화시킨다. 주로 영문 
+보조 글꼴을 비활성화시키고자 할 때 쓴다.
+
+   관련 함수
+get...font, eputs...(출력), hprintf...(출력), hputs...(출력), 
+hsetoutputmode(출력), hsetputch(출력), inithan(초기화), 
+inithanlib(출력), load...font..., loadhanjafont..., 
+restore...font, store...font
+
+   관련 상수
+DEF...FONT, FNT..., FSG...
+
+ 관련 자료형
+...font_t
+
+         주의
+inithanlib이나 inithan 함수로 한글 라이브를 초기화했을 때 한글 글
+꼴과 영문 글꼴은 초기화와 동시에 등록이 된다(물론 글꼴명으로 NULL
+을 쓰지 않았을 경우). 그 외의 글꼴, 예컨대 한글 그래픽 글꼴은 자동
+으로 등록되거나 하지 않는다. 따라서 그런 글꼴을 쓰고 싶으면 사용 
+이전에 명시적으로 register...font나 load...font... 함수를 써서 등
+록 또는 적재해 주어야만 한다. 만약, 예를 들어 한글 그래픽 글꼴을 
+등록 또는 적재하지 않는 상태에서 한글 그래픽 문자를 출력하려 하
+면, 화면에 의도하지 않는 결과가 출력된다.
+
+     사용 예
+    registerhanfont(FNT16_HAN8GD1);
+    registerhgrfont(FNT16_HGR1);
+
+한글 글꼴은 16 크기의 표준 글꼴인 FNT16_HAN8GD1(초성 8벌 복선 고
+딕체 1)으로, 한글 그래픽 글꼴은 16 크기의 FNT16_HGR1로 지정한다. 
+한글 그래픽 글꼴은 모든 한글 출력 함수로 출력할 수 있다.
+
+    registerengfont(FNT16_ENGMD1);
+    registeregrfont(FNT16_EGR1);
+
+영문 글꼴은 16 크기의 표준 글꼴인 FNT16_ENGMD1(복선 명조체 1)으
+로, 영문 그래픽 글꼴은 16 크기의 FNT16_EGR1로 지정한다. 영문 그래
+픽 글꼴은 eputs... 함수로 출력할 수 있다.
+
+    registerauxfont(FNT16_ENGAUX5);
+
+영문 보조 글꼴을 FNT16_ENGAUX5(이탤릭체)로 지정한다. 이후부터 
+ASCII 코드 0x21～0x7e 범위의 문자들은 이탤릭체로 출력된다. 그 
+외 범위의 문자들은 이미 등록되어 있는 영문 표준 글꼴(0x7f이하) 또
+는 영문 그래픽 글꼴(0x80 이상)로 출력된다. 만약 영문 표준 글꼴이
+나 그래픽 글꼴이 등록되어 있지 않으면 공백으로 출력된다.
+
+    registerauxfont(NULL);
+
+영문 보조 글꼴을 비활성화시킨다. 이후부터 영문은 영문 표준 글꼴로 
+출력된다. 이 때 다음 번 영문 출력 직전까지는 반드시 영문 표준 글
+꼴이 적재 또는 등록되어 있어야 함에 유의한다.
+
+    registerkssfont(FNT16_KSS1);
+
+KS 특수 문자 글꼴을 등록시킨다.
+
+    registerhanfont(FSG24_HGMJ);
+    registerengfont(FSG24_ENMJ);
+    ......
+    hsetoutputmode(OVERWRITE24);  ←  등록하기 전에 설정해도 됨
+    hsetputch(PUTCH24_FSG);
+
+내장 글꼴 FSG24_HGMJ(명조체)와 FSG24_ENMJ(명조체)를 등록하고 24 
+크기의 한글 및 영문 글꼴 세그먼트로 등록한다. 글꼴의 형식과 크기
+가 바뀌었으므로 hsetoutputmode와 hsetputch 함수를 호출하여 24 크
+기의 글꼴 세그먼트로 설정하였음에 유의한다.
+
+    registerhanfont(FNT24_HAN7MD1);
+    registerauxfont(FNT24_ENGAUX1);  ←  보조 글꼴만 등록
+    ......
+    hsetoutputmode(OVERWRITE24);  ←  등록하기 전에 설정해도 됨
+    hsetputch(PUTCH24);
+
+내장 글꼴 FNT24_HAN7MD1과 FNT24_ENGAUX1을 등록하고 24 크기의 한
+글 표준 및 영문 보조 글꼴로 등록한다. 글꼴의 형식과 크기가 바뀌었
+으므로 hsetoutputmode와 hsetputch 함수를 호출하여 24 크기의 표준 
+글꼴로 설정하였음에 유의한다.
+restore...font
+═════════════════════════════════════════════════
+
+         기능
+대피된 글꼴 정보를 복구한다.
+
+         문법
+실제 함수
+int restoreauxfont(void);
+int restoreegrfont(void);
+int restoreengfont(void);
+int restorehanfont(void);
+int restorehgrfont(void);
+int restorekssfont(void);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+store...font 함수에 의해 마지막으로 대피됐던 글꼴 정보를 하나를 
+복구한다. 글꼴 정보가 대피, 복구되는 영역은 스택(stack)과 동일한 
+LIFO(Last In First Out)의 자료 구조를 가진다. 따라서 가장 늦게 
+대피된 글꼴 정보가 가장 먼저 복구된다.
+각각의 restore...font에 대응되는 글꼴 종류 및 store...font 함
+수는 다음과 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의
+한다.
+┌─────────────────┬─────────────────┬─────────────────────┐ 
+│  글꼴 복구 함수 │  글꼴 대피 함수 │  글 꼴  종 류       │ 
+├─────────────────┼─────────────────┼─────────────────────┤ 
+│  restoreauxfont │  storeauxfont   │  영문 보조 글꼴     │ 
+│  restoreegrfont │  storeegrfont   │  영문 그래픽 글꼴   │ 
+│  restoreengfont │  storeengfont   │  영문 글꼴          │ 
+│  restorehanfont │  storehanfont   │  한글 글꼴          │ 
+│  restorehgrfont │  storehgrfont   │  한글 그래픽 글꼴   │ 
+│  restorekssfont │  storekssfont   │  KS 특수 문자 글꼴  │ 
+└─────────────────┴─────────────────┴─────────────────────┘ 
+
+         반환
+글꼴 정보가 성공적으로 복구되면 NOERROR를 반환한다. 만약 복구할 
+글꼴 정보가 하나도 없으면, 즉 스택이 비어 있으면 ERR_TOPOFSTACK을 
+반환한다.
+
+   관련 함수
+get...font, load...font..., register...font, store...font
+
+   관련 변수
+_maxstore...font
+
+ 관련 자료형
+error_t(출력)
+
+     사용 예
+    registerhanfont(FNT16_HAN10MD1);
+    storehanfont();
+    registerhanfont(FNT16_HAN8GD1);
+    hputs("한글 고딕체");
+    restorehanfont();
+    hputs("한글 명조체");
+
+위의 예는 임시로 16 크기의 한글 표준 글꼴을 고딕체로 지정하여 문
+자열을 출력한 후에 다시 글꼴을 원상 복귀시켜 놓는다.
+store...font
+═════════════════════════════════════════════════
+
+         기능
+현재 등록되어 있는 글꼴 정보를 대피시킨다.
+
+         문법
+실제 함수
+int storeauxfont(void);
+int storeegrfont(void);
+int storeengfont(void);
+int storehanfont(void);
+int storehgrfont(void);
+int storekssfont(void);
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+현재 등록되어 있는 글꼴 정보를 대피시킨다. 이 때 글꼴 정보의 대피
+는 내포 가능하다. 즉, 동일한 종류의 글꼴 정보를 연거푸 대피시킬 
+수 있다. 이렇게 대피된 글꼴 정보는 restore...font 함수에 의해 다
+시 복구되는데, 복구되면 다시 그 글꼴로 문자가 출력된다.
+글꼴 정보가 대피, 복구되는 영역은 스택(stack)과 동일한 
+LIFO(Last In First Out)의 자료 구조를 가진다. 따라서 가장 늦게 
+대피된 글꼴 정보가 가장 먼저 복구된다.
+┌───────────────┬─────────────────────┬───────────────────┬─────────┐ 
+│  함 수        │  글 꼴  종 류       │  외 부  변 수     │  내정값 │ 
+├───────────────┼─────────────────────┼───────────────────┼─────────┤ 
+│  storeauxfont │  영문 보조 글꼴     │  _maxstoreauxfont │  4      │ 
+│  storeegrfont │  영문 그래픽 글꼴   │  _maxstoreegrfont │  4      │ 
+│  storeengfont │  영문 글꼴          │  _maxstoreengfont │  8      │ 
+│  storehanfont │  한글 글꼴          │  _maxstorehanfont │  8      │ 
+│  storehgrfont │  한글 그래픽 글꼴   │  _maxstorehgrfont │  4      │ 
+│  storekssfont │  KS 특수 문자 글꼴  │  _maxstorehgrfont │  4      │ 
+└───────────────┴─────────────────────┴───────────────────┴─────────┘ 
+
+대피시킬 수 있는 글꼴 정보의 최대 개수는 외부 변수 
+_maxstore...font에 의해 제한된다. _maxstore...font 변수의 내정값
+과 대응되는 store...font 함수는 위의 표와 같다. 여기서 글꼴의 형
+식이나 크기에는 상관없음에 유의한다.
+이 함수들은 register...font 함수나 load...font... 함수에 의해 
+등록된 글꼴들을 모두 대피시킬 수 있다.
+
+         반환
+글꼴 정보가 성공적으로 대피되었으면 NOERROR를 반환한다. 그렇지 않
+으면 상황에 따라 다음과 같은 값을 반환한다.
+
+ERR_OUTOFMEM  글꼴 정보 대피를 위해 필요한 메모리가 부족하다.
+ERR_STACKOVER 최대로 대피시킬 수 있는 글꼴 정보의 개수 이상으로 
+글꼴을 대피시키려 했다.
+
+   관련 함수
+get...font, load...font..., register...font, restore...font
+
+   관련 변수
+_maxstore...font
+
+ 관련 자료형
+error_t(출력)
+
+     사용 예
+    registerhanfont(FNT16_HAN10MD1);
+    storehanfont();
+    registerhanfont(FNT16_HAN8GD1);
+    hputs("한글 고딕체");
+    restorehanfont();
+    hputs("한글 명조체");
+
+위의 예는 임시로 16 크기의 한글 표준 글꼴을 고딕체로 지정하여 문
+자열을 출력한 후에 다시 글꼴을 원상 복귀시켜 놓는다. 이전의 글꼴
+은 restorehanfont에 의해 다시 복귀된다. 아래는 loadhanfont에 의해 
+글꼴을 적재했을 경우의 예이다.
+
+    loadhanfont(2, "han8md1.fnt", HINFO8X4X4);
+    loadhanfont(1, "han10md1.fnt", HINFO10X4X4);
+    storehanfont();
+    changehanfont(2);
+    hputs("ID2: 한글 고딕체");
+    restorehanfont();
+    hputs("ID1: 한글 명조체");

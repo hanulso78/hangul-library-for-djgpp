@@ -1,0 +1,636 @@
+﻿마우스 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 마우스 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+mou_changecursor
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서 정보를 변경한다.
+
+         문법
+실제 함수
+int mou_changecursor(moucursor_t *moucursor);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 커서 정보를 변경(교체)한다. 매개 변수 moucursor는 마우스 
+커서 정보 리스트의 선두를 가리키는 포인터이다.
+mou_changecursor는 마우스 커서에 관한 모든 정보를 바꿀 수 있
+다는 점에서 마우스 커서의 형상만 바꿀 수 있는 mou_changeshape 함
+수와 구별된다. 마우스 커서의 크기가 바뀌어야 하는 경우는 
+mou_changecursor를, 크기는 같고 형상만 바꾸면 되는 경우는 
+mou_changeshape를 쓰면 된다.
+개개의 마우스 커서 정보의 의미와 그 구조, 즉 구조체 
+moucursor_t형의 구조는 다음과 같다.
+┌───────────────────────────┬─────────────┐ 
+│  마우스 커서 정보         │  구 성 원   │ 
+├───────────────────────────┼─────────────┤ 
+│  마우스 커서 폭           │  width      │ 
+│  마우스 커서 높이         │  height     │ 
+│  지적점 x 상대 위치       │  hotspotx   │ 
+│  지적점 y 상대 위치       │  hotspoty   │ 
+│  마우스 커서 형상         │  shape      │ 
+│  마우스 커서 투영상       │  bitmask    │ 
+│  마우스 커서 최대 색상값  │  maxcolor   │ 
+│  다음 마우스 커서         │  nextcursor │ 
+└───────────────────────────┴─────────────┘ 
+
+typedef struct moucursor__t {
+    int width, height;
+    int hotspotx, hotspoty;
+    void far *shape;
+    void far *bitmask;
+    int maxcolor;
+    struct moucursor__t *nextcursor;
+} moucursor_t;
+
+각 마우스 커서 정보의 의미와 마우스 커서 정보 리스트의 구조에 관
+한 자세한 사항은 mou_init 함수를 참고한다.
+
+         반환
+마우스 커서 정보가 성공적으로 변경되었으면 MOU_NOERROR를 반환한
+다. 그렇지 않으면 MOU_ERROR를 반환하며, 다음 경우 중의 하나이다.
+
+① 마우스 이벤트 핸들러나 마우스 이벤트 큐가 초기화되지 않았다.
+② 그래픽 모드에 맞는 마우스 커서 정보를 찾을 수 없다. 즉, 그래픽 
+모드의 색상수에 맞는 maxcolor값을 갖는 마우스 커서 정보가 리스
+트에 연계되어 있지 않다.
+③ mouwidth나 mouheight가 0 이하이다.
+④ hotspotx나 hotspoty가 범위를 벗어났다.
+⑤ shape나 bitmask가 NULL이다.
+⑥ 마우스 커서 위치의 화면을 저장할 메모리가 부족하다.
+
+   관련 함수
+mou_linkcursor, mou_init
+
+ 관련 자료형
+moucursor_t
+
+     사용 예
+다음 예는 왼쪽 버튼이 눌려진 동안에만 마우스 커서를 handtype으로 
+임시 변경한다. 여기서 handtype은 사용자가 정의한 손 모양의 마우스 
+커서라고 가정한다.
+
+    moucursor_t handtype;
+    mouevnque_t *mouevn;
+
+    mouevn = meq_getevn();
+    if (meq_isldownevn(mouevn))
+        mou_changecursor(&handtype);
+    else if (meq_islupevn(mouevn))
+        mou_changecursor(MOU_ARROW);
+mou_changeshape
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서의 형상을 변경한다.
+
+         문법
+실제 함수
+int mou_changeshape(moucursor_t *moucursor);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 커서의 형상을 변경(교체)한다. 매개 변수 moucursor는 마우스 
+커서 정보 리스트의 선두를 가리키는 포인터이다.
+mou_changeshape는 마우스 커서의 형상만 바꿀 수 있다는 점에서 
+마우스 커서에 관한 모든 정보를 바꿀 수 있는 mou_changecursor 함수
+와 구별된다. 마우스 커서의 크기가 바뀌어야 하는 경우는 
+mou_changecursor를, 크기는 같고 형상만 바꾸면 되는 경우는 
+mou_changeshape를 쓰면 된다.
+개개의 마우스 커서 정보, 즉 구조체 moucursor_t형의 구조는 다
+음과 같다. mou_changeshape는 아래 멤버 중에서 shape와 bitmask만을 
+취한다.
+
+typedef struct moucursor__t {
+    int width, height;
+    int hotspotx, hotspoty;
+    void far *shape;
+    void far *bitmask;
+    int maxcolor;
+    struct moucursor__t *nextcursor;
+} moucursor_t;
+
+각 마우스 커서 정보의 의미와 마우스 커서 정보 리스트의 구조에 관
+한 자세한 사항은 mou_init 함수를 참고한다.
+
+         반환
+마우스 커서 형상이 성공적으로 변경되었으면 MOU_NOERROR를 반환한
+다. 그렇지 않으면 MOU_ERROR를 반환하며, 다음 경우 중의 하나이다.
+
+① 마우스 이벤트 핸들러나 마우스 이벤트 큐가 초기화되지 않았다.
+② 그래픽 모드에 맞는 마우스 커서 정보를 찾을 수 없다. 즉, 그래픽 
+모드의 색상수에 맞는 maxcolor값을 갖는 마우스 커서 정보가 리스
+트에 연계되어 있지 않다.
+③ shape나 bitmask가 NULL이다.
+
+   관련 함수
+mou_linkcursor, mou_init
+
+ 관련 자료형
+moucursor_t
+
+         주의
+mou_changeshape 함수는 마우스 커서 정보 중에서 오직 shape와 
+bitmask만을 참조한다. 리스트를 검색하기 위한 maxcolor 및 
+nextcursor를 제외한 나머지 정보들은 완전히 무시되며, 이전 값을 유
+지한다. 즉, 지적점의 좌표나 마우스 커서의 크기 등은 
+mou_changeshape 호출 전후에 변경되지 않는다.
+
+     사용 예
+다음 예는, 평상시에는 마우스 커서를 crosstype으로, 왼쪽 버튼이 눌
+려진 동안에는 handtype으로 설정한다. 여기서 crosstype은 사용자가 
+정의한 십자 모양의 마우스 커서이고, handtype은 역시 사용자가 정의
+한 손 모양의 마우스 커서라고 가정한다. 이 때 crosstype과 handtype
+은 그 크기 및 지적점의 위치가 서로 같아야 한다.
+
+    moucursor_t crosstype, handtype;
+    mouevnque_t *mouevn;
+
+    meq_init(&crosstype);
+
+    mouevn = meq_getevn();
+    if (meq_isldownevn(mouevn))
+        mou_changecursor(&handtype);
+    else if (meq_islupevn(mouevn))
+        mou_changecursor(&crosstype);
+mou_close
+═════════════════════════════════════════════════
+
+         기능
+마우스 이벤트 핸들러를 종료시킨다.
+
+         문법
+실제 함수
+int mou_close(void);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 이벤트 핸들러(이하 이벤트 핸들러)를 종료(close)시킨다. 이벤
+트 큐를 종료시킬 때 마우스 구동기 함수(INT 33H)도 동시에 종료시
+킨다.
+종료시킬 때, 마우스 커서는 화면에서 사라지고, 이벤트 핸들러가 
+내부적으로 할당했던 메모리가 모두 해제된다.
+이벤트 핸들러는 프로그램 실행이 종료될 때 자동으로 종료되므로 
+마우스를 항상 쓰는 프로그램이라면 굳이 명시적으로 이벤트 핸들러를 
+종료시켜 줄 필요가 없다.
+
+         반환
+성공적으로 이벤트 핸들러가 종료되면 MOU_NOERROR를 반환한다. 만약 
+이벤트 핸들러가 초기화되어 있지 않은 상태에서 종료시키려 하면 
+MOU_ERROR를 반환한다.
+
+   관련 함수
+changehan(초기화), hrestorecrtmode, mou_init, mou_isactive
+
+   관련 상수
+MOU_ERROR, MOU_NOERROR
+mou_clrevn
+═════════════════════════════════════════════════
+
+         기능
+가장 최근에 생성된 이벤트를 소거한다.
+
+         문법
+매크로 함수
+void mou_clrevn(void);
+
+         헤더
+hanmou.h
+
+         해설
+가장 최근에 생성된 이벤트를 소거한다. 그럼으로써 차후에 
+mou_is..., mou_have..., mou_evnwait 등의 함수를 사용하여 이벤트를 
+판별하고자 때 아직 아무 이벤트도 생성되지 않은 것으로 간주하도록 
+한다.
+
+   관련 함수
+mou_evnwait, mou_is..., mou_have...
+
+         주의
+mou_clrevn 함수는 버튼 상태 및 마우스 커서 좌표는 소거하지 않는
+다. 그러므로 호출 이후 이벤트는 소거되더라도 버튼 상태 및 마우스 
+커서 좌표는 계속해서 참조 가능하다.
+
+     사용 예
+다음 예는 왼쪽 버튼이 눌려지면 마우스 커서를 표시하고 오른쪽 버튼
+이 눌려지면 마우스 커서를 은폐한다. 참고로 오른쪽 버튼만을 연속해
+서 여러 번 누르면, 그만큼 은폐 수준이 낮아지므로 다시 마우스 커서
+를 표시하려면 누른 만큼 왼쪽 버튼을 눌러 주어야 한다.
+
+    while ((c = getkey()) != ESC) {
+        if (mou_isanyevn()) {
+            if (mou_isrdownevn()) mou_hide();
+            if (mou_isldownevn()) mou_show();
+            mou_clrevn();
+        }
+    }
+mou_evnwait
+═════════════════════════════════════════════════
+
+         기능
+특정한 이벤트가 생성될 때까지 대기한다.
+
+         문법
+실제 함수
+void mou_evnwait(mouevn_t waitevn);
+
+         헤더
+hanmou.h
+
+         해설
+특정한 이벤트가 생성될 때까지 대기한다. 매개 변수 waitevn은 단위 
+이벤트들의 조합일 수 있다. 즉 기본 이벤트를 지정할 수 있으며, 이 
+경우 조합된 기본 이벤트 중 어느 하나라도 생성될 때까지 대기한다.
+만약 가장 최근에 생성된 이벤트가 waitevn에 포함되어 있다면 
+mou_evnwait는 즉시 복귀해 버린다. 그러므로 상황에 따라 mou_clrevn
+이나 meq_clrallevn 함수를 써서 이전에 생성되어 있던 모든 이벤트들
+을 소거할 필요가 있을 수 있다.
+
+   관련 함수
+meq_clrallevn, mou_clrevn, mou_have..., mou_is...
+
+ 관련 자료형
+mouevn_t
+
+     사용 예
+마우스 이벤트 핸들러를 사용하는 경우,
+
+    mou_clrevn();
+    hprintf("아무 버튼이나 누르세요...");
+    mou_evnwait(EVN_DOWN);
+
+마우스 이벤트 큐를 사용하는 경우,
+
+    meq_clrallevn();
+    hprintf("아무 버튼이나 누르세요...");
+    mou_evnwait(EVN_DOWN);
+mou_freeze
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서의 움직임을 동결시킨다.
+
+         문법
+매크로 함수
+void mou_freeze(void);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 커서의 움직임을 동결(freeze)시킨다. 정확하게 말해서, 마우스 
+드라이버로부터 넘어오는 각종 이벤트 중에서 이동 이벤트만을 무시하
+도록 한다. 단, 마우스 커서의 움직임이 동결된 상태라 할지라도 버튼 
+상태의 변화, 즉 버튼 이벤트들은 계속해서 감지가 된다.
+mou_freeze는 마우스 드라이버 자체의 동작에는 영향을 미치지 않
+는다. 그래서 마우스 커서의 움직임이 동결되더라도 마우스 커서의 좌
+표는 내부적으로 계속해서 갱신된다. 그럼으로써 마우스 커서의 움직
+임이 멈칫멈칫하는 부자연스런 현상을 방지한다.
+마우스 커서 움직임의 동결과 해제는 mou_freeze와 mou_melt 함수
+에 의해 이루어지며, 그 작동 관계는 mou_hide와 mou_show와 유사하
+다. 그것은 동결 수준(frozen level)에 의해 실제적인 동결 및 해제가 
+이루어지기 때문이다.
+구체적으로 말해서, mou_freeze는 동결 수준을 한 단계 낮춘다(-1 
+감소). 이 때 만약 이전의 동결 수준이 0이었으면 마우스 커서의 움직
+임이 동결된다. mou_melt는 동결 수준이 0 미만이면 한 단계 높이고
+(+1 증가), 그 결과 0이 되면 마우스 커서의 움직임을 동결에서 푼다.
+mou_freeze나 mou_melt 함수는 마우스 커서의 위치나 표시 상태에 
+변화가 생길 때, 그에 따른 처리를 하는 동안 마우스 커서의 위치가 
+변함으로써 생기는 부작용을 방지하기 위해, 주로 이벤트 핸들러 기반
+의 마우스 함수들의 내부에서 쓰인다.
+
+   관련 함수
+mou_isfrozen, mou_ismelted, mou_melt
+mou_get...
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서의 좌표를 알아낸다.
+
+         문법
+매크로 함수
+int mou_getapx(void);
+int mou_getapy(void);
+int mou_getax(void);
+int mou_getay(void);
+int mou_getpx(void);
+int mou_getpy(void);
+int mou_getx(void);
+int mou_gety(void);
+
+         헤더
+hanmou.h
+
+         해설
+가장 최근의 이벤트가 생성되었을 때의 마우스 커서 좌표를 알아내고 
+원하는 좌표계의 값으로 변환해 준다. 각 함수들은 사용 기준 좌표계
+에 따라 다음과 같이 분류할 수 있다.
+┌─────────────────┬─────────────────────┐ 
+│  좌표 변환 함수 │  기 준  좌 표 계    │ 
+├─────────────────┼─────────────────────┤ 
+│  mou_getpx      │  상대 그래픽 x 좌표 │ 
+│  mou_getpy      │  상대 그래픽 y 좌표 │ 
+│  mou_getx       │  상대 텍스트 x 좌표 │ 
+│  mou_gety       │  상대 텍스트 y 좌표 │ 
+│  mou_getapx     │  절대 그래픽 x 좌표 │ 
+│  mou_getapy     │  절대 그래픽 y 좌표 │ 
+│  mou_getax      │  절대 텍스트 x 좌표 │ 
+│  mou_getay      │  절대 텍스트 y 좌표 │ 
+└─────────────────┴─────────────────────┘ 
+
+마우스 커서의 좌표는 실제로 그 마우스의 지적점이 위치한 좌표이다. 
+여기서 지적점(hot spot)이란 마우스 버튼이 눌려졌을 때 마우스 커서
+가 지적하는 점이다. 지적점에 관한 보다 자세한 사항은 mou_init 함
+수의 설명을 참조한다.
+
+         반환
+알아낸 좌표값을 반환한다.
+
+   관련 함수
+mou_getbtnstat, mou_have..., mou_is...
+
+         주의
+마우스 커서의 좌표는 마우스창(mouse window)과 무관하다. 
+mou_geta...는 전화면에 대한 절대 좌표이며, 나머지는 현재 출력창에 
+대한 상대 좌표임에 유의한다.
+
+     사용 예
+다음은 화면에 마우스 커서의 좌표를 표시한다.
+
+    hprintfxy(1, 1, "[%3d, %3d]", mou_getpx(), mou_getpy());
+mou_getbtnnum
+═════════════════════════════════════════════════
+
+         기능
+마우스 버튼의 개수를 알아낸다.
+
+         문법
+매크로 함수
+int mou_getbtnnum(void);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 버튼의 개수를 알아낸다. 마우스 버튼은 일반적으로 2～3개이
+며, 2개일 경우는 왼쪽과 오른쪽 버튼만이 있는 것이고, 3개일 경우는 
+가운데 버튼이 추가된 것이다.
+참고로 왼쪽 및 오른쪽 버튼은 이벤트를 생성시킬 수 있지만, 가
+운데 버튼은 그렇지 못하다. 따라서 가운데 버튼은 그 상태만이 판별 
+가능하다.
+
+         반환
+마우스 버튼의 개수를 반환한다.
+mou_getbtnstat
+═════════════════════════════════════════════════
+
+         기능
+가장 최근의 이벤트가 생성되었을 때의 버튼 상태를 알아낸다.
+
+         문법
+매크로 함수
+moubtnstat_t mou_getbtnstat(void);
+
+         헤더
+hanmou.h
+
+         해설
+가장 최근의 이벤트가 생성되었을 때의 버튼 상태값을 알아낸다. 버튼 
+상태값은 16비트값으로서 각 비트는 해당 버튼의 상태를 나타내며, 그 
+비트가 1이면 버튼이 눌려진 상태를, 0이면 누르지 않은 상태를 의미
+한다.
+버튼 상태값은 다음과 같은 매크로 상수들과 비교될 수 있다.
+┌───────────────┬─────────┬───────┬───────────────┐ 
+│  매크로 상수  │  실제값 │  비트 │  버 튼        │ 
+├───────────────┼─────────┼───────┼───────────────┤ 
+│  BTN_NONE     │  0x00   │  ·    │  ·            │ 
+│  BTN_L        │  0x01   │  0    │  왼쪽 버튼    │ 
+│  BTN_R        │  0x02   │  1    │  오른쪽 버튼  │ 
+│  BTN_C        │  0x04   │  2    │  가운데 버튼  │ 
+│  BTN_ALL      │  0x07   │  ·    │  ·            │ 
+├───────────────┴─────────┴───────┴───────────────┤ 
+│  ◇ 3～15비트는 현재 쓰이지 않는다.             │ 
+└─────────────────────────────────────────────────┘ 
+
+개별적인 버튼들의 상태를 판별하기 위해서는 mou_is... 함수들을 쓰
+는 것이 편리하다.
+
+         반환
+가장 최근의 이벤트가 생성되었을 때의 버튼 상태값을 반환한다.
+
+   관련 함수
+mou_get..., mou_have..., mou_is...
+
+   관련 상수
+BTN_...
+
+ 관련 자료형
+moubtnstat_t
+
+     사용 예
+다음 예는 마우스의 버튼 상태를 화면에 계속해서 표시한다. 왼쪽 버
+튼과 오른쪽 버튼을 동시에 누르면 for 루프를 빠져나간다.
+
+    moubtnstat_t btnstat;
+
+    for (; ; ) {
+        btnstat = mou_getbtnstat();
+        hprintf("버튼 상태값: %#04x\r", btnstat);
+        if (mou_isldown() && mou_isrdown()) break;
+    }
+mou_getver
+═════════════════════════════════════════════════
+
+         기능
+마우스 드라이버의 판 번호를 알아낸다.
+
+         문법
+매크로 함수
+word mou_getver(void);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 드라이버의 판 번호(version number)를 알아낸다.
+
+         반환
+마우스 드라이버의 판 번호를 반환한다. 반환값의 상위 바이트는 주
+(major) 판 번호를 나타내고, 하위 바이트는 부(minor) 판 번호를 나
+타낸다.
+
+         주의
+이 함수에 의해 반환되는 판 번호는 마우스 드라이버마다 서로 상이하
+고 일관성이 없으므로, 마우스 드라이버 판별의 절대적인 기준으로 삼
+아서는 안 된다.
+
+     사용 예
+    word version;
+
+    version = mou_getver();
+    hprintf("마우스 드라이버의 판 번호는 %d.%d입니다.\n",
+            version >> 8, (byte)version);
+mou_gotoxy
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서를 원하는 위치로 옮긴다.
+
+         문법
+실제 함수
+void mou_gotoxy(int x, int y, int dx, int dy);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 커서를 지정된 위치 [x, y]로 옮긴다. 이 때 점 [x, y]는 마우
+스창(mouse window)에 대한 상대 텍스트 좌표이며, [dx, dy]는 텍스
+트 좌표 [x, y]에 해당하는 영역에서 그 좌상단 점에 대한 점 단위의 
+상대 좌표이다. 따라서 정확하게는 마우스의 지적점(hot spot)이 아래
+와 같은 상대 그래픽 좌표에 놓이게 된다.
+
+    [(x - 1) * _CW->charspace + dx,
+     (y - 1) * _CW->linespace + dy]
+
+마우스 이벤트 핸들러를 초기화한 직후에 마우스창은 전화면으로 설정
+된다. 그 경우 만약 현재 출력창의 자간 및 행간이 전화면의 것과 동
+일하다면, mou_gotoxy에 지정되는 좌표 [x, y]는 절대 텍스트 좌표와 
+일치한다.
+만약 지적점의 좌표가 마우스창 영역을 벗어나 있거나 마우스 이
+벤트 핸들러가 초기화되어 있지 않으면, mou_moveto는 아무 일도 하지 
+않는다.
+
+   관련 함수
+mou_moveto
+
+   관련 변수
+_CW(창출력)
+
+     사용 예
+    mou_gotoxy(hgetmaxax() / 2, hgetmaxay() / 2, 0, 0);
+
+위의 예는 마우스 커서를 전화면의 중앙에 위치시킨다.
+mou_have...
+═════════════════════════════════════════════════
+
+         기능
+가장 최근에 생성된 이벤트를 특정 이벤트와 비교한다.
+
+         문법
+매크로 함수
+bool mou_haveanyevn(mouevn_t event);
+bool mou_havenoevn(mouevn_t event);
+bool mou_havenootherevn(mouevn_t event);
+bool mou_haveotherevn(mouevn_t event);
+
+         헤더
+hanmou.h
+
+         해설
+가장 최근에 생성된 이벤트와 매개 변수 event를 비교한다. 이벤트 판
+별 함수인 mou_is... 함수들과 개념은 유사하나, 판별할 이벤트를 매
+개 변수로 지정할 수 있다는 장점이 있다.
+┌─────────────────────┬───────────────────────────────────────────────────┐ 
+│  이벤트 비교 함수   │  비 교  내 용  및  대 응  수 식                   │ 
+├─────────────────────┼───────────────────────────────────────────────────┤ 
+│  mou_haveanyevn     │  event 중의 어느 하나라도 포함하면 true           │ 
+│  mou_haveotherevn   │  event를 제외한 어느 하나라도 포함하면 true       │ 
+│  mou_havenoevn      │  event 중의 어느 하나도 포함하지 않으면 true      │ 
+│  mou_havenootherevn │  event를 제외한 어느 하나도 포함하지 않으면 true  │ 
+└─────────────────────┴───────────────────────────────────────────────────┘ 
+
+매개 변수 event로 매크로 상수 EVN_...을 지정할 수 있으며, | 연산
+자를 써서 조합시킬 수도 있다. 물론 변수를 지정해도 된다.
+
+         반환
+비교 조건을 만족하면 true를, 만족하지 않으면 false를 반환한다.
+
+   관련 함수
+mou_clrevn, mou_get..., mou_getbtnstat, mou_is...
+
+   관련 상수
+EVN_..., XEVN_...
+
+ 관련 자료형
+mouevn_t
+
+     사용 예
+쌍을 이루는 다음 식들은 서로 동등하다. 즉 같은 결과를 가져온다.
+
+    mou_haveanyevn(EVN_LDOWN) 
+    == mou_isldownevn()
+
+    mou_haveanyevn(EVN_LDOWN | EVN_RDOWN)
+    == mou_haveanyevn(EVN_DOWN)
+    == mou_isdownevn()
+    == mou_isldownevn() | mou_isrdownevn()
+
+    mou_havenoevn(EVN_MOVE)
+    == !mou_haveanyevn(EVN_MOVE)
+    == !mou_ismovevn()
+
+    mou_haveotherevn(EVN_MOVE)
+    == mou_haveanyevn(~EVN_MOVE)
+
+    mou_havenootherevn(EVN_MOVE)
+    == mou_havenoevn(~EVN_MOVE)
+    == !mou_haveanyevn(~EVN_MOVE)
+mou_hide
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서를 은폐시킨다.
+
+         문법
+실제 함수
+void mou_hide(void);
+
+         헤더
+hanmou.h
+
+         해설
+마우스 커서를 은폐시킨다. 구체적으로 말하자면, 마우스의 은폐 수준
+(hidden level)을 한 단계 낮춘다(-1 감소).
+만약 이전에 마우스 커서가 화면에 표시되어 있었다면, 다시 말해
+서 표시 수준에 있었다면, mou_hide는 마우스 커서를 은폐한다. 반면
+에 이미 마우스 커서가 은폐되어 있다면, mou_hide는 은폐 수준만 한 
+단계 낮춘다. 차후에 마우스 커서를 화면에 표시하려면, mou_hide로 
+은폐시킨 횟수만큼 mou_show를 호출해야만 한다.
+
+   관련 함수
+mou_init, mou_isshown, mou_show
+
+   관련 변수
+_mouhiddenlevel
+
+         주의
+저수준 장치 구동 함수를 제외한 한글 라이브의 모든 함수들은 화면 
+출력 전후에 마우스 진입 및 퇴거 처리를 행한다. 즉, 만약 마우스 커
+서가 출력 영역 내에 있거나 그 안으로 이동해 들어오면 자동적으로 
+마우스 커서를 은폐시켰다가 출력 영역을 벗어나면 다시 표시한다.
+그러므로 함수 호출 전후에 마우스를 명시적으로 은폐시킬 필요는 
+거의 없다. 다만, 화면 출력이 전화면에 걸쳐 이루어질 때에는 명시적
+으로 은폐시키는 것도 무방하다.
+
+     사용 예
+    mou_hide();
+    configure_screen();
+    mou_show();
+
+configure_screen이 전화면을 구성하는 함수라고 할 때, 이상과 같이 
+하여 그 함수가 동작하는 중에는 마우스가 잠시 은폐되도록 한다.
+반면에 다음과 같은 사용법은 불필요하게 마우스 커서를 껌벅거리
+도록 할 뿐이므로 가급적 피한다.
+
+    mou_hide();
+    hprintf("출력 중에는 마우스 커서가 자동 은폐됩니다.");
+    mou_show();

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예제 컴파일 방법 - 한라프로 3.0 DJGPP 판</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top">
+<a class="home" href="index.html">한라프로 3.0 <small>DJGPP 판</small></a>
+<div class="search"><input id="q" type="search" placeholder="함수, 변수, 상수, 낱말 찾기 (/ 누르기)" autocomplete="off"><div id="results"></div></div>
+</header>
+<div class="wrap">
+<nav class="side"><ul><li class="top"><a href="index.html">차례</a></li>
+<li class="guide"><a href="readme.html">먼저 읽어 보기</a></li>
+<li class="guide"><a href="install.html">설치와 컴파일</a></li>
+<li class="guide"><a href="examples.html" class="cur">예제 컴파일 방법</a></li>
+<li class="guide"><a href="source.html">소스 컴파일과 라이브러리화</a></li>
+<li class="guide"><a href="port.html">DJGPP 판에서 달라진 점</a></li>
+<li class="part"><a href="out.html">출력 라이브러리</a></li>
+<li class="part"><a href="in.html">입력 라이브러리</a></li>
+<li class="part"><a href="font.html">글꼴 라이브러리</a></li>
+<li class="part"><a href="mouse.html">마우스 라이브러리</a></li>
+<li class="part"><a href="win.html">창출력 라이브러리</a></li>
+<li class="part"><a href="dev.html">초기화·링크 라이브러리</a></li>
+<li class="top"><a href="names.html">찾아보기</a></li></ul></nav>
+<main>
+<h1>예제 컴파일 방법 <small>EXAMPLES</small></h1>
+
+<h2 id="make">make로 모든 예제 만들기</h2>
+<ul>
+<li>먼저 src 디렉토리에서 라이브러리 libhanla.a를 만든다(<a href="install.html#build">라이브러리 만들기</a> 참고).</li>
+<li>DJGPP의 크로스 컴파일러와 GNU make가 PATH에 등록되어 있는지 확인한다.</li>
+<li>demo 디렉토리에서 make를 실행한다.
+<pre class="code">cd demo
+make</pre></li>
+<li>그러면 모든 예제가 demo\bin 디렉토리에 컴파일/링크되고, 원래의 글꼴 파일들(HLPRO30\HLIB\FONTS)이 그 곳으로 복사된다. 일부 예제는 실행할 때 외부 글꼴 파일을 적재하기 때문이다.</li>
+<li>만들어진 예제를 모두 지우려면 다음과 같이 한다.
+<pre class="code">make clean</pre></li>
+</ul>
+
+<h2 id="one">예제 하나만 만들기</h2>
+<ul>
+<li>원래의 makebcc.bat, maketcc.bat에 해당하는 것으로, make에 만들 실행 파일의 이름을 지정한다.
+<pre class="code">make bin/ex_clrsc.exe</pre></li>
+<li>직접 컴파일하려면 다음과 같이 한다. 이 방법은 하나의 .C 파일로 구성되어 있는 예제에 적합하다. 예) ex_*.c, hello*.c
+<pre class="code">i586-pc-msdosdjgpp-gcc -O2 -std=gnu89 -I../src/include -o bin/ex_clrsc.exe ex_clrsc.c ../src/lib/libhanla.a -lm</pre></li>
+<li>여러 개의 모듈로 구성되어 있는 예제는 모든 모듈을 함께 지정한다. 원래의 기획 파일(.PRJ)은 쓰이지 않는다. 예) vpcx*.c
+<pre class="code">i586-pc-msdosdjgpp-gcc -O2 -std=gnu89 -I../src/include -o bin/vpcx.exe vpcx.c vpcxsub.c vpcx16.c vpcx256.c ../src/lib/libhanla.a -lm</pre></li>
+<li>ex_sprit.c는 boxsprit.c를 #include로 포함하므로 boxsprit.c는 따로 컴파일하지 않는다.</li>
+</ul>
+
+<h2 id="run">예제 실행</h2>
+<ul>
+<li>demo\bin 디렉토리로 이동하여 예제를 실행한다. CWSDPMI.EXE가 그 디렉토리에 들어 있다.
+<pre class="code">C:\HLPRO\DEMO&gt;cd bin
+C:\HLPRO\DEMO\BIN&gt;ex_clrsc</pre></li>
+<li>대부분의 예제는 글쇠를 누를 때마다 다음 단계로 넘어가고 Esc 글쇠로 끝난다.</li>
+<li>SVGA 예제(ex_256md, ex_32kmd, ex_16md, hellosvg, hello800 등)는 VESA BIOS가 해당 모드를 지원해야 동작한다.</li>
+</ul>
+
+<h2 id="list">예제의 종류</h2>
+<ul>
+<li>원래의 예제 중에서 BGI를 쓰는 예제와 인터럽트 서비스 루틴을 쓰는 예제(ex_timer, hanterm, hanvt100, textterm)는 DJGPP 판으로 옮기지 않았다. 나머지 예제들은 소스를 거의 고치지 않고 그대로 동작한다.</li>
+<li>DJGPP 판에서 새로 추가된 예제는 다음과 같다.
+<pre class="code">hltest.c    여러 그래픽 모드에서 각종 출력 기능을 시험하는 자체 점검 프로그램
+svgatest.c  VESA BIOS의 SVGA 모드 설정을 시험하는 프로그램
+hlbench.c   문자 출력, 스크롤 등의 속도를 재는 프로그램</pre></li>
+</ul>
+
+<h2 id="debug">디버깅 정보</h2>
+<ul>
+<li>예제는 디버깅 정보 없이 만들어진다. 디버깅 정보를 포함하려면 gcc에 -g 옵션을 준다.</li>
+<li>DJGPP 판에서 널 포인터를 읽거나 쓰면 프로그램이 SIGSEGV로 중단되고 화면에 번지들이 출력된다. -g 옵션으로 만든 실행 파일이라면 다음과 같이 하여 그 번지가 어느 함수인지 알아낼 수 있다.
+<pre class="code">i586-pc-msdosdjgpp-addr2line -f -e prog.exe 번지</pre></li>
+</ul>
+
+</main>
+</div>
+<script src="search.js"></script>
+<script src="doc.js"></script>
+</body>
+</html>

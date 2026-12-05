@@ -1,0 +1,816 @@
+﻿글꼴 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 글꼴 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+제2장 외부 변수
+
+
+_checkfontsize
+═════════════════════════════════════════════════
+
+         기능
+글꼴 파일 크기의 확인 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _checkfontsize;
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+load...font... 함수로 외부 글꼴 파일을 적재할 때 글꼴 파일 크기의 
+확인 여부를 지정한다. 이 값이 true이면 적재할 때마다 크기를 확인
+하도록 하고, false이면 확인하지 않도록 한다. 내정값은 true이다.
+다만, 이러한 글꼴 크기의 확인은 표준 글꼴 파일에 한해 이루어
+진다. 이것은 모든 표준 글꼴 파일들이 파일에 관련된 정보를 가지는 
+헤더를 포함하지 않고 있기 때문이다. 그래서 올바른 표준 글꼴인지의 
+여부를 글꼴 파일의 크기만으로 확인하는 것이다.
+반면에 글꼴 세그먼트 파일들은 선두에 파일에 관련된 정보를 가
+지는 헤더를 포함하고 있으므로, 그 헤더에 의해서 파일이 정상적인지 
+파악한다. 따라서 글꼴 세그먼트 파일의 경우에 _checkfontsize의 값
+은 효과가 없다.
+16 크기 표준 글꼴 파일의 바이트 크기는 각각의 글꼴별로 다음 
+표와 같다. 여기서 16 크기란 영문 등의 반각 문자가 점 단위로 8× 
+16이고 한글 등의 전각 문자가 16× 16임을 뜻한다.
+┌─────────────────────┬─────────────────┬─────────────────────┬───────────────┐ 
+│  글 꼴  종 류       │  글자수(벌 수)  │  글 꼴  파 일 명    │  바이트 크기  │ 
+├─────────────────────┼─────────────────┼─────────────────────┼───────────────┤ 
+│  한글 글꼴          │  382(10× 4× 4)  │  HAN?????.FNT       │     12224     │ 
+│                     │  344(8× 4× 4)   │                     │     11008     │ 
+│                     │  151(4× 1× 2)   │                     │      4832     │ 
+│                     │  140(2× 1× 3)   │                     │      4480     │ 
+│                     │  113(2× 1× 2)   │                     │      3616     │ 
+│                     │  121(1× 1× 3)   │                     │      3872     │ 
+│                     │  88(1× 2× 1)    │                     │      2816     │ 
+│  영문 글꼴          │  128            │  ENG???.FNT         │      2048     │ 
+│  영문 보조 글꼴     │  94             │  ENGAUX?.FNT        │      1504     │ 
+│  한글 그래픽 글꼴   │  128            │  HGR?.FNT, ISPC.FNT │      4096     │ 
+│  영문 그래픽 글꼴   │  128            │  EGR?.FNT           │      2048     │ 
+│  KS 특수 문자 글꼴  │  1128           │  KSS?.FNT, IKS.FNT  │     36096     │ 
+│  KS 한자 글꼴       │  4888           │  HANJA.FNT          │    156416     │ 
+└─────────────────────┴─────────────────┴─────────────────────┴───────────────┘ 
+
+24 크기 표준 글꼴 파일의 바이트 크기는 각각의 글꼴별로 다음 표와 
+같다. 여기서 24 크기란 영문 등의 반각 문자가 점 단위로 12× 24이
+고 한글 등의 전각 문자가 24× 24임을 뜻한다.
+┌─────────────────────┬─────────────────┬─────────────────────┬───────────────┐ 
+│  글 꼴  종 류       │  글자수(벌 수)  │  글 꼴  파 일 명    │  바이트 크기  │ 
+├─────────────────────┼─────────────────┼─────────────────────┼───────────────┤ 
+│  한글 글꼴          │  256(7× 2× 3)   │  HAN?????.F24       │     18432     │ 
+│                     │  229(7× 2× 2)   │                     │     16488     │ 
+│                     │  191(5× 2× 2)   │                     │     13752     │ 
+│  영문 보조 글꼴     │  94             │  ENGAUX?.F24        │      4512     │ 
+│  KS 특수 문자 글꼴  │  846(1128)      │  KSS?.F24, IKS.F24  │     60912     │ 
+│  KS 한자 글꼴       │  4888           │  HANJA.F24          │    351936     │ 
+└─────────────────────┴─────────────────┴─────────────────────┴───────────────┘ 
+
+   관련 함수
+load...font..., loadhanjafont...
+
+         주의
+_checkfontsize의 값이 false이면, 만약 한글 라이브에 맞지 않는 구
+조를 가진 글꼴을 적재하려고 할 경우에 예기치 못한 상황을 초래할 
+수 있다.
+_fontindex...
+═════════════════════════════════════════════════
+
+         기능
+한글 표준 글꼴의 조합표를 지정한다.
+
+         문법
+외부 변수(fontindextbl_t형 변수)
+extern fontindextbl_t _fontindex10x4x4;
+extern fontindextbl_t _fontindex8x4x4;
+extern fontindextbl_t _fontindex7x2x3;
+extern fontindextbl_t _fontindex7x2x2;
+extern fontindextbl_t _fontindex5x2x2;
+extern fontindextbl_t _fontindex4x1x2;
+extern fontindextbl_t _fontindex2x1x3;
+extern fontindextbl_t _fontindex2x1x2;
+extern fontindextbl_t _fontindex1x1x3;
+extern fontindextbl_t _fontindex1x2x1;
+
+         헤더
+hanfnt24.h, hanfont.h
+
+         해설
+한글 표준 글꼴의 조합표를 지정한다. 이 조합표들는 한글 표준 글꼴
+의 벌 수에 따라 다음과 같이 기정의되어 있다.
+┌───────────────────┬───────┬───────┬───────┐ 
+│  변 수 명         │  초성 │  중성 │  종성 │ 
+├───────────────────┼───────┼───────┼───────┤ 
+│  _fontindex10X4X4 │  10벌 │  4벌  │  4벌  │ 
+│  _fontindex8X4X4  │  8벌  │  4벌  │  4벌  │ 
+│  _fontindex7X2X3  │  7벌  │  2벌  │  3벌  │ 
+│  _fontindex7X2X2  │  7벌  │  2벌  │  2벌  │ 
+│  _fontindex5X2X2  │  5벌  │  2벌  │  2벌  │ 
+│  _fontindex4X1X2  │  4벌  │  1벌  │  2벌  │ 
+│  _fontindex2X1X3  │  2벌  │  1벌  │  3벌  │ 
+│  _fontindex2X1X2  │  2벌  │  1벌  │  2벌  │ 
+│  _fontindex1X1X3  │  1벌  │  1벌  │  3벌  │ 
+│  _fontindex1X2X1  │  1벌  │  2벌  │  1벌  │ 
+└───────────────────┴───────┴───────┴───────┘ 
+
+이 표는 주로 한글 표준 글꼴을 등록하거나 적재할 때 필요한 글꼴 구
+조 정보를 나타내는 자료를 정의하는 데 지정된다. 그러한 자료에는 
+registerhanfont 함수에 쓰이는 각종 내장 한글 표준 글꼴의 매크로 
+상수 FNT..._HAN...의 원래 자료형인 hanfontinfo_t형 구조체를 비롯
+하여, loadhanfont... 함수에 쓰이는 매크로 상수 HINFO...의 원래 자
+료형인 haninfo_t형 구조체 등이 있다. 그 구조체의 멤버로 글꼴 조합
+표인 _fontindex...가 지정된다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+기정의되어 있는 조합 방식과 다른 한글 글꼴을 쓰려면 hanfontinfo_t
+형이나 haninfo_t형 구조체를 사용자가 직접 정의해야 하는데, 그 중
+에서 조합표의 정의가 가장 중요하고도 복잡·섬세하다.
+조합표는 아래와 같이 fontindextbl_t형으로 정의된 byte형 삼차
+원 배열로 구성되어 있다. 참고로 매크로 상수 MAXFONTINDEX는 
+hantypes.h에 정의되어 있으며 그 값은 21로서 중성의 개수와 같다.
+
+typedef const byte fontindextbl_t[3][2][MAXFONTINDEX + 1];
+
+이 삼차원 배열의 각 배열 요소들이 가지는 의미는 다음 표와 같다.
+┌───────────────┬─────────────┬─────────────────────────┐ 
+│  배열 첨자    │  받침 여부  │  배열 요소              │ 
+├───────────────┼─────────────┼─────────────────────────┤ 
+│  [0][0][...]  │  없을 때    │  중성에 따른 초성의 벌  │ 
+│  [0][1][...]  │  있을 때    │                         │ 
+├───────────────┼─────────────┼─────────────────────────┤ 
+│  [1][0][...]  │  없을 때    │  초성에 따른 중성의 벌  │ 
+│  [1][1][...]  │  있을 때    │                         │ 
+├───────────────┼─────────────┼─────────────────────────┤ 
+│  [2][0][...]  │  없을 때    │  중성에 따른 종성의 벌  │ 
+│  [2][1][...]  │  있을 때    │                         │ 
+└───────────────┴─────────────┴─────────────────────────┘ 
+
+참고로 [...]에 지정할 값은 중성 또는 초성의 색인(index, 일련 번
+호)이며 그 값은 코드 순서대로 1~(음소 개수)의 범위를 가진다. 0의 
+값은 해당 음소가 없을 때, 즉 채움 코드(fill code)를 의미한다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+다음 코드는 한글 표준 글꼴을 조합하는 알고리즘을 나타낸 것이다. 
+글꼴 조합표를 정의할 때 참고한다.
+
+    initial   = (초성의 색인, 1~19, 0은 초성 없음);
+    medial    = (중성의 색인, 1~21, 0은 중성 없음);
+    final     = (종성의 색인, 1~27, 0은 종성 없음);
+    hasfinal  = (종성이 없으면 0, 있으면 1);
+    fontindex = (현재 한글 표준 글꼴의 조합표);
+    if (initial != 0) {
+        set = fontindex[0][hasfinal][medial];
+        index = set * 19 + initial - 1;
+        (index번째 초성 글꼴을 글꼴 버퍼에 복사);
+    } else (글꼴 버퍼 소거);
+
+    if (medial != 0) {
+        set = fontindex[1][hasfinal][initial];
+        index = set * 21 + medial - 1;
+        (index번째 중성 글꼴을 글꼴 버퍼에 추가(비트 OR));
+    }
+    if (final != 0) {
+        set = fontindex[3][hasfinal][medial];
+        index = set * 27 + final - 1;
+        (index번째 종성 글꼴을 글꼴 버퍼에 추가(비트 OR));
+    }
+
+   관련 상수
+HINFO...
+
+ 관련 자료형
+...font_t
+
+         주의
+실제로 동일한 벌 수에 대하여 서로 다른 조합 방법이 있을 수 있다. 
+다만 일반적으로, 동일한 벌 수에 대해서는 조합 방법이 똑같은 경우
+가 많을 뿐이다.
+
+     사용 예
+다음은 가장 널리 쓰이는 8× 4× 4벌의 한글 표준 글꼴을 위한 조합표
+인 _fontindex8x4x4의 실제 정의 내용이다.
+
+const byte _fontindex8x4x4[3][2][MAXFONTINDEX + 1] = {
+    {
+        {1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3,
+         3, 3, 1, 2, 4, 4, 4, 2, 1, 3, 0},
+        {6, 5, 5, 5, 5, 5, 5, 5, 5, 6, 7,
+         7, 7, 6, 6, 7, 7, 7, 6, 6, 7, 5},
+    }, {
+        {1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 0, 1, 1, 1, },
+        {3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+         3, 3, 3, 3, 3, 2, 3, 3, 3, },
+    }, {
+        {3, 0, 2, 0, 2, 1, 2, 1, 2, 3, 0,
+         2, 1, 3, 3, 1, 2, 1, 3, 3, 1, 1},
+        {3, 0, 2, 0, 2, 1, 2, 1, 2, 3, 0,
+         2, 1, 3, 3, 1, 2, 1, 3, 3, 1, 1},
+    }
+};
+_max...font
+═════════════════════════════════════════════════
+
+         기능
+적재 가능한 최대 글꼴 수를 지정한다.
+
+         문법
+외부 변수(int형 변수)
+extern int _maxauxfont;
+extern int _maxegrfont;
+extern int _maxengfont;
+extern int _maxhgrfont;
+extern int _maxhanfont;
+extern int _maxkssfont;
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+외부 글꼴 파일을 load...font... 함수로 적재(load)할 때, 동시에 적
+재 가능한 최대 글꼴 수를 지정한다. _max...font의 값은 사용자가 임
+의로 변경할 수 있는데, 변경하는 시점은 load...font... 함수를 최초
+로 호출하기 이전이어야 한다.
+_max...font에 대응하는 글꼴, 내정값 및 내정값에 따른 식별 번
+호의 범위는 다음 표와 같다.
+┌───────────────┬─────────────────────┬─────────┬─────────────┐ 
+│  외부 변수    │  글꼴 종류          │  내정값 │  식별 번호  │ 
+├───────────────┼─────────────────────┼─────────┼─────────────┤ 
+│  _maxauxfont  │  영문 보조 글꼴     │  4      │  0 ～ 3     │ 
+│  _maxegrfont  │  영문 그래픽 글꼴   │  4      │  0 ～ 3     │ 
+│  _maxengfont  │  영문 글꼴          │  8      │  0 ～ 7     │ 
+│  _maxhanfont  │  한글 글꼴          │  8      │  0 ～ 7     │ 
+│  _maxhgrfont  │  한글 그래픽 글꼴   │  4      │  0 ～ 3     │ 
+│  _maxkssfont  │  KS 특수 문자 글꼴  │  4      │  0 ～ 3     │ 
+└───────────────┴─────────────────────┴─────────┴─────────────┘ 
+
+load...font... 함수는 최초로 호출될 때 _max...font의 값을 참조하
+여 글꼴 정보를 저장하는 데 쓰일 메모리를 할당한다. 이 메모리는 프
+로그램이 종료될 때까지 유지되며, 그 이전에 해제할 수 없다.
+
+   관련 함수
+load...font...
+
+         주의
+최초로 load...font... 함수를 호출한 이후에 _max...font의 값을 변
+경하는 것은 아무런 효과가 없다.
+
+     사용 예
+    _maxengfont = 12;
+    if (loadengfont(0, "engmd1.fnt") == ERROR)
+        puterr("Font file not found!", 1);
+
+동시에 적재 가능한 최대 영문 글꼴의 개수 12개로 설정하고, 
+engmd1.fnt라는 영문 글꼴에 식별 번호 0을 부여하여 적재한다. 여기
+서 반드시 최초로 loadengfont 함수를 호출한 것이어야 설정한 
+_maxengfont값이 의미가 있다.
+이렇게 하면 loadengfont는 글꼴 정보를 저장하는 데 쓸 메모리를 
+할당한다. 만약 한글 라이브를 초기화한 직후에(정확히는 사용자가 메
+모리를 할당하기 이전에) 이와 같이 해 주면, 내부적으로 메모리를 할
+당함으로써 메모리가 단편화(fragment)되는 일을 피할 수 있다.
+_maxstore...font
+═════════════════════════════════════════════════
+
+         기능
+대피 가능한 최대 글꼴 수를 지정한다.
+
+         문법
+외부 변수(int형 변수)
+extern int _maxstoreauxfont;
+extern int _maxstoreegrfont;
+extern int _maxstoreengfont;
+extern int _maxstorehgrfont;
+extern int _maxstorehanfont;
+extern int _maxstorekssfont;
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h
+
+         해설
+등록 또는 적재된 글꼴을 store...font 함수로 대피시킬 때, 대피시킬 
+수 있는 글꼴 정보의 최대 개수를 지정한다. _maxstore...font의 값은 
+사용자가 임의로 변경할 수 있는데, 변경하는 시점은 store...font 함
+수를 최초로 호출하기 이전이어야 한다. _maxstore...font에 대응하는 
+함수, 글꼴 종류 및 내정값은 다음 표와 같다.
+┌───────────────────┬───────────────┬─────────────────────┬─────────┐ 
+│  외 부  변 수     │  대응 함수    │  글 꼴  종 류       │  내정값 │ 
+├───────────────────┼───────────────┼─────────────────────┼─────────┤ 
+│  _maxstoreauxfont │  storeauxfont │  영문 보조 글꼴     │  4      │ 
+│  _maxstoreegrfont │  storeegrfont │  영문 그래픽 글꼴   │  4      │ 
+│  _maxstoreengfont │  storeengfont │  영문 글꼴          │  8      │ 
+│  _maxstorehanfont │  storehanfont │  한글 글꼴          │  8      │ 
+│  _maxstorehgrfont │  storehgrfont │  한글 그래픽 글꼴   │  4      │ 
+│  _maxstorekssfont │  storekssfont │  KS 특수 문자 글꼴  │  4      │ 
+└───────────────────┴───────────────┴─────────────────────┴─────────┘ 
+
+store...font 함수는 최초로 호출될 때 _maxstore...font의 값을 참조
+하여 글꼴 정보를 대피시키는 데 쓰일 내부 스택을 위한 메모리를 할
+당한다. 이 메모리는 프로그램이 종료될 때까지 유지되며 그 이전에 
+해제할 수 없다.
+
+   관련 함수
+store...font
+
+         주의
+최초로 store...font 함수를 호출한 이후에 _maxstore...font의 값을 
+변경하는 것은 아무런 효과가 없다.
+
+     사용 예
+    _maxstoreengfont = 20;
+    storeengfont();
+    restoreengfont();
+
+영문 글꼴 정보를 최대 20개까지 대피시킬 수 있도록 한 다음에, 아무 
+영문 글꼴이나 일시적으로 대피시켰다가 곧바로 복구한다. 그럼으로써 
+storeengfont 함수가 내부 스택을 할당하도록 한다. 이 작업을 한글 
+라이브 초기화 직후에(정확히는 사용자가 메모리를 할당하기 이전에) 
+행하면, 내부 스택을 할당함에 따라 메모리가 단편화(fragment)되는 
+현상을 없앨 수 있다.
+
+제3장 상수
+
+
+DEF...FONT
+═════════════════════════════════════════════════
+
+         기능
+내정 내장 글꼴을 지정한다.
+
+         문법
+매크로 상수
+#define DEFHANFONT FNT16_HAN10MD1
+#define DEFENGFONT FNT16_ENGMD1
+
+         헤더
+haninit.h, hanlib.h
+
+         해설
+내정 글꼴(default font)을 지정한다. 주로 inithanlib 함수에 지정하
+여 초기화에 필요한 한글 및 영문 글꼴을 설정하는 데 쓰이며, 굳이 
+특정한 한영 글꼴을 지정할 필요가 없을 때 사용하면 편리하다.
+이 내정 글꼴들은 둘 다 실행 파일에 링크되는 내장(linked-in) 글
+꼴이다. 그리고 한글 및 영문 글꼴 모두 16 크기의 명조체이다. 그 이
+외의 글꼴에 대해서는 FNT...와 FSG...의 설명을 참고한다.
+
+   관련 함수
+inithan(초기화), inithanlib(출력), register...font
+
+   관련 상수
+FNT..., FSG...
+
+     사용 예
+#include "hanlib.h"
+
+    inithanlib(STDMODE, HANDETECT, DEFHANFONT, DEFENGFONT);
+
+위의 예는 초기화할 때 16 크기의 명조체인 DEFHANFONT와 DEFENGFONT
+를 글꼴로 설정한다.
+FNT...
+═════════════════════════════════════════════════
+
+         기능
+내장 표준 글꼴을 지정한다.
+
+         문법
+매크로 상수
+
+① registerhanfont 함수의 매개 변수
+
+#define FNT16_HAN10MD1  (&_han10md1)
+#define FNT16_HAN8MD1   (&_han8md1)
+#define FNT16_HAN8MD2   (&_han8md2)
+#define FNT16_HAN8GD1   (&_han8gd1)
+#define FNT16_HAN8GS1   (&_han8gs1)
+#define FNT16_HAN8GD2   (&_han8gd2)
+#define FNT16_HAN8GS2   (&_han8gs1)
+#define FNT16_HAN8GD3   (&_han8gd3)
+#define FNT16_HAN412GS1 (&_han412gs1)
+#define FNT16_HAN213GD1 (&_han213gd1)
+#define FNT16_HAN212MD1 (&_han212md1)
+#define FNT16_HAN212GD1 (&_han212gd1)
+#define FNT16_HAN113GD1 (&_han113gd1)
+#define FNT16_HAN121GD1 (&_han121gd1)
+
+#define FNT24_HAN7MD1 (&_han7md1_font24)  /* 명조체 */
+#define FNT24_HAN7GD1 (&_han7gd1_font24)  /* 고딕체 */
+#define FNT24_HAN5GD1 (&_han5gd1_font24)  /* 샘물체 */
+
+#define FNT24_DEFHAN FNT24_HAN7MD1
+
+② registerengfont 함수의 매개 변수
+
+#define FNT16_ENGMD1 _ENGMD1_font
+#define FNT16_ENGMD2 _ENGMD2_font
+#define FNT16_ENGMD3 _ENGMD3_font
+#define FNT16_ENGMD4 _ENGMD4_font
+#define FNT16_ENGGD5 _ENGGD5_font
+#define FNT16_ENGMD6 _ENGMD6_font
+#define FNT16_ENGGS6 _ENGGS6_font
+
+#define FNT24_DEFENG NULL
+
+③ registerauxfont 함수의 매개 변수
+
+#define FNT16_ENGAUX1 _ENGAUX1_font  /* 명조체   */
+#define FNT16_ENGAUX2 _ENGAUX2_font  /* 고딕체   */
+#define FNT16_ENGAUX3 _ENGAUX3_font  /* 위첨자   */
+#define FNT16_ENGAUX4 _ENGAUX4_font  /* 아래첨자 */
+#define FNT16_ENGAUX5 _ENGAUX5_font  /* 이탤릭체 */
+#define FNT16_ENGAUX6 _ENGAUX6_font  /* 필기체   */
+
+#define FNT24_ENGAUX1 _ENGAUX1_font24  /* 명조체   */
+#define FNT24_ENGAUX2 _ENGAUX2_font24  /* 고딕체   */
+#define FNT24_ENGAUX3 _ENGAUX3_font24  /* 위첨자   */
+#define FNT24_ENGAUX4 _ENGAUX4_font24  /* 아래첨자 */
+#define FNT24_ENGAUX5 _ENGAUX5_font24  /* 이탤릭체 */
+#define FNT24_ENGAUX6 _ENGAUX6_font24  /* 필기체   */
+
+④ registerhgrfont 함수의 매개 변수
+
+#define FNT16_HGR1 _HGR1_font
+#define FNT16_ISPC _ISPC_font
+
+#define FNT24_ISPC _ISPC_font24
+
+⑤ registeregrfont 함수의 매개 변수
+
+#define FNT16_EGR1 _EGR1_font
+#define FNT16_EGR2 _EGR2_font
+#define FNT16_EGR3 _EGR3_font
+#define FNT16_EGR4 _EGR4_font
+#define FNT16_EGR5 _EGR5_font
+#define FNT16_EGR6 _EGR6_font
+
+⑥ registerkssfont 함수의 매개 변수
+
+#define FNT16_KSS1 _KSS1_font
+#define FNT16_IKS  _IKS_font
+
+#define FNT24_IKS _IKS_font24
+
+         헤더
+hanfnt24.h, hanfont.h
+
+         해설
+inithanlib이나 register...font 함수 등에 내장(linked-in) 표준 글
+꼴을 지정한다. 다음 표는 표준 글꼴 중에서 한글과 영문 글꼴들이다.
+┌─────────────┬───────────────────┬───────┬───────────────────────────┐ 
+│  글꼴 종류  │  매크로 상수      │  크기 │  글꼴명                   │ 
+├─────────────┼───────────────────┼───────┼───────────────────────────┤ 
+│  한글 글꼴  │  FNT16_HAN10MD1   │  16   │  10× 4× 4벌 명조체 복선 1 │ 
+│             │  FNT16_HAN8MD1    │       │  8× 4× 4벌 명조체 복선 1  │ 
+│             │  FNT16_HAN8MD2    │       │  8× 4× 4벌 명조체 복선 2  │ 
+│             │  FNT16_HAN8GD1    │       │  8× 4× 4벌 고딕체 복선 1  │ 
+│             │  FNT16_HAN8GS1    │       │  8× 4× 4벌 고딕체 단선 1  │ 
+│             │  FNT16_HAN8GD2    │       │  8× 4× 4벌 고딕체 복선 2  │ 
+│             │  FNT16_HAN8GS2    │       │  8× 4× 4벌 고딕체 복선 2  │ 
+│             │  FNT16_HAN8GD3    │       │  8× 4× 4벌 고딕체 복선 3  │ 
+│             │  FNT16_HAN412GS1  │       │  4× 1× 2벌 신고딕체       │ 
+│             │  FNT16_HAN213GD1  │       │  2× 1× 3벌                │ 
+│             │  FNT16_HAN212MD1  │       │  2× 1× 2벌 빨래꼴 명조    │ 
+│             │  FNT16_HAN212GD1  │       │  2× 1× 2벌 빨래꼴 고딕    │ 
+│             │  FNT16_HAN113GD1  │       │  1× 1× 3벌 샘물체 고딕    │ 
+│             │  FNT16_HAN121GD1  │       │  1× 2× 1벌                │ 
+│             ├───────────────────┼───────┼───────────────────────────┤ 
+│             │  FNT24_HAN7MD1    │  24   │  7× 2× 3벌 명조체 복선 1  │ 
+│             │  FNT24_HAN7GD1    │       │  7× 2× 2벌 고딕체 복선 1  │ 
+│             │  FNT24_HAN5GD1    │       │  5× 2× 2벌 고딕체 복선 1  │ 
+├─────────────┼───────────────────┼───────┼───────────────────────────┤ 
+│  영문 글꼴  │  FNT16_ENGMD1     │  16   │  명조체 복선 1 - 다벌체용 │ 
+│             │  FNT16_ENGMD2     │       │  명조체 복선 2            │ 
+│             │  FNT16_ENGMD3     │       │  명조체 복선 3 - 단벌체용 │ 
+│             │  FNT16_ENGMD4     │       │  명조체 복선 4            │ 
+│             │  FNT16_ENGGD5     │       │  고딕체 복선 5 - 단벌체용 │ 
+│             │  FNT16_ENGMD6     │       │  명조체 복선 6            │ 
+│             │  FNT16_ENGGS6     │       │  고딕체 단선 6            │ 
+└─────────────┴───────────────────┴───────┴───────────────────────────┘ 
+
+참고로, 표의 매크로 상수명에서 HAN, ENG 등은 글꼴의 종류를, M과 G
+는 명조, 고딕 등의 서체를, S와 D는 단선, 복선 등의 선 굵기를 의미
+한다. 한글 글꼴에서 중간 숫자는 벌 수(중성·종성의 벌 수가 모두 4
+일 때에는 초성 벌 수만 표시)를, 끝 숫자는 일련 번호를 뜻한다. 그리
+고 다벌체와 단벌체는 중성이 각각 4벌, 1벌인 글꼴을 일컫는다.
+가장 많이 쓰이는 한글 및 영문 글꼴은 표에 강조 문자로 표시해 
+놓았으며, 그 글꼴 조합은 명조체의 경우에 FNT16_HAN10MD1(== 
+DEFHANFONT), FNT16_ENGMD1(== DEFENGFONT)이고, 고딕체의 경우에 
+HAN8GD1, ENGMD1이며, 단벌체인 샘물체류의 경우에 HAN212GD1, ENGMD3
+이다. 다음 표는 표준 글꼴 중에서 그래픽, 영문 보조 및 KS 특수 문
+자 글꼴들을 나타낸다.
+┌─────────────────────┬─────────────────┬─────────────────┐ 
+│  글꼴 종류          │  16 크기        │  24 크기        │ 
+├─────────────────────┼─────────────────┼─────────────────┤ 
+│  한글 그래픽 글꼴   │  FNT16_HGR1     │  FNT24_ISPC     │ 
+│                     │  FNT16_ISPC     │                 │ 
+├─────────────────────┼─────────────────┼─────────────────┤ 
+│  영문 그래픽 글꼴   │  FNT16_EGR1     │  미제공         │ 
+│                     │  FNT16_EGR2     │                 │ 
+│                     │  FNT16_EGR3     │                 │ 
+│                     │  FNT16_EGR4     │                 │ 
+│                     │  FNT16_EGR5     │                 │ 
+│                     │  FNT16_EGR6     │                 │ 
+├─────────────────────┼─────────────────┼─────────────────┤ 
+│  영문 보조 글꼴     │  FNT16_ENGAUX1  │  FNT24_ENGAUX1  │ 
+│                     │  FNT16_ENGAUX2  │  FNT24_ENGAUX2  │ 
+│                     │  FNT16_ENGAUX3  │  FNT24_ENGAUX3  │ 
+│                     │  FNT16_ENGAUX4  │  FNT24_ENGAUX4  │ 
+│                     │  FNT16_ENGAUX5  │  FNT24_ENGAUX5  │ 
+│                     │  FNT16_ENGAUX6  │  FNT24_ENGAUX6  │ 
+├─────────────────────┼─────────────────┼─────────────────┤ 
+│  KS 특수 문자 글꼴  │  FNT16_KSS1     │  FNT24_IKS      │ 
+│                     │  FNT16_IKS      │                 │ 
+└─────────────────────┴─────────────────┴─────────────────┘ 
+
+한글 그래픽 글꼴은 구 NKP 한글에서 쓰인 2바이트 크기의 128개 그
+래픽 문자들이고, 영문 그래픽 글꼴은 1바이트 코드값이 0x80~0xff 
+범위인 128개의 특수 문자들이다. 영문 보조 글꼴은 1바이트 코드값
+이 0x21~0x7e인 ASCII 문자들이고, KS 특수 문자 글꼴은 KS 및 
+KSSM 코드에 정의되어 있는 1128자 분량의 특수 문자들이다. 참고
+로, 그래픽 문자와 특수 문자는 서로 같은 의미이다.
+그리고 매크로 상수명이 FNT..._I...인 글꼴들은 통신 프로그램인 
+이야기 6.1에서 제공되는 특수 문자들이다.
+
+
+   관련 함수
+inithanlib(출력), register...font
+
+   관련 상수
+DEF...FONT, FSG...
+
+ 관련 자료형
+...font_t
+FSG...
+═════════════════════════════════════════════════
+
+         기능
+내장 글꼴 세그먼트를 지정한다.
+
+         문법
+매크로 상수
+#define FSG16_HGMJ (&_hgmj16_fontseg)
+#define FSG16_HGGT (&_hggt16_fontseg)
+#define FSG16_HGSM (&_hgsm16_fontseg)
+#define FSG16_HGPG (&_hgpg16_fontseg)
+#define FSG24_HGMJ (&_hgmj24_fontseg)
+#define FSG24_HGGT (&_hggt24_fontseg)
+#define FSG24_HGSM (&_hgsm24_fontseg)
+#define FSG24_HGPG (&_hgpg24_fontseg)
+
+#define FSG16_ENMJ _ENMJ16_fontseg
+#define FSG16_ENGT _ENGT16_fontseg
+#define FSG16_ENSS _ENSS16_fontseg
+#define FSG16_ENPG _ENPG16_fontseg
+#define FSG24_ENMJ _ENMJ24_fontseg
+#define FSG24_ENGT _ENGT24_fontseg
+#define FSG24_ENSS _ENSS24_fontseg
+#define FSG24_ENPG _ENPG24_fontseg
+
+#define FSG16_DEFHAN FSG16_HGMJ
+#define FSG24_DEFHAN FSG24_HGMJ
+
+#define FSG16_DEFENG FSG16_ENMJ
+#define FSG24_DEFENG FSG24_ENMJ
+
+         헤더
+hanfntsg.h
+
+         해설
+내장(linked-in) 글꼴 세그먼트를 지정한다. 글꼴 세그먼트는 한글 
+2.1의 비트맵 글꼴 구조를 가지는 16 또는 24 크기의 글꼴을 뜻한다. 
+내장 글꼴 세그먼트는 글꼴 세그먼트 파일(*.FSG)에서 선두 128바이
+트의 헤더가 제외된 구조를 가지며, 라이브러리 파일 hanfntsg.lib에 
+포함되어 있다.
+글꼴 세그먼트는 한글의 경우에 글꼴을 표현하는 데 충분한 만큼
+의 벌 수가 있으므로 조합된 글꼴이 미려하다. 예를 들어 초성은 최대 
+14벌까지 있다. 다만 벌 수가 많으므로 당연히 메모리를 상당히 많이 
+차지한다는 단점이 있다. 다음 표는 한글 및 영문 글꼴 세그먼트들을 
+나열한 것이다.
+┌─────────────┬───────────────┬───────┬─────────┐ 
+│  글꼴 종류  │  매크로 상수  │  크기 │  글꼴명 │ 
+├─────────────┼───────────────┼───────┼─────────┤ 
+│  한글 글꼴  │  FSG16_HGMJ   │  16   │  명조체 │ 
+│             │  FSG16_HGGT   │       │  고딕체 │ 
+│             │  FSG16_HGSM   │       │  샘물체 │ 
+│             │  FSG16_HGPG   │       │  필기체 │ 
+│             ├───────────────┼───────┼─────────┤ 
+│             │  FSG24_HGMJ   │  24   │  명조체 │ 
+│             │  FSG24_HGGT   │       │  고딕체 │ 
+│             │  FSG24_HGSM   │       │  샘물체 │ 
+│             │  FSG24_HGPG   │       │  필기체 │ 
+├─────────────┼───────────────┼───────┼─────────┤ 
+│  영문 글꼴  │  FSG16_ENMJ   │  16   │  명조체 │ 
+│             │  FSG16_ENGT   │       │  고딕체 │ 
+│             │  FSG16_ENSS   │       │  샘물체 │ 
+│             │  FSG16_ENPG   │       │  필기체 │ 
+│             ├───────────────┼───────┼─────────┤ 
+│             │  FSG24_ENMJ   │  24   │  명조체 │ 
+│             │  FSG24_ENGT   │       │  고딕체 │ 
+│             │  FSG24_ENSS   │       │  샘물체 │ 
+│             │  FSG24_ENPG   │       │  필기체 │ 
+└─────────────┴───────────────┴───────┴─────────┘ 
+
+다음의 매크로 상수 FSG..._DEF...는 글꼴의 크기와 종류별로 마련된 
+내정 글꼴 세그먼트들이다. 이 글꼴들은 특별히 글꼴 종류를 지정할 
+필요가 없을 때 사용한다. 이 상수들은 주로 inithanlib 함수에 지정
+하는 데 쓰인다.
+
+∘  FSG16_DEFHAN: 16 크기의 내정 한글 글꼴 세그먼트
+∘  FSG16_DEFENG: 16 크기의 내정 영문 글꼴 세그먼트
+∘  FSG24_DEFHAN: 24 크기의 내정 한글 글꼴 세그먼트
+∘  FSG24_DEFENG: 24 크기의 내정 영문 글꼴 세그먼트
+
+   관련 함수
+inithanlib(출력), register...font
+
+   관련 상수
+DEF...FONT, FNT...
+
+ 관련 자료형
+...font_t
+HINFO...
+═════════════════════════════════════════════════
+
+         기능
+한글 표준 글꼴의 글꼴 구조 정보를 지정한다.
+
+         문법
+매크로 상수
+#define HINFO10X4X4 (&_hinfo10x4x4)
+#define HINFO8X4X4 (&_hinfo8x4x4)
+#define HINFO7X2X3 (&_hinfo7x2x3)
+#define HINFO7X2X2 (&_hinfo7x2x2)
+#define HINFO5X2X2 (&_hinfo5x2x2)
+#define HINFO4X1X2 (&_hinfo4x1x2)
+#define HINFO2X1X3 (&_hinfo2x1x3)
+#define HINFO2X1X2 (&_hinfo2x1x2)
+#define HINFO1X1X3 (&_hinfo1x1x3)
+#define HINFO1X2X1 (&_hinfo1x2x1)
+
+         헤더
+hanfnt24.h, hanfont.h
+
+         해설
+한글 표준 글꼴의 글꼴 구조 정보를 지정한다. 주로 loadhanfont... 
+함수에 한글 표준 글꼴과 더불어 지정된다. 한글 표준 글꼴 파일 내에
+는 글꼴 구조에 대한 정보가 내장되어 있지 않기 때문에 반드시 
+HINFO...를 지정해 주어야 한다.
+다음 표는 한글 표준 글꼴의 구조에 따라 지정할 기정의 매크로 
+상수들을 나열한 것이다.
+┌───────────────┬───────┬───────┬───────┐ 
+│  매크로 상수  │  초성 │  중성 │  종성 │ 
+├───────────────┼───────┼───────┼───────┤ 
+│  HINFO10X4X4  │  10벌 │  4벌  │  4벌  │ 
+│  HINFO8X4X4   │  8벌  │  4벌  │  4벌  │ 
+│  HINFO7X2X3   │  7벌  │  2벌  │  3벌  │ 
+│  HINFO7X2X2   │  7벌  │  2벌  │  2벌  │ 
+│  HINFO5X2X2   │  5벌  │  2벌  │  2벌  │ 
+│  HINFO4X1X2   │  4벌  │  1벌  │  2벌  │ 
+│  HINFO2X1X3   │  2벌  │  1벌  │  3벌  │ 
+│  HINFO2X1X2   │  2벌  │  1벌  │  2벌  │ 
+│  HINFO1X1X3   │  1벌  │  1벌  │  3벌  │ 
+│  HINFO1X2X1   │  1벌  │  2벌  │  1벌  │ 
+└───────────────┴───────┴───────┴───────┘ 
+
+이 표에서 주로 글꼴 구조는 초·중·종성의 벌 수에 따라 정해지며 글
+꼴 크기는 상관없음에 유의한다.
+매크로 상수 HINFO...의 실제인 외부 변수 _hinfo...는 아래와 같
+이 헤더 파일에 선언되어 있다.
+
+extern haninfo_t _hinfo...;
+
+위에서 haninfo_t형은 다음과 같이 정의되어 있는 구조체이다.
+
+typedef struct {
+    byte initial, medial, final;
+    fontindex_t fontindex;
+} haninfo_t;
+
+멤버 initial, medial, final은 각각 초성, 중성, 종성의 벌 수이다. 
+그리고 fontindex는 한글 글꼴의 조합표를 가지는 삼차원 배열을 가리
+키는 포인터이다. fontindex_t형의 정의는 다음과 같다.
+
+typedef const byte (far *fontindex_t)[2][MAXFONTINDEX + 1];
+
+멤버 fontindex에는 한글 표준 글꼴의 벌 수에 따라 기정의되어 있는 
+조합표인 외부 변수 _fontindex...가 주로 지정된다. 자세한 사항은 
+해당 설명을 참고한다.
+
+   관련 함수
+load...font...
+
+   관련 변수
+_fontindex...
+
+ 관련 자료형
+...font_t, haninfo_t
+
+     사용 예
+다음은 8× 4× 4벌 한글 표준 글꼴에 대응하는 매크로 상수 
+HINFO8X4X4의 실제인 외부 변수 _hinfo8x4x4의 정의 내용이다.
+
+haninfo_t _hinfo8x4x4 = {8, 4, 4, _fontindex8x4x4};
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제4장 자료형
+
+
+...font_t
+═════════════════════════════════════════════════
+
+         기능
+내장 글꼴의 자료형을 정의한다.
+
+         문법
+형 정의
+typedef hanfontinfo_t *hanfont_t;
+typedef linkedin_font_t engfont_t;
+typedef linkedin_font_t auxfont_t;
+typedef linkedin_font_t hgrfont_t;
+typedef linkedin_font_t egrfont_t;
+typedef linkedin_font_t kssfont_t;
+typedef linkedin_font_t usrfont_t;
+typedef linkedin_font_t hjafont_t;
+
+         헤더
+hanfnt24.h, hanfntsg.h, hanfont.h, hantypes.h
+
+         해설
+내장 글꼴(linked-in font)의 자료형을 정의한다. 한글을 제외한 나머
+지 모든 글꼴들은 아래와 같이 정의되어 있는 linkedin_font_t형을 재
+정의한 것이다. linkedin_font_t형은 링크되어 있는 내장 글꼴의 선두 
+바이트를 가리키는 원거리 포인터(far pointer)를 의미한다.
+
+typedef void far *linkedin_font_t;
+
+한글 글꼴의 자료형인 hanfont_t형은 한글 글꼴의 구조 정보를 가지는 
+아래와 같은 hanfontinfo_t형 구조체를 가리키는 포인터로 정의되어 
+있다.
+
+typedef struct {
+    linkedin_font_t header;
+    linkedin_font_t body;
+    fontindex_t fontindex;
+    byte initial, medial, final;
+} hanfontinfo_t;
+
+한글 글꼴 세그먼트의 경우에 header는 내장되어 있는 글꼴 헤더의 선
+두 바이트를 가리키는 포인터이고 나머지 멤버는 항상 NULL 또는 0의 
+값을 가진다.
+한글 표준 글꼴의 경우에 header는 항상 NULL이고, body는 내장되
+어 있는 글꼴의 선두 바이트를 가리키는 포인터, fontindex는 한글 글
+꼴의 조합표를 가지는 삼차원 배열을 가리키는 포인터이다. 그리고 
+initial, medial, final은 각각 초성, 중성, 종성의 벌 수이다. 
+fontindex_t형의 정의는 다음과 같다.
+
+typedef const byte (far *fontindex_t)[2][MAXFONTINDEX + 1];
+
+멤버 fontindex에는 한글 표준 글꼴의 벌 수에 따라 기정의되어 있는 
+조합표인 외부 변수 _fontindex...가 주로 지정된다. 자세한 사항은 
+해당 설명을 참고한다.
+
+   관련 함수
+inithan(초기화), inithanlib(출력), load...font..., get...font, 
+register...font
+
+   관련 변수
+_fontindex...
+
+   관련 상수
+FNT..., FSG..., HINFO...
+
+     사용 예
+다음은 16 크기의 8× 4× 4벌 명조체 한글 표준 글꼴 중의 하나에 대
+응하는 매크로 상수 FNT16_HAN8MD1의 실제인 외부 변수 _han8md1의 정
+의 내용이다.
+
+extern byte far _HAN8MD1_font[344][FS16X16];  ←  hanfont.h에 선언
+
+hanfontinfo_t _han8md1 = {
+    NULL, _HAN8MD1_font, _fontindex8x4x4, 8, 4, 4
+};
+
+위에서 _HAN8MD1_font는 링크되어 있는 글꼴(원거리 배열)의 선두를 
+의미한다. 이 때 배열명이 수식 등에서 쓰이면 그 배열의 선두를 가리
+키는 포인터값으로 변환됨을 상기한다.
+다음은 16 크기의 명조체 한글 글꼴 세그먼트에 대응하는 매크로 
+상수 FSG16_HGMJ의 실제인 _hgmj16_fontseg의 정의 내용이다.
+
+extern byte far _HGMJ16_fontseg[];  ←  hanfntsg.h에 선언
+
+hanfontinfo_t _hgmj16_fontseg = {
+    _HGMJ16_fontseg, NULL, NULL, 0, 0, 0
+};
+
+이상과 같은 정의 내용과 비교하여, 새로운 내장 한글 글꼴을 
+register...font 등의 함수로 등록하고자 할 때 필요한 한글 글꼴의 
+구조 정보를 정의하는 데 참고한다. 예를 들어서 앞에서 예로 든 
+_han8md1을 직접 사용하여 등록하려면 다음과 같이 한다.
+
+    registerhanfont(&_han8md1);
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+

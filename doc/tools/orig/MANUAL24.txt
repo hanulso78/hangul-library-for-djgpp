@@ -1,0 +1,1355 @@
+﻿입력 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 입력 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+line_...
+═════════════════════════════════════════════════
+
+         기능
+사용자가 저수준 입력을 제어할 수 있도록 행 입력을 받는다.
+
+         문법
+실제 함수
+line_t *line_getdata(byte *string, const byte *picture);
+int line_getdata_c(line_t **linep, const xkey_t *xkey);
+
+line_t *line_getline(byte *string, size_t n);
+int line_getline_c(line_t **linep, const xkey_t *xkey);
+
+line_t *line_getln(byte *string, size_t n);
+int line_getln_c(line_t **linep, const xkey_t *xkey);
+
+line_t *line_getlongline(byte *string, size_t maxlen,
+                         size_t fieldlen);
+int line_getlongline_c(line_t **linep, const xkey_t *xkey);
+
+line_t *line_getnumdata(char *string, const char *picture);
+int line_getnumdata_c(line_t **linep, const xkey_t *xkey);
+
+line_t *line_tinypad(tpadinfo_t *tpadinfo);
+int line_tinypad_c(line_t **linep, const xkey_t *xkey);
+
+         헤더
+haninp.h
+
+         해설
+행 편집이 가능한 기존의 입력 함수를 분할하여 사용자가 저수준 입력
+을 제어할 수 있도록 해 준다. 그럼으로써 이벤트 디스패처(event 
+dispatcher)와 같이 글쇠와 마우스 입력을 통합해서 처리해야 하는 경
+우를 손쉽게 구현할 수가 있다.
+기존의 행 입력 함수들은 내부적으로 다음과 같은 구조를 가지고 
+있다. ③번 저수준 입력이 함수 내부에 있음에 유의한다.
+
+① 입력 초기화
+② 입력 준비
+③ 저수준 입력(입력 대기 없이)
+④ 커서 표시(입력 없을 때) 또는 입력 처리
+⑤ 종료 확인 →  종료가 아니면 ②번으로
+⑥ 입력 종료
+
+
+이상에서 ③번 저수준 입력 부분을 함수 외부로 노출시켜야 사용자가 
+저수준 입력을 제어할 수 있게 된다. 그러기 위해서 기존의 입력 함수
+를 다음과 같은 세 부분으로 분할한다.
+
+ⓐ 입력 초기화 함수: 입력 초기화 →  입력 준비
+ⓑ 저수준 입력       확장 글쇠 입력
+ⓒ 입력 처리 함수:   커서 표시 또는 입력 처리 →  종료 확인
+                    →  입력 준비(종료가 아니면) 또는 입력 종료
+
+위와 같이 분할하여 ⓑ 부분과 입력 루프 제어는 사용자에게 제어권을 
+넘기고, ⓐ와 ⓒ 루틴만을 담당하는 별도의 함수를 두어 처리한다. 저
+수준 입력을 제외한 나머지 부분을 담당하는 실제 함수들은 다음과 같
+다.
+
+ⓐ 입력 초기화 함수: line_...
+ⓒ 입력 처리 함수:   line_..._c
+
+다음은 line_... 계열 함수를 써서 hget... 함수를 구현하는 전형적인 
+틀이다. 저수준 입력 제어와 입력 루프 제어권이 사용자에게 넘어와 
+있음에 주목한다.
+
+    int endkey;  ←  입력 결과 저장용
+    xkey_t xkey;
+    line_t *line;
+
+    line = line_...(......);   ←  입력 초기화
+    if (line == NULL) ......;  ←  초기화 실패 확인
+
+    do {
+        getxkey(&xkey);           ←  입력 대기 없이 확장 글쇠 입력
+        endkey = line_..._c(&line, &xkey);  ←  커서 표시·입력 처리
+    } while (!line_isend(line));  ←  입력 종료 확인
+
+다음은 line_... 계열 함수와 그에 대응하는 hget... 함수를 나열한 
+것이다.
+
+line_getdata...       hgetdata
+line_getline...       hgetline
+line_getln...         hgetln
+line_getlongline...   hgetlongline
+line_getnumdata...    hgetnumdata
+line_tinypad...       htinypad
+
+입력 초기화 함수 line_...의 매개 변수 지정 방법은 대응하는 
+hget... 함수와 동일하므로 해당 함수의 설명을 참조한다.
+line_... 함수의 반환값은 line_... 함수가 입력을 초기화하면서 
+내부적으로 할당한 line_t형 구조체를 가리키는 포인터이다. 이 구조
+체에 포함된 정보는 초기화 이후부터 입력이 종료될 때까지 각종 
+line_... 함수에 의해 기본적으로 참조되므로 사용자가 그 값을 보존
+해 두어야 한다. 또한 만약 초기화에 실패하면 NULL을 반환하므로 사
+용자는 반드시 반환값을 확인해야 한다. 전형적인 호출 방법은 다음과 
+같다.
+
+    line_t *line;  ←  포인터로 정의했음에 유의
+
+    line = line_...(......);   ←  입력 초기화
+    if (line == NULL) ......;  ←  초기화 실패 확인(반드시 확인!)
+
+입력을 초기화한 다음에는 사용자가 저수준 입력, 입력 처리 및 입력 
+루프 제어를 해야 한다.
+저수준 입력은 반드시 getxkey 함수를 써야 한다. 그것은 입력 처
+리 함수인 line_..._c 함수가 매개 변수로 확장 글쇠인 xkey_t형을 취
+하기 때문이다. 여기서 getxkey 함수는 입력을 대기하지 않는다는 점
+에 유의한다. getxkey 함수와 xkey_t형에 대해서는 해당 설명을 참고
+한다.
+저수준 입력을 받은 다음에는 입력받은 확장 글쇠를 지정하여 
+line_..._c 함수를 호출한다. 그러면 line_..._c 함수는 ⓒ의 과정을 
+따라 입력을 처리한다. 이 때 만약 주어진 글쇠에 의해 입력이 종료되
+면 line... 함수가 내부적으로 할당한 메모리를 모두 해제하고 포인터 
+line을 NULL로 만들어 입력이 종료되었음을 사용자에게 알린다.
+사용자는 line값이 NULL인지의 여부로 입력이 종료되었는지 파악
+할 수 있는데, 이 일은 line_isend 함수가 대신해 준다. 만약 입력이 
+종료되지 않았으면, 저수준 입력을 받는 곳부터 다시 반복한다.
+이상의 과정을 전형적인 코드로 나타내면 다음과 같다.
+
+    xkey_t xkey;  ←  포인터가 아님에 유의
+
+    ......
+    do {
+        getxkey(&xkey);            ←  입력 대기 없이 확장 글쇠 입력
+-        line_..._c(&line, &xkey);  ←  커서 표시·입력 처리
+    } while (!line_isend(line));   ←  입력 종료 확인
+
+여기서 마지막의 while문은 (line != NULL)과 동일하다.
+이상에서 보듯이 저수준 입력과 입력 루프 제어권이 사용자에게 
+있으므로 사용자는 루프의 적절한 곳에 원하는 코드를 자유롭게 삽입
+할 수가 있다. 이러한 가장 대표적인 경우가 마우스 입력의 지원과 입
+력 대기 중 작업이다. 이 중에서 마우스 입력 지원은 사용 예를 참고
+한다.
+
+         반환
+입력 초기화 함수 line_...의 반환값은 line_t형 포인터이다. 이 값은 
+이후부터 입력이 종료될 때까지 각종 line_... 계열 함수에 의해 참조
+된다. 만약 매개 변수 지정 오류나 메모리 부족 등의 이유로 입력 초
+기화에 실패하면 NULL을 반환한다.
+입력 처리 함수 line_..._c의 반환값은 입력 처리된 글쇠 코드이
+다. 이 값은 대응하는 hget... 함수의 반환값과 동일하다. 그래서 가
+로채기 함수 포인터 _hookhget...에 의해 글쇠 코드가 바뀌었으면 그 
+결과가 반영된다. 또한 입력이 종료될 때의 반환값인 최종적인 글쇠 
+코드는 실제 입력 코드에 상관없이 항상 ENTER(== CR) 또는 
+CANCEL(== ESC) 중의 하나가 된다.
+입력이 종료되면 line_..._c 함수는 line_... 함수가 내부적으로 
+할당했던 모든 메모리를 해제하고 매개 변수 *linep(== line)를 
+NULL로 만들어 입력이 종료되었음을 나타낸다.
+
+   관련 함수
+모든 행 입력 함수, line_calcurp, line_iscombi, line_isend, 
+line_isinfield, line_get..., line_getstr, line_putstr, 
+line_setcurp, line_setpxy0, line_setstr, line_str...
+
+ 관련 자료형
+xkey_t
+
+         주의
+입력이 종료되면 line_..._c 함수에 의해 매개 변수 line(실제로는 
+*linep)은 NULL의 값을 가지게 된다. 따라서 입력이 종료된 이후에, 
+line_isend 함수를 제외하고는 line의 정보를 참조하는 각종 함수들을 
+쓰면 절대로 안 된다(잘못된 값을 얻거나 메모리가 파괴된다). 입력 
+종료 여부가 가변적인 부분에서는 반드시 line_isend 함수로 입력 종
+료 여부를 확인한 후에 line을 참조해야 한다.
+
+     사용 예
+다음은 line_... 계열 함수를 써서 기존의 hgetln 함수를 구현하는 예
+이다. 참고로 endkey는 가장 최후에 입력된 글쇠 코드를 얻기 위한 변
+수이다.
+
+int usergetln(byte *string, size_t n)
+{
+    int endkey;
+    xkey_t xkey;
+    line_t *line;
+
+    line = line_getln(string, n);    ←  입력 초기화
+    if (line == NULL) return ERROR;  ←  초기화 실패 확인
+
+    do {
+        getxkey(&xkey);  ←  입력 대기 없이 확장 글쇠 입력
+        endkey = line_getln_c(&line, &xkey);  ←  커서 표시·입력 처리
+    } while (!line_isend(line));  ←  입력 종료 확인
+
+    return endkey;  ←  처리된 최종 입력 글쇠 반환
+}
+
+다음은 글쇠와 마우스 입력을 동시에 지원하는 입력의 예이다. 이를 
+구현하기 위하여 우선 글쇠와 마우스 입력을 통합하여 이벤트(event)
+라고 정의하고 이를 evn_t형으로 구체화한다. 이벤트를 다루는 부분은 
+크게 이벤트를 입력받는 evn_get 함수와 마우스 이벤트를 처리하는 
+evn_proc 함수, 그리고 글쇠 이벤트를 처리하는 main 함수 쪽의 
+line_... 계열 함수 호출 부분으로 나뉜다.
+글쇠 입력의 처리는 hgetlongline 함수의 경우와 다를 바 없으므
+로, evn_proc 함수에서 처리해 주는 마우스 이벤트만 설명하자면 다음 
+표와 같다.
+┌───────────────────┬───────────────┬─────────────────┐ 
+│  마우스 커서 위치 │  마우스 버튼  │  동 작          │ 
+├───────────────────┼───────────────┼─────────────────┤ 
+│  입력 필드 내부   │  왼쪽         │  입력 커서 이동 │ 
+│                   │  오른쪽       │  매크로 삽입    │ 
+├───────────────────┼───────────────┼─────────────────┤ 
+│  입력 필드 외부   │  왼쪽         │  <Enter> 입력   │ 
+│                   │  오른쪽       │  입력 필드 이동 │ 
+└───────────────────┴───────────────┴─────────────────┘ 
+
+#include <string.h>
+
+#include "ascii.h"
+#include "extkey.h"
+#include "hancolor.h"
+#include "hanin.h"
+#include "haninp.h"
+#include "hanlib.h"
+#include "hanmeq.h"
+#include "hanmou.h"
+
+#define MAXLEN     40
+#define FIELDLEN   25
+#define MOUSEMACRO "한라프로"
+
+typedef enum {INPDEV_NONE, INPDEV_KEY, INPDEV_MOUSE} inpdev_t;
+
+typedef struct {
+    inpdev_t inpdev;
+    xkey_t xkey;
+    moubtnstat_t moubtn;
+    int moupx, moupy;
+} evn_t;
+
+#define evn_getinpdev(evn) ((evn)->inpdev)
+#define evn_getxkey(evn) (&(evn)->xkey)
+#define evn_setxkey(evn, key) xkey_set(&(evn)->xkey, key)
+#define evn_getmoubtn(evn) ((evn)->moubtn)
+#define evn_getmoupx(evn) ((evn)->moupx)
+#define evn_getmoupy(evn) ((evn)->moupy)
+#define evn_islbtn(evn) (mou__isldown(evn_getmoubtn(evn)))
+#define evn_isrbtn(evn) (mou__isrdown(evn_getmoubtn(evn)))
+
+void evn_get(evn_t *evn)
+{
+    mouevnque_t *mouevn;
+
+    /* 이벤트 초기화 */
+
+    evn->inpdev = INPDEV_NONE;
+    xkey_set(&evn->xkey, NUL);
+    evn->moubtn = BTN_NONE;
+    evn->moupx = evn->moupy = 0;
+
+    /* 마우스 이벤트 큐 먼저 확인 */
+
+    mouevn = meq_getevn();
+
+    /* 마우스 이벤트가 없으면 글쇠 이벤트 확인 */
+
+    if (mouevn == NULL) {
+        getxkey(&evn->xkey);
+        if (xkey_isinput(&evn->xkey)) evn->inpdev = INPDEV_KEY;
+        return;
+    }
+
+    /* 왼쪽 마우스 버튼 누름 확인 */
+
+    if (meq_isldownevn(mouevn)) {
+        evn->inpdev = INPDEV_MOUSE;
+        evn->moubtn = BTN_L;
+        evn->moupx = meq_getpx(mouevn);
+        evn->moupy = meq_getpy(mouevn);
+        return;
+    }
+
+    /* 오른쪽 마우스 버튼 누름 확인 */
+
+    if (meq_isrdownevn(mouevn)) {
+        evn->inpdev = INPDEV_MOUSE;
+        evn->moubtn = BTN_R;
+        evn->moupx = meq_getpx(mouevn);
+        evn->moupy = meq_getpy(mouevn);
+        return;
+    }
+}
+
+void line_insertmacro(line_t *line)
+{
+    bool iscombi;
+    int macrolen, i;
+    byte *str;
+
+    /* 한글 조합 중인지 확인 */
+
+    iscombi = line_iscombi(line);
+
+    /* 한글 조합 중이면 완결시키고 입력 버퍼를 얻음 */
+
+    str = line_getstr(line, true);
+
+    /* 한글이 조합 중이었으면, */
+    /* 커서를 조합 중인 한글 직후로 한 칸 전진 */
+    /* 현재 커서 위치 이후를 변경할 것이므로 lastp값은 보존 */
+
+    if (iscombi)
+        line_setcurp(line, line_getcurp(line) + 2,
+                     line_getlastp(line));
+
+    /* 공백을 삽입할 공간이 충분한지 확인 */
+
+    if (line_getcurp(line) + 4 >= line_getmax(line)) return;
+
+    /* 매크로의 길이만큼 공백을 삽입 */
+
+    macrolen = strlen(MOUSEMACRO);
+    for (i = 0; i < macrolen; i++)
+        line_streins(line);  ←  공백 문자 하나를 삽입
+
+    /* 널 종료 문자를 제외하고 매크로를 복사 */
+
+    strncpy(str + line_getcurp(line), MOUSEMACRO, macrolen);
+
+    /* 수정된 입력 버퍼를 line에 설정 */
+
+    line_setstr(line, str);
+
+    /* 수정된 부분만 화면에 갱신 */
+
+    line_putstr(line, false);
+}
+
+void evn_proc(line_t *line, evn_t *evn)
+{
+    int newpos;
+
+    /* 마우스 이벤트가 없으면 복귀 */
+
+    if (evn_getinpdev(evn) != INPDEV_MOUSE) return;
+
+    /* 입력 필드의 안과 밖 어느 쪽에서 마우스 버튼이 */
+    /* 눌려졌는지에 따라 이벤트를 처리               */
+
+    if (line_isinfield(line, evn_getmoupx(evn),
+        evn_getmoupy(evn))) {
+
+        if (evn_islbtn(evn) || evn_isrbtn(evn)) {
+
+            /* 현재 위치를 이동 */
+
+            newpos = line_calcurp(line, evn_getmoupx(evn));
+            line_setcurp(line, newpos, newpos);
+
+            /* 매크로를 삽입 */
+
+            if (evn_isrbtn(evn))
+                line_insertmacro(line);
+        }
+
+    } else {  /* 바깥쪽 경우 */
+
+        if (evn_islbtn(evn))  /* <Enter> 글쇠 생성 */
+            evn_setxkey(evn, ENTER);
+        else if (evn_isrbtn(evn)) {  /* 입력 필드 이동 */
+            line_setpxy0(line, evn->moupx, evn_getmoupy(evn));
+            line_putstr(line, true);
+        }
+    }
+}
+
+void main(void)
+{
+    byte string[MAXLEN + 1];
+    line_t *line;
+    evn_t evn;
+    xkey_t *xkey;
+
+    /* 라이브러리 초기화 및 마우스 표시 */
+
+    inithanlib(FIXRESMODE, HANDETECT, DEFHANFONT, DEFENGFONT);
+    if (hgraphresult()<NOERROR)
+        puterr("This program does not run in MDA, CGA or EGA!",
+               1);
+
+    if (meq_init(MOU_ARROW) < NOERROR)
+        puterr("This program requires a mouse!", 1);
+
+    mou_show();
+
+    /* 사용법 표시 */
+
+    hsetcolor(LIGHTGRAY);
+    hgotoxy(1, 12);
+    hprintxf("$15c<< 입력 필드 내부 >>\n");
+    hprintxf("마우스 $14c왼쪽$c 버튼:   $15c커서 이동\n");
+    hprintxf("마우스 $14c오른쪽$c 버튼: "
+             "$15c단어(매크로) 삽입\n");
+    hprintxf("\n$15c<< 입력 필드 외부 >>\n");
+    hprintxf("마우스 $14c왼쪽$c 버튼:   "
+             "$15c<Enter> 글쇠 생성\n");
+    hprintxf("마우스 $14c오른쪽$c 버튼: $15c입력 필드 이동\n");
+
+    /* 긴 행 입력의 초기화 */
+
+    hsetcolor(WHITE);
+    hsetbkcolor(BLUE);
+    hgotoxy(1, 3);
+    strcpy(string, "아무 거나 입력하세요.");
+
+    line = line_getlongline(string, MAXLEN, FIELDLEN);
+    if (line == NULL) puterr("Out of memory!", 1);
+
+    /* 주루프 */
+
+    do {
+        /* 이벤트 얻기 */
+
+        evn_get(&evn);
+
+        /* 이벤트 처리 */
+
+        evn_proc(line, &evn);
+
+        /* 글쇠 입력이 있으면 처리, 없으면 커서 깜빡이기 */
+
+        xkey = evn_getxkey(&evn);
+        line_getlongline_c(&line, xkey);
+
+        /* 상태 표시 */
+
+        if (xkey_isinput(xkey))
+            hprintxfxy(1, 5, "$4b$14c글쇠 코드:$c %04XH  "
+                       "$14c주사 코드:$c %04XH, "
+                       "$14c쉬프트 상태:$c %04XH",
+                       xkey_get(xkey), xkey_getscan(xkey),
+                       xkey_getstatus(xkey));
+        if (!line_isend(line) &&
+            evn_getinpdev(&evn) > INPDEV_NONE) {
+            hprintxfxy(1, 6, "$4b$14c현재 위치:$c %2d  "
+                       "$14c직전(갱신될) 위치:$c %2d",
+                       line_getcurp(line), line_getlastp(line));
+            hprintxfxy(1, 7, "$4b$14c현재 버퍼 내용:$c"
+                       " \"%-40s\"", line_getstr(line, false));
+        }
+
+    } while (!line_isend(line));
+
+    /* 결과 표시 */
+
+    hgotoxy(1, 9);
+    hprintf("입력 결과: \"%s\"\n", string);
+
+    /* 글쇠 입력 대기 */
+
+    hprintf("아무 글쇠나 누르세요...");
+    hpause();
+}
+line_calcurp
+═════════════════════════════════════════════════
+
+         기능
+주어진 좌표를 상대 입력 커서 위치로 환산한다.
+
+         문법
+실제 함수
+int line_calcurp(line_t *line, int px);
+
+         헤더
+haninp.h
+
+         해설
+상대 그래픽 좌표 px로 주어진 좌표를 line으로 입력을 받고 있는 입
+력 필드의 선두에 대한 상대 입력 커서 위치로 환산해 준다. line은 
+입력이 진행 중인 임의의 행 입력 정보일 수 있다.
+이 함수는 마우스 지원 함수로서, 어떤 마우스 이벤트가 발생했을 
+때 마우스 커서가 입력 필드 내에서 어느 위치에 놓여 있는지 알아내
+는 데 쓰인다. 이 함수의 반환값은 line_setcurp 함수에 지정하여 입
+력 커서 위치를 변경하는 데 쓰인다.
+입력 함수에 상관없이 상대 입력 커서 위치는 계산 방법은 다음과 
+같다. 만약 px가 입력 필드 내에 있다면 그 값은 0～(필드 폭-1) 범위
+의 값을 가지게 된다.
+
+   상대 입력 커서 위치 = (px - px0) / 자간
+
+위에서 px0는 입력 필드 좌상단의 상대 그래픽 x 좌표이다.
+참고로, 대부분의 입력 함수에서 화면 상의 입력 필드 선두는 입
+력 버퍼(문자열)의 선두에 대응하므로, 이 계산 결과는 실제 입력 커
+서 위치를 의미한다. 반면에 line_getlongline 함수에서만은 예외로 
+그 둘이 일치하지 않으므로, 계산 결과는 입력 버퍼가 아닌 화면 상의 
+입력 필드 선두에 대한 상대 커서 위치가 된다.
+
+         반환
+주어진 좌표를 상대 입력 커서 위치로 환산한 값을 반환한다.
+
+   관련 함수
+line_..., line_calcurp, line_setcurp
+
+ 관련 자료형
+line_t
+line_iscombi
+═════════════════════════════════════════════════
+
+         기능
+한글 조합 중인지 알아낸다.
+
+         문법
+매크로 함수
+bool line_iscombi(line_t *line);
+
+         헤더
+haninp.h
+
+         해설
+line으로 입력이 진행 중인 입력 필드에서 현재 한글이 조합 중인지의 
+여부를 알아낸다.
+
+         반환
+한글이 조합 중이면 true를, 그렇지 않으면 false를 반환한다.
+
+   관련 함수
+line_..., line_isend
+
+ 관련 자료형
+line_t
+
+     사용 예
+line_str... 함수의 사용 예를 참고한다.
+line_isend
+═════════════════════════════════════════════════
+
+         기능
+입력이 종료되었는지 알아낸다.
+
+         문법
+매크로 함수
+bool line_isend(line_t *line);
+
+         헤더
+haninp.h
+
+         해설
+행 입력 정보 line으로 받던 입력이 종료되었는지 알아낸다. line은 
+입력이 진행 중인 임의의 행 입력 정보일 수 있다.
+
+         반환
+입력이 종료되었으면 true를, 그렇지 않으면 false를 반환한다.
+
+   관련 함수
+line_..., line_iscombi
+
+ 관련 자료형
+line_t
+
+     사용 예
+line_... 함수의 사용 예를 참고한다.
+line_isinfield
+═════════════════════════════════════════════════
+
+         기능
+주어진 좌표가 입력 필드 내에 있는지 알아낸다.
+
+         문법
+실제 함수
+bool line_isinfield(line_t *line, int px, int py);
+
+         헤더
+haninp.h
+
+         해설
+상대 그래픽 좌표 [px, py]가 line으로 입력을 받고 있는 입력 필드 내
+이면 true를 반환한다. line은 입력이 진행 중인 임의의 행 입력 정보
+일 수 있다.
+이 함수는 마우스 지원 함수로서, 어떤 마우스 이벤트가 발생했을 
+때 마우스 커서가 입력 필드 위에 있는지의 여부를 확인하는 데 사용
+된다.
+입력 필드(input field)는 line을 사용하는 입력에서 입력이 이루
+어지는 화면 상의 영역을 의미한다. 다시 말해서 입력 커서가 이동할 
+수 있는 영역이라 보면 된다. 입력 필드의 크기는 다음 식과 같이 계
+산된다.
+
+∘  점 단위 폭:   문자 단위 필드 폭(field width) ×  자간
+∘  점 단위 높이: 행간(line space)
+
+line_getlongline... 함수에서는 매개 변수 fieldlen의 값이, 그 외의 
+함수에서는 입력 문자열의 최대 길이가 필드 폭을 의미한다.
+
+         반환
+주어진 좌표가 입력 필드 내이면 true를, 그렇지 않으면 false를 반환
+한다.
+
+   관련 함수
+line_..., line_calcurp, line_setcurp
+
+ 관련 자료형
+line_t
+
+     사용 예
+line_setcurp 함수의 사용 예를 참고한다.
+line_get...
+═════════════════════════════════════════════════
+
+         기능
+행 입력 정보를 알아낸다.
+
+         문법
+매크로 함수
+int line_getcurp(line_t *line);
+int line_getlastp(line_t *line);
+int line_getmax(line_t *line);
+int line_getpx0(line_t *line);
+int line_getpy0(line_t *line);
+
+         헤더
+haninp.h
+
+         해설
+현재 입력이 진행 중인 행 입력 정보 line에서 각종 정보를 알아낸다. 
+다음은 각 함수와 반환하는 입력 정보들을 나열한 것이다.
+
+∘  line_getcurp  현재 커서 위치를 알아낸다.
+∘  line_getlastp 직전 커서 위치를 알아낸다.
+∘  line_getmax   입력 필드의 문자 단위 길이를 알아낸다.
+∘  line_getpx0   입력 필드 선두의 점 단위 x 좌표값을 알아낸다.
+∘  line_getpy0   입력 필드 선두의 점 단위 y 좌표값을 알아낸다.
+
+         반환
+행 입력 정보로부터 해당 정보를 알아내어 반환한다.
+
+   관련 함수
+line_..., line_getstr..., line_putstr, line_setstr
+
+ 관련 자료형
+line_t
+
+line_getstr
+═════════════════════════════════════════════════
+
+         기능
+입력 버퍼를 얻는다.
+
+         문법
+매크로 함수
+byte *line_getstr(line_t *line, bool fixcombi);
+
+         헤더
+haninp.h
+
+         해설
+line으로 입력을 받고 있을 때 그 입력 버퍼(문자열)를 가리키는 문자
+열 포인터를 얻는다. line은 입력이 진행 중인 임의의 행 입력 정보일 
+수 있다. 이 때 매개 변수 fixcombi가 true일 경우에 한글이 조합 중
+이면 조합을 완결시킨다. false이면 조합을 완결시키지 않는다.
+fixcombi가 true일 경우에 한글 조합이 중단되므로 입력을 방해한
+다는 점에 유의해야 한다. 후자의 경우 입력을 방해하지는 않지만, 한
+글 조합 중이라면 조합 중인 한글은 입력 버퍼에 반영되지 않는다. 왜
+냐 하면 조합 중인 한글은 커서로만 보일 뿐 아직 문자로서 실제 생성
+되지는 않은 상태이기 때문이다. 그래서 이런 경우에 조합 중인 한글 
+위치에는 공백이나 다른 문자가 있을 수 있다.
+line_setstr 함수로 입력 버퍼에 어떤 변경을 가하려면 반드시 한
+글 조합을 완결시키도록 line_getstr 함수를 호출해야 한다. 이는 조
+합 중일 때에는 입력 버퍼를 변경할 수 없기 때문이다.
+반면에 단순히 현재 입력 중인 내용을 확인하고 싶은 용도라면, 
+한글 조합을 방해해서는 안 되므로 fixcombi를 false로 지정해야 호출
+해야 한다.
+
+         반환
+입력 버퍼를 가리키는 문자열 포인터를 반환한다.
+
+         주의
+반환된 문자열 포인터는 애당초 입력 함수 line_...의 매개 변수로 지
+정된 입력 버퍼와 다를 수 있다. 따라서 그 입력 버퍼가 입력 중인 실
+제 입력 버퍼와 일치한다고 가정하는 것은 오류를 유발할 수 있다. 그
+리고 이 포인터는 입력이 종료되기 직전까지만 유효하다.
+
+   관련 함수
+line_..., line_get..., line_getstr, line_setstr
+
+ 관련 자료형
+line_t
+
+     사용 예
+    byte *str;
+
+    str = line_getstr(line, false);
+    hprintfxy(1, 1, "현재 버퍼 내용: %-30s", str);
+
+필드 폭이 30인 현재 버퍼의 내용을 알아보기 위해 [1, 1] 위치에 출
+력한다. 이 때 한글 조합을 방해하지 않도록 매개 변수 fixcombi를 
+false로 지정했음에 유의한다.
+line_putstr
+═════════════════════════════════════════════════
+
+         기능
+입력 필드를 갱신한다.
+
+         문법
+매크로 함수
+void line_putstr(line_t *line, bool putall);
+
+         헤더
+haninp.h
+
+         해설
+line으로 입력을 받고 있는 입력 필드의 내용을 갱신한다. line은 입
+력이 진행 중인 임의의 행 입력 정보일 수 있다. 여기서 갱신(update)
+은 변경된 부분만을 화면에 출력한다는 의미이다.
+매개 변수 putall이 false이면, 변경된 부분만을 갱신한다. 그 값
+이 true이면 입력 필드 전체를 갱신한다. 만약 line_setpxy0로 입력 
+필드의 위치를 옮겼거나 line_setstr로 입력 필드 전체를 변경했다면, 
+putall을 true로 지정해서 line_putstr을 호출해 주어야 그 결과가 화
+면에 반영된다.
+만약 line_setstr 함수로 입력 버퍼의 일부만을 변경했다면, 변경
+된 부분의 선두 위치를 line_setcurp 함수의 매개 변수 lastp에 지정
+하여 호출한 후에, putall을 false로 지정하여 line_putstr을 호출해 
+주면 된다.
+그러면 line_putstr 함수는 line_setcurp에 지정되었던 curp와 
+lastp 중에서 작은 값이 가리키는 위치 이후부터 널 문자('\0’) 직전
+까지의 입력 버퍼 내용을 화면에 출력한다.
+
+   관련 함수
+line_..., line_get..., line_getstr, line_setstr, line_str...
+
+ 관련 자료형
+line_t
+
+     사용 예
+    if (......) {
+        line_setstr(line, default_string);
+        line_putstr(line, true);
+    }
+
+위의 예는 어떤 조건이 만족되었을 때 미리 정해져 있는 문자열 
+default_string의 내용으로 입력 버퍼를 설정하는 방법을 보여 준다.
+line_setcurp
+═════════════════════════════════════════════════
+
+         기능
+현재 커서 위치를 변경한다.
+
+         문법
+매크로 함수
+void line_setcurp(line_t *line, int curp, int lastp);
+
+         헤더
+haninp.h
+
+         해설
+행 입력 정보 line을 사용한 입력에서 현재 커서 위치를 curp로 이동
+시킨다. 입력 버퍼(문자열)의 내용을 사용자가 직접 조작하지 않은 한 
+lastp는 curp값에 일치시키면 된다.
+이 함수는 마우스 지원 함수로서, 어떤 마우스 이벤트가 발생했을 
+때 마우스 커서가 있는 위치로 입력 커서를 이동시키는 데 쓴다. 마우
+스 커서의 위치 판정과 환산에는 line_isinfield와 line_calcurp 함수
+를 쓴다.
+line_setcurp 함수가 호출되면, curp와 lastp의 값을 검사하여 그 
+위치에 입력 커서가 놓일 수 있는지 확인한다. 만약 커서가 놓일 수 
+없는 위치이면, 놓일 수 있는 가장 가까운 곳으로 위치를 조정한다. 
+그러므로 사용자는 커서 위치가 올바른지 확인할 필요가 없다.
+lastp값은 line_putstr 함수에 영향을 미친다. 만약 line_setstr 
+함수로 입력 버퍼의 내용이 변경되었다면, line_putstr 함수로 변경된 
+내용을 화면에 출력하기 전에, 변경된 부분의 선두 위치를 lastp에 지
+정하여 line_setcurp를 호출해 주어야 한다.
+예를 들어 버퍼가 완전히 다 바뀌었다면, lastp를 0으로 지정하여 
+line_setcurp를 호출해 주어야 한다. 그러면 line_putstr은 lastp로 
+지정된 위치 이후의 내용만 화면에서 갱신(출력)한다(단, line_putstr
+의 매개 변수 putall이 false일 때).
+참고로, 입력 버퍼는 그대로 두고 현재 커서 위치만을 변경했을 
+때에는, 사용자가 line_putstr 함수를 호출해서 직접 입력 필드를 갱
+신해 줄 필요가 없다.
+
+   관련 함수
+line_..., line_calcurp, line_isinfield, line_putstr, line_setstr
+
+ 관련 자료형
+line_t
+
+     사용 예
+[px, py]가 마우스 커서 위치의 상대 그래픽 좌표라고 할 때, 다음 예
+는 현재 입력 커서 위치를 마우스 커서가 있는 위치로 옮겨 준다. 만
+약 그 위치에 입력 커서가 놓일 수 없다면, 가장 가까운 곳으로 조정
+한다.
+
+int newpos;
+
+if (line_isinfield(line, px, py)) {
+    newpos = line_calcurp(line, px);
+    line_setcurp(line, newpos, newpos);
+}
+line_setpxy0
+═════════════════════════════════════════════════
+
+         기능
+입력 필드의 위치를 재설정한다.
+
+         문법
+실제 함수
+void line_setpxy0(line_t *line, int px0, int py0);
+
+         헤더
+haninp.h
+
+         해설
+line으로 입력을 받고 있는 입력 필드의 위치를 상대 그래픽 좌표 
+[px0, py0]으로 재설정(이동)한다. line은 입력이 진행 중인 임의의 행 
+입력 정보일 수 있다.
+재설정된 결과가 화면에 반영되지는 않으므로, 화면 상의 입력 필
+드 전체를 옮겨 주려면, 매개 변수 putall을 true로 지정해서 
+line_putstr 함수를 호출해 주어야 한다. 다만, 만약 hputimage 등으
+로 이미 입력 필드가 화면 상에서 옮겨져 있다면, 굳이 line_putstr을 
+호출해 줄 필요는 없다.
+
+   관련 함수
+line_..., line_putstr
+
+ 관련 자료형
+line_t
+
+     사용 예
+[px, py]가 마우스 커서 위치의 상대 그래픽 좌표라고 할 때, 다음 예
+는 어떤 조건이 만족했을 때 입력 필드 좌상단의 위치를 마우스 커서
+가 있는 위치로 옮겨 준다. 입력 필드 전체를 재출력해야 하므로 
+line_putstr의 매개 변수 putall을 true로 지정했다.
+
+    if (......) {
+        line_setpxy0(line, px, py);
+        line_putstr(line, true);
+    }
+line_setstr
+═════════════════════════════════════════════════
+
+         기능
+입력 버퍼를 설정한다.
+
+         문법
+매크로 함수
+void line_setstr(line_t *line, byte *str);
+
+         헤더
+haninp.h
+
+         해설
+line으로 입력받는 입력 버퍼(문자열)의 내용을 설정(변경)한다. line
+은 입력이 진행 중인 임의의 행 입력 정보일 수 있다.
+매개 변수 str은 line_getstr으로 얻은 포인터이어도 되고 전혀 
+새로운 문자열이어도 된다. 후자의 경우에 line_setstr은 입력 버퍼에 
+새 문자열을 적절하게 복사한다.
+한글 조합 중에는 이 함수를 호출할 수가 없다. 따라서 입력 버퍼
+의 내용을 수정하려면, 문자열 포인터를 얻기 위해 line_getstr 함수
+를 호출할 때 fixcombi를 true로 설정해서 조합을 완결시켜 주어야만 
+한다.
+이 함수를 사용한 후에는 반드시 line_putstr 함수를 호출해서 입
+력 필드를 갱신해 주어야 한다. 만약 입력 버퍼의 내용 전체가 바뀌었
+다면, putall을 true로 지정하여 line_putstr 함수를 호출하면 된다. 
+반면에 일부만 수정되었다면 수정된 부분의 선두 위치를 line_setcurp
+의 매개 변수 lastp에 지정해 준 후에 putall을 false로 지정하여 
+line_putstr을 호출한다. 그러면 수정된 부분만 화면에 재출력된다.
+   관련 함수
+line_..., line_get..., line_getstr, line_putstr, line_str...
+
+ 관련 자료형
+line_t
+
+         주의
+한글 조합 중에 line_setstr를 호출하면 아무 일도 하지 않는다.
+
+     사용 예
+    byte *str;
+    int pos;
+
+    str = line_getstr(line, true);
+    ......  ←  입력 버퍼 조작
+    line_setcurp(line, line_getcurp(line), pos);
+    line_setstr(line, str);
+    line_putstr(line, false);
+
+위는 입력 버퍼 str에서 pos 위치 이후를 변경했을 때 입력 버퍼 및 
+화면 상의 입력 필드를 갱신하는 예이다. 입력 버퍼는 line_str... 함
+수들을 써서 조작할 수 있다.
+line_str...
+═════════════════════════════════════════════════
+
+         기능
+입력 버퍼를 조작한다.
+
+         문법
+매크로 함수
+void line_strhins(line_t *line);
+void line_streins(line_t *line);
+void line_strhdel(line_t *line);
+
+         헤더
+haninp.h
+
+         해설
+이 함수들은 line으로 입력을 받고 있는 입력 버퍼의 현재 커서 위치
+에 공백 문자를 삽입하거나 한 문자를 삭제한다. line은 입력이 진행 
+중인 임의의 행 입력 정보일 수 있다. 이 함수를 이용하여 커서 위치
+에 특정한 문자열을 삽입하거나 삭제할 수 있다.
+line_strhins는 현재 커서 위치에 공백 문자(blank) 2개를 삽입
+한다. 이 때 입력 함수에 따라 적절하게 삽입을 처리하는데, 필드 끝
+이나 분리자 등에 의하여 삽입이 불가능하면 삽입해 주지 않으므로 유
+의한다. line_streins는 공백 문자 1개를 삽입한다.
+line_strhdel은 현재 커서 위치에서 한 문자를 삭제한다. 그 문자
+가 한글이면 2바이트, 영문이면 1바이트를 삭제한다.
+이 함수들을 호출한 이후에 반드시 line_putstr을 호출하여 입력 
+버퍼의 조작 결과를 화면에 갱신해 주어야 한다.
+
+   관련 함수
+line_..., line_putstr, line_setstr, str...
+
+ 관련 자료형
+line_t
+
+         주의
+공백 문자를 삽입할 때에는 그 전에 먼저 삽입 가능한 공간이 있는지 
+확인해 주어야 한다. 그렇지 않고, line_strhins나 line_eins 함수 호
+출 후에 확인 없이 무조건 현재 커서 위치에 문자를 설정하면, 기존의 
+문자 위에 덮어 쓸 가능성이 있다.
+
+     사용 예
+다음의 line_insertmacro 함수는 현재 커서 위치에 매크로 상수 
+MOUSEMACRO로 정의되어 있는 문자열을 삽입해 준다. 매크로 삽입 전에 
+삽입할 공간이 충분한지 확인하는 점에 유의한다.
+
+#define MOUSEMACRO "한라프로"  ←  삽입할 매크로
+
+void line_insertmacro(line_t *line)
+{
+    bool iscombi;
+    int macrolen, i;
+    byte *str;
+
+    /* 한글 조합 중인지 확인 */
+
+    iscombi = line_iscombi(line);
+
+    /* 한글 조합 중이면 완결시키고 입력 버퍼를 얻음 */
+
+    str = line_getstr(line, true);
+
+    /* 한글이 조합 중이었으면, */
+    /* 커서를 조합 중인 한글 직후로 한 칸 전진 */
+    /* 현재 커서 위치 이후를 변경할 것이므로 lastp값은 보존 */
+
+    if (iscombi)
+        line_setcurp(line, line_getcurp(line) + 2,
+                     line_getlastp(line));
+
+    /* 공백을 삽입할 공간이 충분한지 확인 */
+
+    if (line_getcurp(line) + 4 >= line_getmax(line)) return;
+
+    /* 매크로의 길이만큼 공백을 삽입 */
+
+    macrolen = strlen(MOUSEMACRO);
+    for (i = 0; i < macrolen; i++)
+        line_streins(line);  ←  공백 문자 하나를 삽입
+
+    /* 널 종료 문자를 제외하고 매크로를 복사 */
+
+    strncpy(str + line_getcurp(line), MOUSEMACRO, macrolen);
+
+    /* 수정된 입력 버퍼를 line에 설정 */
+
+    line_setstr(line, str);
+
+    /* 수정된 부분만 화면에 갱신 */
+
+    line_putstr(line, false);
+}
+pause
+═════════════════════════════════════════════════
+
+         기능
+글쇠를 누를 때까지 대기한다.
+
+         문법
+매크로 함수
+void pause(void);
+
+         헤더
+hanin.h, hanout.h
+
+         해설
+저수준의 글쇠 입력 함수이며, 사용자가 글쇠를 누를 때까지 대기한
+다. 즉, 사용자가 아무 글쇠나 입력할 때까지 프로그램 수행을 일시적
+으로 중단한다.
+
+   관련 함수
+getkey, getxch, keypressed
+
+     사용 예
+    hputs("아무 글쇠나 입력하십시오...");
+    pause();
+shiftstatus
+═════════════════════════════════════════════════
+
+         기능
+현재 각종 쉬프트 글쇠의 눌려진 상태를 알아본다.
+
+         문법
+실제 함수
+bool shiftstatus(int shiftkey);
+
+         헤더
+hanin.h, hanout.h
+
+         해설
+저수준의 함수이며, 현재 각종 쉬프트 글쇠의 눌려진 상태를 알아본
+다. 매개 변수 shiftkey에 쉬프트 글쇠를 지정하는데 다음의 
+shiftstatus_t형 열거 상수 중 하나를 지정할 수 있다.
+┌───────────────┬─────────┐ 
+│  열거 상수    │  실제값 │ 
+├───────────────┼─────────┤ 
+│  NO_SHIFT     │  0x0000 │ 
+│  RIGHT_SHIFT  │  0x0001 │ 
+│  LEFT_SHIFT   │  0x0002 │ 
+│  SHIFT        │  0x0003 │ 
+│  CTRL         │  0x0004 │ 
+│  ALT          │  0x0008 │ 
+│  SCROL_LOCK   │  0x0010 │ 
+│  NUM_LOCK     │  0x0020 │ 
+│  CAPS         │  0x0040 │ 
+│  INSERT       │  0x0080 │ 
+│  LEFT_CTRL    │  0x0100 │ 
+│  LEFT_ALT     │  0x0200 │ 
+│  RIGHT_CTRL   │  0x0400 │ 
+│  RIGHT_ALT    │  0x0800 │ 
+│  SHIFTSTATUS  │  0xffff │ 
+└───────────────┴─────────┘ 
+
+         반환
+NO_SHIFT와 SHIFTSTATUS를 제외한 나머지 열거 상수를 지정한 경우, 
+함수 호출 시점에서 해당 쉬프트 글쇠가 눌려져 있으면 true를, 그렇
+지 않으면 false를 반환한다. 열거 상수들을 조합하여(비트 OR하여) 
+지정했을 때에는 그 중 어느 한 쉬프트 글쇠만 눌려져 있어도 true를 
+반환한다.
+SHIFTSTATUS를 지정한 경우에 모든 쉬프트 글쇠의 상태가 8비트
+값으로 반환되며, 그 값과 원하는 쉬프트 글쇠에 대응하는 열거 상수
+와 비트 AND 연산을 행함으로써 그 쉬프트 글쇠의 상태를 알아낼 수 
+있다.
+
+      호환성
+shiftstatus(SHIFTSTATUS) >= bioskey(2)
+
+   관련 함수
+getkey, getxch, keypressed
+
+ 관련 자료형
+enum shiftstatus_t
+
+         주의
+만약 상수들을 비트 OR하여 매개 변수로 지정한 경우 그 중 어느 한 
+쉬프트 글쇠만 눌려져 있어도 true를 반환함에 주의한다.
+SHIFT는 LEFT_SHIFT와 RIGHT_SHIFT를 비트 OR한 값과 같으므로 
+양쪽 <Shift> 글쇠 중 어느 한 글쇠를 뜻한다. CTRL과 ALT의 경우에도 
+그 의미는 마찬가지이지만, 비트 OR로 구현되는 게 아니라 키보드 바
+이오스에서 설정을 직접 그렇게 해 준다.
+매개 변수로 NO_SHIFT를 지정할 수는 없다. 만약 지정한 경우 항
+상 false를 반환한다.
+
+     사용 예
+아래의 예는 <Shift-Alt-Space> 글쇠가 눌려지면 사용자의 함수인 
+process_shiftaltspace를 호출한다.
+
+    c = getxch();
+    if (c == ' ' && shiftstatus(SHIFT) && shiftstatus(ALT))
+        process_shiftaltspace();
+
+위의 예는 아래의 예와 동등하다.
+
+    c = getxch();
+    status = shiftstatus(SHIFTSTATUS);
+    if (c == ' ' && (status & SHIFT) && (status & ALT))
+        process_shiftaltspace();
+str...
+═════════════════════════════════════════════════
+
+         기능
+문자열에 삽입·삭제 등의 조작을 행한다.
+
+         문법
+실제 함수
+char *strcuttail(char *s);
+char *strins(char *dest, int pos, const char *src);
+char *strndel(char *s, int pos, size_t n);
+char *strnins(char *dest, int pos, const char *src, size_t n);
+
+         헤더
+hanin.h
+
+         해설
+문자열의 삽입·삭제 등의 조작을 행하는 함수들이다. 각 함수에 공통
+적으로 쓰인 매개 변수들을 설명하면 다음과 같다.
+dest, s는 문자열의 삽입·삭제 등의 조작이 행해지는 문자열 버퍼
+(문자 배열)를 가리키는 포인터이다. 특별히 문자열 삽입이 행해지는 
+경우에 문자열 버퍼는 삽입될 분량 이상의 공간을 확보하고 있어야 한
+다. 그렇지 않으면 버퍼 직후 메모리의 내용이 가차없이 파괴된다. 
+dest는 문자 배열이나 문자 배열을 가리키는 포인터이어야 한다.
+src는 dest에 삽입될 문자열을 가리키는 포인터이다. src는 문자 
+배열, 문자열 포인터, 문자열 상수 등일 수 있다.
+매개 변수 pos는 문자열의 특정 위치를 지정하는데 문자열의 선두
+로부터 0, 1, ...의 값을 갖는다. str... 함수는 pos가 문자열 범위를 
+벗어나는지의 여부를 검사하지 않는다는 점에 유의한다.
+n은 특정 부분의 길이를 지정하는데 1 이상의 값을 지정한다. 만
+약 0을 지정하면 예측할 수 없는 결과를 초래할 수 있다.
+각 함수들의 기능은 다음과 같다.
+
+∘  strnins는 문자열 src의 선두에서 n만큼의 부분 문자열을 문자열 
+버퍼 dest의 pos 위치에 삽입한다. 문자열 src의 길이는 n 이상이
+어야 하며, 문자열 버퍼 dest는 삽입될 분량을 충분히 확보하고 있
+어야 한다.
+∘  strins는 문자열 src 전체를 문자열 버퍼 dest의 pos 위치에 삽입
+한다. 이 때 문자열 버퍼 dest는 삽입될 분량을 충분히 확보하고 
+있어야 한다.
+∘  strndel은 문자열 s의 pos 위치에서 n만큼의 부분 문자열을 삭제한
+다. 만약 n이 0이거나 pos 이후의 부분 문자열의 길이가 n보다 작
+으면, 아무 일도 하지 않는다.
+∘  strcuttail은 문자열 후미의 공백 문자들을 자른다.
+
+         반환
+조작 후에 문자열(dest, s) 끝의 널 문자 '\0'를 가리키는 포인터를 
+반환한다. 이 포인터를 사용하여 문자열을 추가하거나 문자열의 길이
+를 구하거나 하면 된다.
+
+         주의
+문자열 삽입이 행해지는 경우에 문자열 버퍼는 삽입될 분량 이상의 메
+모리를 확보하고 있어야 한다. 그렇지 않으면 버퍼 직후 메모리의 내
+용이 가차없이 파괴된다.
+문자열 버퍼 dest, s의 크기(dest, s가 가리키는 문자 배열의 크
+기)를 SIZE, 그 버퍼에 저장되어 있는 문자열의 처음 길이를 
+destlen0, 조작 후의 길이를 destlen, s의 길이를 srclen이라 할 때, 
+각 함수에 대하여 destlen과 SIZE의 최소값을 계산해 보면 다음 표와 
+같다.
+┌─────────────┬─────────────────────────────────┐ 
+│  함 수      │  문자열 버퍼의 크기             │ 
+├─────────────┼─────────────────────────────────┤ 
+│  strnins    │  SIZE >= destlen0 + n + 1       │ 
+│  strins     │  SIZE >= destlen0 + srclen + 1  │ 
+│  strndel    │  SIZE >= destlen0 + 1           │ 
+│  strcuttail │  SIZE >= destlen0 + 1           │ 
+└─────────────┴─────────────────────────────────┘ 
+
+각 함수에 공통적으로, destlen == 반환값 - dest(또는 s)
+
+     사용 예
+    byte dest[11 + 5 + 1];
+
+    strcpy(dest, "터보 라이브");
+    src = "한글 입력 라이브러리";
+    strnins(dest, 5, src, 5);
+    hputs(dest);
+
+출력 결과
+터보 한글 라이브
+
+    byte dest[11 + 5 + 1];
+
+    strcpy(dest, "터보 라이브");
+    src = "한글 ";
+    strins(dest, 5, src);
+    hputs(dest);
+
+출력 결과
+터보 한글 라이브
+
+    byte s[16 + 1] = "터보 한글 라이브";
+
+    strndel(s, 0, 5);
+    hputs(s);
+
+출력 결과
+한글 라이브
+
+    byte s[16 + 3 + 1] = "터보 한글 라이브   ";
+
+    hsetreverse(true);
+    hprintf("%s\n", s);
+    strcuttail(s);
+    hprintf("%s\n", s);
+    hsetreverse(false);
+
+출력 결과
+터보 한글 라이브 □
+터보 한글 라이브
+ungetxch
+═════════════════════════════════════════════════
+
+         기능
+한 문자를 글쇠 버퍼에 넣는다.
+
+         문법
+실제 함수
+int ungetxch(int c);
+
+         헤더
+hanin.h, hanout.h
+
+         해설
+한 문자를 글쇠 버퍼에 넣는다. 즉, 사용자가 아닌 프로그램에서 직접 
+글쇠를 입력한 것처럼 할 수 있다. ungetxch에 의해 글쇠 버퍼에 넣어
+진 c는 다음 번 글쇠 입력에서 읽혀진다.
+ungetxch는 글쇠 입력 없이 두 번 이상 연속적으로 호출할 수 없
+다. 즉, ungetxch를 호출한 다음 글쇠 입력을 받지 않은 상태에서 재
+차 ungetxch를 호출하면, 그 두번째 호출 이후부터는 오류 처리된다.
+c는 2바이트 크기의 확장 글쇠 코드일 수 있다. ungetch와 달리 
+확장 글쇠를 글쇠 버퍼에 넣을 경우 반드시 한 번에 넣어야 한다.
+
+         반환
+만약 성공적이면 NOERROR를, 그렇지 않으면 ERROR를 반환한다.
+
+      호환성
+>= ungetch
+
+   관련 함수
+getkey, getxch, hkbhit, keypressed, ungetxkey
+
+         주의
+ungetxch 함수는 getxch, getkey, keypressed 또는 내부적으로 이 함
+수들을 호출하는 함수들과 같이 쓰일 때에만 효과가 있다. 그러므로 
+모든 한글 입력 함수들은 ungetxch의 영향을 받지만 getch, kbhit에는 
+효과가 없다.
+
+     사용 예
+    if (getxch() != ALT_X) ungetxch(ALT_X);
+
+위의 예는 입력된 글쇠가 ALT_X인지 살펴보고, 아니면 마치 글쇠 입력
+을 받지 않은 것처럼 다시 글쇠 버퍼로 되돌린다.
+
+void hookhwaitkey(void)
+{
+    ......
+    if (어떤 조건) ungetxch(ESC);
+    ......
+}
+
+위의 예는 어떤 조건이 만족되면 <ESC> 글쇠가 눌려진 것처럼 한다. 
+그럼으로써 hookhwaitkey에서 복귀한 다음에 한글 입력 함수를 완전히 
+빠져나가도록 한다. hookhwaitkey에 대한 자세한 사항은 함수 포인터 
+_hookhwaitkey의 설명을 참조한다.
+ungetxkey
+═════════════════════════════════════════════════
+
+         기능
+확장 글쇠를 글쇠 버퍼에 넣는다.
+
+         문법
+실제 함수
+int ungetxkey(xkey_t *xkey);
+
+         헤더
+hanget.h, hanin.h, haninp.h, hanout.h
+
+         해설
+확장 글쇠 xkey를 글쇠 버퍼에 넣는다. 즉, 사용자가 아닌 프로그램에
+서 직접 글쇠를 입력한 것처럼 할 수 있다. ungetxkey에 의해 글쇠 버
+퍼에 넣어진 확장 글쇠 xkey는 다음 번 getxkey 호출 때 읽혀진다.
+ungetxkey는 글쇠 입력 없이 두 번 이상 연속적으로 호출할 수 없
+다. 즉, ungetxkey를 호출한 다음에 글쇠 입력을 받지 않은 상태에서 
+재차 ungetxkey를 호출하면, 그 두번째 호출 이후부터는 오류로 처리
+된다.
+참고로, getxkey 함수로 입력받은 확장 글쇠를 곧바로 지정하는 
+경우나 주사 코드 또는 쉬프트 상태를 특별히 지정할 필요가 있는 경
+우가 아니라면 굳이 ungetxkey를 쓸 필요가 없다. 즉, 글쇠 코드만을 
+글쇠 버퍼에 넣고 싶다면 ungetxch를 써도 된다.
+
+   관련 함수
+getxkey, line_..., ungetxch, xkey_...
+
+   관련 상수
+xkey_t
+
+     사용 예
+다음 예는 getxkey로 받은 확장 글쇠가 <F1>인지 확인하고, 만약 그게 
+아니라면 ungetxkey로 입력을 되돌려서 다른 루틴에서 getxkey로 입력 
+처리를 할 수 있도록 한다.
+
+    xkey_t xkey;
+
+    getxkey(&xkey);
+    if (xkey_get(&xkey) == F1) ......  ←  <F1> 입력을 확인한다.
+    else ungetxkey(&xkey);  ←  다음 루틴을 위해 입력을 되돌린다.
+    ......
+    getxkey(&xkey);
+    ......  ←  주입력 처리 루틴
+xkey_...
+═════════════════════════════════════════════════
+
+         기능
+xkey_t형 자료에서 정보를 얻거나 설정한다.
+
+         문법
+매크로 함수
+int xkey_get(xkey_t *xkey);
+int xkey_getscan(xkey_t *xkey);
+word xkey_getstatus(xkey_t *xkey);
+void xkey_set(xkey_t *xkey, int key);
+
+         헤더
+hanget.h, hanin.h, haninp.h, hanout.h
+
+         해설
+xkey_t형 매개 변수 xkey에서 정보를 얻거나 설정한다. 다음은 각 함
+수의 기능이다.
+
+∘  xkey_get       글쇠 코드를 반환(xkey->key)
+∘  xkey_getscan   글쇠 주사 코드를 반환(xkey->scan)
+∘  xkey_getstatus 쉬프트 상태를 반환(xkey->status)
+∘  xkey_set       글쇠 코드를 key로 설정, 나머지는 0으로 초기화
+
+위에서 xkey_get 함수는 getxkey 함수로 확장 글쇠를 입력받았을 때 
+글쇠 코드를 얻기 위해 반드시 써야 하는 함수이고, 나머지 
+xkey_getscan과 xkey_getstatus들은 특수한 물리적인 글쇠의 구별이
+나 특수한 글쇠 조합을 인식하는 데 쓴다.
+xkey_set 함수는 입력된 글쇠를 다른 것으로 치환하거나 아니면 
+0의 값으로 초기화하여 입력을 무시하는 데 주로 쓰인다.
+
+         반환
+각 함수들은 매개 변수 xkey에서 정보를 참조하여, xkey_get은 글쇠 
+코드를, xkey_getscan은 주사 코드를, xkey_getstatus는 쉬프트 상태
+를 각각 반환한다.
+
+   관련 함수
+getxkey, line_..., ungetxkey
+
+ 관련 자료형
+xkey_t
+
+         주의
+xkey_t형 구조체의 멤버를 직접 참조하지 말고  xkey_... 함수들을 쓰
+는 것이 호환성을 위하여 바람직하다. xkey_t형 구조체의 멤버들은 기
+능 향상을 위하여 언제든지 바뀔 수 있다.
+
+     사용 예
+    int key;
+    word status;
+    xkey_t xkey;
+
+    getxkey(&xkey);
+    key = xkey_get(&xkey);
+    status = xkey_getstatus(&xkey);
+    if (key == ' ' &&
+        (status & (CTRL | ALT)) == (CTRL | ALT)) {
+        ......
+    }
+
+위의 예는 <Ctrl-Alt-Space> 글쇠가 눌려지면 주어진 일을 수행한다. 
+참고로 이 글쇠는 키보드 바이오스가 인식하지 못하는 조합이다.
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+

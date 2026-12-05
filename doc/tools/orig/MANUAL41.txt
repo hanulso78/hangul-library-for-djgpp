@@ -1,0 +1,410 @@
+﻿BGI 접속 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ BGI 접속 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+
+
+
+ BGI 접속 라이브러리
+ BGI Interface Library
+
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제1장 함수
+
+
+기존 BGI 함수
+═════════════════════════════════════════════════
+
+         기능
+한글 라이브와 접속 처리된 기존 BGI 함수들을 나열한다.
+
+         문법
+매크로 함수
+void arc(int x, int y, int stangle, int endangle, int radius);
+void bar(int left, int top, int right, int bottom);
+void bar3d(int left, int top, int right, int bottom, int depth,
+           int topflag);
+void circle(int x, int y, int radius);
+void cleardevice(void);
+void clearviewport(void);
+void drawpoly(int numpoints, int far *polypoints);
+void ellipse(int x, int y, int stangle, int endangle,
+             int xradius, int yradius);
+void fillellipse(int x, int y, int xradius, int yradius);
+void fillpoly(int numpoints, int far *polypoints);
+void floodfill(int x, int y, int border);
+int getbkcolor(void);
+int getcolor(void);
+void getfillsettings(struct fillsettingstype far *fillinfo);
+void getimage(int left, int top, int right, int bottom,
+              void far *bitmap);
+int getpixel(int x, int y);
+void graphdefaults(void);
+unsigned imagesize(int left, int top, int right, int bottom);
+void line(int x1, int y1, int x2, int y2);
+void linerel(int dx, int dy);
+void lineto(int x, int y);
+void outtext(char far *textstring);
+void outtextxy(int x, int y, char far *textstring);
+void pieslice(int x, int y, int stangle, int endangle,
+              int radius);
+void putimage(int left, int top, void far *bitmap, int op);
+void putpixel(int x, int y, int color);
+void rectangle(int left, int top, int right, int bottom);
+void sector(int x, int y, int stangle, int endangle,
+            int xradius, int yradius);
+void setbkcolor(int color);
+void setcolor(int color);
+void setfillpattern(char far *upattern, int color);
+void setfillstyle(int pattern, int color);
+void setviewport(int left, int top, int right, int bottom,
+                 int clip);
+
+         헤더
+hanbgi.h
+
+         해설
+앞에 나열한 함수들은 한글 라이브와 같이 쓰일 수 있도록 접속 처리
+된 BGI 함수들이다. 이 함수들을 사용하기 위한 전제 조건은 두 가지
+뿐이다. 첫번째 조건은 기존의 헤더 파일인 graphics.h 대신에 
+hanbgi.h를 포함시켜야 한다는 것이다.
+
+#include <graphics.h> →  #include "hanbgi.h"
+
+두번째 조건은 hanbgi.h가 포함시킬 한글 라이브의 헤더 중에서 맨 첫
+번째의 것이어야 한다는 것이다. 즉, hanlib.h나 hanout.h 등을 비롯
+한 모든 한글 라이브의 헤더 보다 앞에서 포함시켜 주어야 한다. 하지
+만 다른 헤더들, 예컨대 터보 C의 헤더나 다른 라이브러리의 헤더들과
+는 포함 순서에 구애받지 않는다.
+이와 같이 하면 사용자는 일체의 소스 수정 없이 기존의 BGI 함
+수들을 한글 라이브와 같이 쓸 수 있게 된다. 그것은 hanbgi.h가 내부
+적으로 graphics.h를 포함하고 각종 BGI 함수명들을 매크로로 치환하
+여 BGI 접속 처리를 해 주기 때문이다. BGI 함수들의 접속 처리 내용
+은 다음과 같다.
+
+① 출력 영역에 대한 마우스 자동 은폐 영역의 설정
+② 슈퍼 VGA에서 한글 라이브와 BGI 구동기간의 뱅크 설정값 교환
+
+만약 ①과 ② 사항에 적용되지 않는 응용 예라면, 예를 들어 마우스를 
+전혀 쓰지 않고 뱅크 전환이 필요 없는 단색 또는 16색의 표준 그래픽 
+모드만 사용한다면 원칙적으로 BGI 접속 처리는 불필요하다. 이 말은 
+graphics.h를 hanbgi.h로 대치하지 않아도 된다는 뜻이다. 다만 그 경
+우에도 앞으로의 확장을 고려하여 BGI 접속 처리를 해 두는 게 바람
+직하다.
+여기서 나열되어 있지 않은 BGI 함수나 새로 추가된 BGI 함수들
+은 사용자가 직접 접속 처리해 주어야 한다. 이를 위해 한글 라이브는 
+①번 처리를 위해 mou_BGIentry 및 mou_BGIexit를 제공하고 ②번 처리
+를 위해 BGI라는 매크로 함수를 제공한다. 자세한 사항은 해당 함수 
+설명을 참고한다.
+
+         반환
+기존의 BGI 함수와 동일하다.
+
+      호환성
+기존의 BGI 함수와 동일하다.
+
+   관련 함수
+BGI, mou_BGIentry, mou_BGIexit
+
+         주의
+마우스를 사용하거나 슈퍼 VGA의 확장 그래픽 모드들을 사용하는 프
+로그램에서 기존의 graphics.h를 hanbgi.h로 대치하지 않을 경우, 
+BGI 접속 처리가 되지 않아서 마우스 커서가 화면에 흔적을 남기거나 
+각종 출력이 엉뚱한 곳에 표시될 수 있다.
+hanbgi.h를 한글 라이브의 헤더들 중에서 가장 먼저 포함시키지 
+않으면, 몇몇 매크로 상수의 재정의로 인해 컴파일할 때 경고가 발생
+할 수 있다.
+
+#include "hanbgi.h"  ←  옳은 순서
+#include "hanout.h"
+
+#include "hanout.h"  ←  틀린 순서(컴파일 시 경고 발생)
+#include "hanbgi.h"
+
+         참고
+Turbo C/Turbo C++/Borland C++ Library Reference
+
+     사용 예
+아래 예는 대각선 방향으로 화면에 선을 긋고 그 중앙에 한글 문자열
+을 출력한다.
+
+#include "hanbgi.h"  ←  graphics.h를 대치
+#include "hanlib.h"
+
+void main(void)
+{
+    inithanlib(STDMODE, HANDETECT, DEFHANFONT, DEFENGFONT);
+    if (hgraphresult(true) < NOERROR) return;
+
+    line(0, 0, getmaxx(), getmaxy());
+    line(getmaxx(), 0, 0, getmaxy());
+    hsettextjustify(CENTER_TEXT);
+    hputsxy(hgetmaxx() / 2, hgetmaxy() / 2, "한글 라이브러리");
+
+    pause();
+}
+BGI
+═════════════════════════════════════════════════
+
+         기능
+슈퍼 VGA의 뱅크 설정값 교환을 위한 BGI 접속 처리를 행한다.
+
+         문법
+매크로 함수
+#define BGI(func) (_BGIentry(), func, _BGIexit())
+
+         헤더
+hanbgi.h
+
+         해설
+슈퍼 VGA에서 한글 라이브와 BGI 구동기 사이의 뱅크 설정값 교환을 
+위한 BGI 접속 처리를 행한다.
+슈퍼 VGA의 확장 그래픽 모드(HANSVGA... 모드)에서는 한글 라이
+브와 BGI 구동기(driver)가 독자적인 루틴을 써서 뱅크를 설정한다. 
+따라서 개별적으로 설정된 뱅크를 일치시키기 위하여, 즉 변경된 뱅크
+값을 서로 알려 주기 위하여 한글 라이브와 BGI 함수간에는 별도의 
+접속 처리를 해 주어야 한다. 이러한 접속 처리들을 통틀어 BGI 접속 
+처리라 한다.
+뱅크 설정값 교환을 위한 BGI 접속 처리를 위해 한글 라이브는 
+_BGIentry와 _BGIexit라는 함수를 제공한다. 한글 라이브에서 설정된 
+뱅크를 BGI 구동기 쪽에 알려 주는 함수가 _BGIentry 함수이고 반대
+로 BGI 구동기에서 설정된 뱅크를 한글 라이브 쪽에 알려 주는 함수
+가 _BGIexit 함수이다.
+BGI 접속 처리를 위해서 화면에 어떠한 출력이라도 행하는 모든 
+BGI 함수들의 호출 전후에 _BGIentry 함수와 _BGIexit 함수를 호출해 
+주어야만 한다. 매크로 함수 BGI는 이 작업을 좀 더 간편하게 해 준다. 
+사용하기 위한 방법은 다음과 같다.
+
+    BGI(함수명(매개변수리스트));
+
+만약 마우스를 쓴다면, mou_BGIentry와 mou_BGIexit 함수를 써서 마우
+스 자동 은폐를 위한 BGI 접속 처리도 같이 해 주어야 한다.
+
+   관련 함수
+mou_BGIentry, mou_BGIexit
+
+         주의
+기존의 BGI 함수 설명에 나열되어 있는 각종 BGI 함수들은 hanbgi.h 
+헤더에 의해 BGI 접속 처리가 자동적으로 행해진다. 따라서 그런 함
+수들은 사용자가 직접 접속 처리할 필요가 전혀 없으며 오히려 하면 
+안 된다. 사용자는 거기에 나열되어 있지 않은 새로운 BGI 함수를 사
+용할 때에만 직접 접속 처리해 주면 된다.
+매크로 함수 BGI는 반환값이 없는(void형) BGI 함수를 접속 처리
+할 때에만 쓸 수 있다. 반환값이 있는 BGI 함수라면 그 함수 호출 전
+후에 직접 _BGIentry와 _BGIexit 함수를 호출한다.
+
+     사용 예
+만약 선언이 다음과 같은 새로운 BGI 함수가 있다고 가정한다면,
+
+void newBGIfunc(int param1, int param2, int param3);
+
+매크로 함수 BGI를 써서 다음과 같이 접속 처리를 해 준다.
+
+    BGI(newBGIfunc(param1, param2, param3));
+
+매번 호출할 때마다 BGI(......)를 기술해 주는 것이 번거롭다면 아예 
+함수화시키는 것도 좋다.
+
+void _newBGIfunc(int param1, int param2, int param3)
+{
+    BGI(newBGIfunc(param1, param2, param3));
+}
+
+위에서 만약 마우스를 사용한다면 mou_BGIentry와 mou_BGIexit 함수를 
+써서 마우스 자동 은폐를 위한 접속 처리도 같이 해 주어야 한다.
+mou_BGIentry
+═════════════════════════════════════════════════
+
+         기능
+마우스의 자동 은폐 영역을 설정하기 위한 BGI 접속 진입 처리를 행
+한다.
+
+         문법
+매크로 함수
+void mou_BGIentry(int x1, int y1, int x2, int y2);
+
+         헤더
+hanbgi.h
+
+         해설
+BGI 함수로 화면에 출력할 때 마우스 커서와의 충돌(겹침)을 피하기 
+위한 접속 처리 중에서 진입(entry) 처리를 행한다. 이러한 접속 처리
+들을 통틀어 BGI 접속 처리라 한다.
+여기서 말하는 BGI 함수는 한글 라이브에 의해 접속 처리되지 않
+은 새로운 BGI 함수를 의미한다. 만약 이런 함수를 써서 화면을 출력
+할 때 BGI 접속 처리를 행하지 않으면, 화면에 마우스 커서의 흔적이 
+남을 수 있다. 이와 같이 마우스 커서가 흔적을 남기는 일을 방지하려
+면, 함수의 출력 직전과 직후에 반드시 BGI 접속 처리를 해 주어야만 
+한다.
+마우스 자동 은폐 영역을 설정하기 위한 BGI 접속 처리는 크게 
+진입(entry) 처리와 퇴거(exit) 처리로 나눌 수 있다. mou_BGIentry는 
+그 중에서 진입 처리를 담당하며 퇴거 처리는 mou_BGIexit 함수가 담
+당한다.
+┌─────────────────────────────────────────────────────────┐ 
+│  ┌─────────────┐     ┌───────────┐     ┌─────────────┐  │ 
+│  │ 마우스 접속 │┄┄┄→ │  저수준   │┄┄┄→ │ 마우스 접속 │  │ 
+│  │  진입 처리  │     │ 화면 출력 │     │  퇴거 처리  │  │ 
+│  └─────────────┘     └───────────┘     └─────────────┘  │ 
+│         │                  │                  │         │ 
+│         │                  │                  │         │ 
+│     자동 은폐        마우스 커서는      사라졌을 경우   │ 
+│    영역의 설정      자동 은폐 영역을     마우스 커서    │ 
+│                    ‘건드리면 사라짐’        복구        │ 
+└─────────────────────────────────────────────────────────┘ 
+
+mou_BGIentry는 BGI 함수의 화면 출력 영역을 마우스 이벤트 처리 루
+틴에 (있으면) 알려서, 만약 마우스 커서의 전체 또는 일부가 그 출력 
+영역에 위치하거나 출력 도중에 그 영역으로 이동해 오면, 마우스 커
+서를 일시적으로 자동 은폐시키도록 한다. 그럼으로써 마우스 커서가 
+화면에 흔적을 남기는 일을 방지한다. 이러한 마우스 커서의 동작을 
+건드리면 사라진다(touch and disappear)고 한다. 일시적으로 자동 
+은폐된 마우스 커서의 복구는 mou_BGIexit 함수에 의한다.
+mou_BGIentry에 지정한 영역을 자동 은폐 영역이라고 하며 직사각
+형 영역이다. 자동 은폐 영역을 지정하는 좌표 (x1, y1)-(x2, y2)는 절
+대 그래픽 좌표이고 출력창과 무관하다. 즉, 전화면에 대한 좌표이다. 
+만약 상대 좌표를 쓰고 싶으면 x2apx, y2apy, px2apx, py2apy 등의 좌
+표 변환 함수들을 써야 한다.
+자동 은폐 영역은 BGI 함수가 출력하는 전체 출력 영역을 반드시 
+내부에 포함해야 한다. 가령 어떤 함수가 원을 출력한다면 자동 은폐 
+영역은 그 원을 완전히 포함하는 가장 작은 또는 그 이상의 직사각형 
+영역이어야 한다. 또, 만약 채색하는 함수처럼 그 출력 영역을 정확하
+게 예측할 수 없는 경우에는 전화면을 자동 은폐 영역으로 지정해야 
+한다.
+
+   관련 함수
+BGI, mou_BGIexit, mou_entry(출력), mou_exit(출력)
+
+         주의
+자동 은폐 영역은 내포(nest)시켜 지정할 수 없다. 구체적으로 말해
+서, mou_BGIentry에 의해 어떤 자동 은폐 영역이 설정되어 있을 때, 
+그 영역이 mou_BGIexit로 해제되지 않은 상태에서 mou_BGIentry가 또
+다시 호출되면, 이전의 자동 은폐 영역이 무시되고 나중의 자동 은폐 
+영역만이 유효해 진다. 그러므로, 예컨대 bar 등과 같이 내부적으로 
+BGI 접속 처리를 하는 함수 전후에는 mou_BGIentry와 mou_BGIexit 함
+수를 써 봤자 효과가 없다.
+한편, 마우스 접속 처리 함수인 mou_BGIentry와 mou_BGIexit는 마
+우스 라이브러리가 아니라 BGI 접속 라이브러리에 속한다. 구체적으
+로 말해서, mou_BGIentry와 mou_BGIexit는 BGI 접속 처리된 모든 함
+수들에서 내부적으로 호출되지만, 그렇다고 마우스 라이브러리가 항상 
+프로그램에 링크되지는 않는다는 뜻이다. 마우스 라이브러리는 
+mou_init 또는 meq_init에 의해 초기화되었을 때에만 링크된다. 그 밖
+에 마우스 자동 은폐에 관련된 사항을 나열하면 다음과 같다.
+
+① 마우스를 초기화하지 않았다면, 마우스 라이브러리는 전혀 링크되
+지 않는다. BGI 접속 처리는 마우스가 초기화되었을 경우에만 수
+행된다.
+② 마우스 자동 은폐 기능은 마우스가 화면에 표시되어 있을 경우에만 
+수행된다. 그러므로 마우스가 화면에 표시되어 있지 않다면, BGI 
+함수의 출력 속도 저하는 거의 전무하다.
+③ 마우스가 화면에 표시되어 있을 경우, 마우스 커서의 어떠한 부분
+이라도 자동 은폐 영역에 걸쳐 있지 않다면, 속도 저하는 마우스가 
+출력 중에 움직이느냐의 여부에 따라 달라진다. 고정되어 있으면 
+속도 저하는 거의 없고, 움직이면 출력 속도가 다소 떨어진다.
+
+     사용 예
+다음은 기존의 bar 함수를 BGI 접속 처리한 _bar 함수의 원본
+(source)이다. mou_BGIentry에 지정한 자동 은폐 영역의 좌표가 절대 
+그래픽 좌표임에 유의한다. 아래에서 슈퍼 VGA의 뱅크 설정값 교환을 
+위한 BGI 접속 처리도 같이 되어 있다.
+
+#include "hanbgi.h"
+
+void _bar(int left, int top, int right, int bottom)
+{
+    mou_BGIentry(left, top, right, bottom);
+    BGI(bar(left, top, right, bottom));
+    mou_exit();
+}
+
+hanbgi.h는 다음과 같은 매크로 치환을 통해 사용자 프로그램에 있는 
+bar라는 함수명을 전부 _bar로 바꿈으로써, 사용자 코드의 수정 없이
+도 자동적으로 BGI 접속 처리된 함수가 호출되도록 한다.
+
+#define bar(left, top, right, bottom) \
+        _bar(left, top, right, bottom)
+
+참고로 mou_BGIentry는 매크로 함수이므로, hanbgi.h 헤더를 참고하여 
+그 매크로를 전개해 보는 것도 마우스 커서와 출력 속도와의 관계를 
+이해하는 데 도움이 될 것이다.
+mou_BGIexit
+═════════════════════════════════════════════════
+
+         기능
+마우스의 자동 은폐 영역을 해제하기 위한 BGI 접속 퇴거 처리를 행
+한다.
+
+         문법
+매크로 함수
+void mou_BGIexit(void);
+
+         헤더
+hanbgi.h
+
+         해설
+각종 저수준 출력 함수로 화면에 각종 출력을 할 때 마우스 커서와의 
+충돌(겹침)을 피하기 위한 마우스 접속 처리 중에서 퇴거(exit) 처리를 
+행한다.
+마우스 BGI 접속 처리는 크게 진입(entry) 처리와 퇴거(exit) 처
+리로 나눌 수 있다. mou_BGIexit는 그 중에서 퇴거 처리를 담당하며 
+진입 처리는 mou_BGIentry 함수가 담당한다.
+mou_BGIexit는 mou_BGIentry에 의해 설정된 자동 은폐 영역을 해
+제하고 만약 마우스 커서가 자동으로 일시 은폐되었을 경우 다시 복구
+하여 화면에 표시한다. 자동 은폐를 비롯하여 마우스 접속에 관련된 
+각종 사항은 mou_BGIentry 함수의 설명을 참조한다.
+mou_BGIexit는 마우스가 초기화되지 않았거나 마우스 커서가 
+mou_hide에 의해 은폐되어 있다면 아무 일도 하지 않는다.
+
+   관련 함수
+BGI, mou_BGIentry, mou_entry(출력), mou_exit(출력)
+
+         주의
+마우스 BGI 접속 처리 함수인 mou_BGIentry와 mou_BGIexit는 마우스 
+라이브러리가 아니라 BGI 접속 라이브러리에 속한다. 자세한 사항은 
+mou_BGIentry 함수의 설명을 참고한다.
+
+제2장 외부 변수
+
+
+_pathtodriver
+═════════════════════════════════════════════════
+
+         기능
+슈퍼 VGA용 BGI 구동기가 있는 디렉토리를 지정한다.
+
+         문법
+외부 변수(문자열 포인터 변수)
+extern char *_pathtodriver;
+
+         헤더
+hanbgi.h
+
+         해설
+슈퍼 VGA의 확장 그래픽 모드에서 BGI 함수들을 사용할 때, 즉 초기
+화 방식이 HIRESBGIMODE일 때, 슈퍼 VGA용 BGI 구동기(BGI driver)
+가 있는 디렉토리를 지정한다.
+_pathtodriver의 내정값은 널 문자열 ""이다. 즉, 현재 디렉토리
+에서 BGI 구동기를 찾도록 되어 있다. 만약 BGI 구동기가 있는 디렉
+토리가 도스의 APPEND 명령으로 지정되어 있다면, _pathtodriver에 그 
+디렉토리를 명시적으로 지정할 필요가 없다. 그냥 현재 디렉토리에서 
+BGI 구동기를 찾도록 놔두면 된다.
+
+     사용 예
+다음은 C:\TC\HLIB\UTIL 디렉토리에서 슈퍼 VGA용 BGI 구동기를 찾
+도록 한다.
+
+    _pathtodriver = "c:\\tc\\hlib\\util";
+    inithanlib(HIRESBGIMODE, HANSVGA640HI, DEFHANFONT,
+               DEFENGFONT);
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+

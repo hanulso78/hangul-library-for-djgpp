@@ -1,0 +1,1488 @@
+﻿입력 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 입력 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+_hookgetxkey
+═════════════════════════════════════════════════
+
+         기능
+getxkey 함수가 호출되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookgetxkey)(xkey_t *xkey);
+
+         헤더
+hanget.h, hanin.h, haninp.h, hanout.h
+
+         해설
+getxkey 함수가 호출되면, _hookgetxkey가 NULL이 아니면 그 포인터가 
+가리키는 함수를 호출한다. 호출 시점은 getxkey 함수에서 복귀하기 
+직전이다.
+모든 입력 함수는 내부적으로 getxkey 함수를 호출한다. 그러므로 
+이 가로채기 함수를 설정하면, 입력을 받을 때 사용자가 글쇠를 누를 
+때마다 매번 그 함수가 호출된다. 이 때 매개 변수 xkey의 내용을 변
+경시키면 그 변경된 내용이 실제 입력으로 간주된다.
+주로 자판을 재배치하거나 글쇠가 눌려질 때마다 주어진 일을 수
+행해야 할 때, 예를 들어 ‘삑’ 소리를 낸다든지 할 때 쓰면 된다.
+
+   관련 함수
+getxkey
+
+ 관련 자료형
+xkey_t
+
+     사용 예
+다음은 <Alt-Q>나 <Ctrl-Q>가 눌려졌을 경우에 <Alt-X> 글쇠로 변경하
+는 예이다.
+
+void hookgetxkey(xkey_t *xkey)
+{
+    int key = xkey_get(xkey);
+
+    if (key == ALT_Q || key == CTRL_Q)
+        xkey_set(xkey, ALT_X);
+}
+
+가로채기 함수 hookgetxkey는 아래와 같이 설정한다.
+
+    _hookgetxkey = hookgetxkey;
+_hookhangulmodetoggle
+═════════════════════════════════════════════════
+
+         기능
+한/영 전환 글쇠에 의해 한글/영문 상태가 전환되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhangulmodetoggle)(bool hangulmode);
+
+         헤더
+hanin.h
+
+         해설
+모든 한글 입력 함수들은 사용자가 한/영 전환 글쇠를 눌러 한글/영문 
+상태를 전환했을 때, 함수 포인터 _hookhangulmodetoggle이 NULL이 아
+니면 그 포인터가 가리키는 함수를 호출한다. 매개 변수 hangulmode는 
+현재의 한글/영문 상태를 가지고 있다.
+예를 들어 프로그램에서 _hookhangulmodetoggle이 어떤 가로채기 
+함수 hookhangulmodetoggle을 가리키도록 설정했다면, 그 함수는 사용
+자가 한/영 전환 글쇠를 누를 때마다 호출된다. 따라서 그 함수에서는 
+화면에 한글/영문 상태를 표시할 수 있게 된다.
+한편, 한/영 전환 글쇠가 눌려진 시점 이외에, 한글 입력 함수가 
+호출된 직후에도 hookhangulmodetoggle이 호출된다. 이는 그 함수로 
+하여금 화면을 초기화할 수 있도록 하기 위한 것이다. 이 기능에 의해 
+한글/영문 상태의 내정값을 화면에 표시할 수 있으며, 한글 입력 함수
+를 호출하기 전에 한글/영문 상태의 내정값을 번번이 화면에 표시해야 
+하는 수고를 덜 수 있다. 다만 특별한 이유로 인해 이 초기화 과정을 
+생략하고 싶으면 외부 변수 _allowinitialcall의 값을 false로 설정하
+면 된다.
+
+   관련 함수
+모든 한글 입력 함수
+
+   관련 변수
+_allowinitialcall, _enable...key, _fixinputmode, _hangulmode, 
+_hookhanjamodetoggle, _hookinsertmodetoggle
+
+     사용 예
+void hookhangulmodetoggle(bool hangulmode)
+{
+    bool reverse;
+
+    storehanfont();         ←  이전의 한글 글꼴을 보존한다. 
+    storeengfont();         ←  이전의 영문 글꼴을 보존한다. 
+    reverse = isreverse();  ←  이전의 역상 속성 여부를 보존한다.
+
+    registerhanfont(HAN8GD1);
+    registerengfont(ENGGD5);
+    hsetreverse(ON);
+
+    hputsxy(1, hgetmaxy(),
+            hangulmode ? " 한글 입력 " : " 영문 입력 ");
+    if (hangulmode) 
+        hsetbufcursor(FRAMECURSOR, FRAMECURSOR, DEFAULTCOLOR);
+    else hsetbufcursor(REVERSECURSOR, REVERSECURSOR,
+                       DEFAULTCOLOR);
+    hsetbufcursor(NULL, NULL, _insertmode ? HYELLOW : HWHITE);
+
+    hsetreverse(reverse);
+    restoreengfont();
+    restorehanfont();
+}
+
+가로채기 함수 hookhangulmodetoggle이 위와 같을 때, 함수 포인터 
+_hookhangulmodetoggle은 프로그램의 초기화 루틴에서 다음과 같이 간
+단하게 설정해 주면 된다.
+
+    _hookhangulmodetoggle = hookhangulmodetoggle;
+_hookhanjabox
+═════════════════════════════════════════════════
+
+         기능
+실시간 한자 입력에서 한자 선택 상자 루틴을 호출한다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhanjabox)(int *keycodep, byte *hanjalist,
+                             int *curcharp);
+
+         헤더
+hanin.h
+
+         해설
+실시간 한자 입력에서 <Shift-Down> 글쇠를 눌렀을 때, 한자 선택 상
+자가 정의되어 있으면 그것이 화면에 나타나도록 되어 있다. 이 때 
+_hookhanjabox의 값이 NULL이 아니면 그 포인터가 가리키는 함수가 호
+출된다. 예를 들어 그 함수가 hookhanjabox라 한다.
+<Shift-Down> 글쇠를 누른 이후부터 한자 선택이 종료될 때까지 
+모든 제어 글쇠나 확장 글쇠 입력은 hookhanjabox 함수가 가로챈다. 
+그 입력에 따라 hookhanjabox는 한자 선택 상자를 처리하며, 상자를 
+열고 닫기까지의 과정은 다음과 같다.
+
+① <Shift-Down>에 의해 상자 열기.
+② 글쇠 입력에 따라 한자 선택 및 선택 커서 이동.
+③ <Enter>에 의해 상자 닫기.
+
+참고로 hookhanjabox 함수는 다른 가로채기 함수들과 마찬가지로 가로
+챈 글쇠 입력에 따른 처리를 완료하면 즉시 복귀해야 한다. 자체적으
+로 새로운 글쇠 입력을 대기하는 것은 원칙상 피한다.
+매개 변수 keycodep는 입력된 글쇠를 가리키는 포인터이며, 
+*keycodep값은 입력된 글쇠의 코드이다. 그리고 <Shift-Down>이 입력
+되었을 때에는 keycodep가 NULL의 값을 가진다. 따라서 keycodep의 값
+이 NULL일 때 한자 선택 상자와 한자 선택 커서를 화면에 표시하면 된
+다(① 과정). 그 이후부터는 한자 선택 커서만 이동시켜 주면 되고(② 
+과정), 마지막으로 *keycodep값이 ENTER이면 한자 선택이 종료된 것이
+므로 한자 선택 상자를 (필요하면) 없앤다(③ 과정).
+참고로 한자 선택 중에 제어 글쇠나 확장 글쇠 이외의 글쇠가 입
+력되면, *keycodep가 ENTER인 채로 hookhanjabox가 호출되어 한자 선
+택 상자가 자동 종료되도록 한 후에 그 입력이 처리된다.
+만약, 예를 들어 ESC 입력 등을 고려하기 위해, 한자 선택을 
+hookhanjabox쪽에서 강제로 종료시킬 필요가 있을 때에는, 종료를 위
+한 처리(화면 복구 등)를 한 이후에 *keycodep에 ENTER를 대입하고 복
+귀하면 된다.
+
+    *keycodep = ENTER;  ←  한자 선택 강제 종료
+
+hanjalist는 조합 중인 한글에 해당하는 한자들이 나열되어 있는 문자
+열을 가리킨다. 이 때 그 문자열의 첫번째 문자는 한글 그 자체이며, 
+이후부터 코드상(KS/KSSM)의 순서대로 한자들이 나열된다. 예를 들
+어 조합 중인 한글이 ’한'이라면 hanjalist는 아래와 같은 문자열을 
+가리킨다.
+
+    hanjalist = "한寒恨悍旱汗漢澣瀚罕翰閑閒限韓";
+
+위의 예에서 '韓'자는 색인값이 14이며, 그 코드의 첫번째 바이트는 
+hanjalist[14*2], 두번째 바이트는 hanjalist[14*2+1]을 참조하여 얻
+을 수 있다.
+curcharp는 현재 한자를 가리키는 포인터이며, *curcharp는 현재 
+한자의 값이다. 현재 한자는 특정한 한글에 대하여 가장 최근에 선택
+된 한자를 의미하며, 한글-한자 변환표에 있는 각 한글마다 별개로 그 
+값이 기억된다. hookhanjabox 함수 내에서 현재 한자의 값은 한자 선
+택 커서의 위치로 간주하면 된다. 현재 한자에 관해서는 
+code_setcurchar 함수의 설명을 참조한다.
+*curcharp의 값은 현재 한자의 색인(index)값이며, hanjalist에서 
+2바이트 단위로 몇번째 문자가 현재 한자인지를 나타낸다. *curcharp
+값이 0이면 한글 그 자체가, 1 이상이면 순서대로 해당 한자가 현재 
+한자이다. 앞의 hanjalist 예에서 현재 한자가 '韓'이라면 14번째에 
+있으므로 *curcharp값이 14가 된다.
+hookhanjabox 함수 내에서 변경하기 전의 *curcharp값은 조합 중
+인 한글에 대하여 직전 또는 가장 최근에 선택된 한자(0이면 한글)를 
+가리킨다. 달리 말해서 직전의 커서 위치를 의미한다고 보면 된다. 따
+라서 커서 위치를 이동시키려면, 우선 직전 위치에서 커서 표시를 없
+애 주어야 한다. 그리고 커서를 이동시켰으면, 즉 현재 한자의 위치를 
+변경시켰으면, 이동 후의 위치에 커서를 표시하고 그 결과를 
+*curcharp에 대입하여 반영해 주어야 한다.
+예를 들어 커서를 한 문자 뒤로 옮기려면, 이전 위치에서 커서를 
+없애고 다음과 같이 한 후에 다시 커서를 표시하고 복귀하면 된다. 아
+래에서 n은 hanjalist 내의 문자 개수이며, 편의상 *curcharp 자체를 
+변경시켰다.
+
+    n = strlen(hanjalist) / 2;  ←  2 바이트 단위 문자 개수
+    if (*curcharp < n - 1) (*curcharp)++;
+
+이상의 처리 방식에 따라 _hookhanjabox가 가리키는 함수, 예컨대 
+hookhanjabox 함수의 전형적인 골격을 기술하면 다음과 같다. 아래에
+는 <ESC> 글쇠가 입력되면 한글 자체가 선택되도록 한 처리가 포함되
+어 있다.
+
+void hookhanjabox(......)
+{
+    if (keycodep == NULL) {  ←  한자 선택 상자 열기
+        ......  ←  필요하면, 선택 상자 영역 화면 저장
+-        ......  ←  선택 상자 그리기
+        ......  ←  현재 한자 위치에 커서 표시
+        return;
+    }
+    if (*keycodep == ENTER || *keycodep == ESC) {  ←  상자 닫기
+        if (*keycodep == ESC) {  ←  ESC이면...
+            *curcharp = 0;       ←  한글 자체를 선택함
+            *keycodep = ENTER;   ←  ENTER로 변경해 선택 종료시킴
+        }
+        ......  ←  필요하면, 선택 상자 영역 화면 복구
+        return;
+    }
+
+    ......  ←  이전에 선택되었던 위치의 커서 표시 지우기
+
+    switch (*keycodep) {
+        ......  ←  커서 이동 처리(== *curcharp값 변경)
+    }
+
+    ......  ←  선택된 현재 한자 위치에 커서 표시
+}
+
+   관련 함수
+code_gethanjalist(출력), code_setcurchar(출력)
+
+     사용 예
+다음은 한자 선택 상자를 구현한 전형적이 예이다. 이 예에서 한자 선
+택 상자는 한자 선택이 필요할 때에만 화면에 나타나도록 하기 위해서 
+그 영역의 화면을 저장, 복구하도록 되어 있다. 또한 한자의 개수에 
+따라 상자의 크기가 자동 조절되며, <ESC> 글쇠에 관한 처리도 포함
+되어 있다. 한자 선택 상자의 위치는 (BOX_X, BOX_Y)로 고정되어 있는
+데 필요하면 입력 커서 근처에 나타나도록 하는 것도 좋다.
+
+#define BOX_X 31    ←  상자 좌상단의 x 좌표
+#define BOX_Y 4     ←  상자 좌상단의 y 좌표
+#define BOX_CPL 10  ←  상자 내에서 행 당 한자 수
+
+window_t hanjabox;  ←  상자 영역의 출력창
+
+void puthanja(int curchar, byte *hanjalist)
+{
+    int x, y;
+
+    /* 출력할 한자의 위치 결정 */
+
+    x = 3 * (curchar % BOX_CPL);
+    y = curchar / BOX_CPL;
+
+    /* curchar에 해당하는 한자(0이면 한글 자체)를 출력 */
+
+    hputsnpxy(8 + x * hgetcharspace(),
+              8 + y * hgetlinespace(), 2,
+              hanjalist + curchar * 2);
+}
+
+void hookhanjabox(int *keycodep, byte *hanjalist,
+                  int *curcharp)
+{
+    int i, n, w, h;
+    int curchar = *curcharp;
+    long size;
+    static void far *image;  ←  반드시 static!
+
+    /* 상자 크기 조절 */
+
+    n = strlen(hanjalist) / 2;
+    w = min(BOX_CPL, n) * 3;
+    h = (n + 9) / 10;
+    hsetwindow(&hanjabox, 31, 4, -(w + 1), -(h + 1), HYELLOW,
+               HRED, &hanjabox);
+
+    /* 한자 선택 상자 열기 */
+
+    htempcurwindow(&hanjabox);  ←  출력창 설정
+
+    if (keycodep == NULL) {
+
+        /* 상자 영역 화면 저장 */
+
+        size = himagesize(0, 0, hgetpwidth(), hgetpheight());
+        if ((image = farmalloc(size)) == NULL)
+            puterr("Out of memory!", 1);
+        hgetimage(0, 0, hgetpwidth(), hgetpheight(), image);
+
+        /* 상자 그리기 */
+
+        hclrscr();
+        hrectangle(0, 0, hgetmaxpx(), hgetmaxpy(), HWHITE);
+
+        for (i = 0; i < n; i++) puthanja(i, hanjalist);
+
+        /* 현재 한자 위치에 커서 표시 */
+
+        hsetreverse(!isreverse());
+        puthanja(curchar, hanjalist);
+        hsetreverse(!isreverse());
+
+        hlastcurwindow();
+        return;
+    }
+
+    /* 한자 선택 상자 닫기 */
+
+    if (*keycodep == ENTER || *keycodep == ESC) {
+        if (*keycodep == ESC)  ←  ESC 처리
+            *curcharp = 0, *keycodep = ENTER;
+        hputimage(0, 0, image);  ←  선택 상자 영역 화면 복구
+        farfree(image);
+        hlastcurwindow();
+        return;
+    }
+
+    /* 이전 위치의 커서 표시 지우기 */
+
+    puthanja(curchar, hanjalist);
+
+    /* 커서 이동 처리 */
+
+    switch (*keycodep) {
+    case LEFTARROW:
+        if (curchar > 0) curchar--;
+        break;
+    case RIGHTARROW:
+        if (curchar < n - 1) curchar++;
+        break;
+    case UPARROW:
+        if (curchar >= BOX_CPL) curchar -= BOX_CPL;
+        break;
+    case DOWNARROW:
+        if (curchar < n - BOX_CPL) curchar += BOX_CPL;
+        break;
+    case HOMEKEY:
+        curchar = 0;
+        break;
+    case ENDKEY:
+        curchar = n - 1;
+        break;
+    }
+
+    /* 선택된 현재 한자 위치에 커서 표시 */
+
+    hsetreverse(!isreverse());
+    puthanja(curchar, hanjalist);
+    hsetreverse(!isreverse());
+
+    /* 선택된 현재 한자 값 반환 */
+
+    *curcharp = curchar;
+
+    hlastcurwindow();
+}
+
+이상의 사용자 정의 한자 선택 상자 처리 루틴을 실제로 사용하려면 
+_hookhanjabox를 아래와 같이 설정해 주어야 한다.
+
+    _hookhanjabox = hookhanjabox;
+_hookhanjamodetoggle
+═════════════════════════════════════════════════
+
+         기능
+한글/한자 상태가 전환되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhanjamodetoggle)(bool hanjamode);
+
+         헤더
+hanin.h
+
+         해설
+모든 한글 입력 함수들은 사용자가 한글/한자 전환 글쇠를 눌러 한글/
+한자 상태를 전환했을 때, 함수 포인터 _hookhanjamodetoggle가 NULL
+이 아니면 그 포인터가 가리키는 함수를 호출한다. 매개 변수 
+hanjamode는 현재의 한글/한자 상태를 가지고 있다.
+예를 들어 프로그램에서 함수 포인터 _hookhanjamodetoggle이 어
+떤 가로채기 함수 hookhanjamodetoggle을 가리키도록 설정했다면, 
+hookhanjamodetoggle은 사용자가 한글/한자 전환 글쇠를 누를 때마다 
+호출된다. 따라서 hookhanjamodetoggle에서는 화면에 한글/한자 상태
+를 표시할 수 있게 된다.
+한편, 한글/한자 전환 글쇠가 눌려진 시점 이외에, 한글 입력 함
+수가 호출된 직후에도 hookhanjamodetoggle이 호출된다. 이는 
+hookhanjamodetoggle로 하여금 화면을 초기화할 수 있도록 하기 위한 
+것이다. 이 기능에 의해 한글/한자 상태의 내정값을 화면에 표시할 수 
+있으며, 한글 입력 함수를 호출하기 전에 한글/한자 상태의 내정값을 
+번번이 화면에 표시해야 하는 수고를 덜 수 있다. 다만 특별한 이유로 
+인해 이 초기화 과정을 생략하고 싶으면 외부 변수 _allowinitialcall
+의 값을 false로 설정하면 된다.
+
+   관련 함수
+모든 한글 입력 함수
+
+   관련 변수
+_allowinitialcall, _enable...key, _fixinputmode, _hanjamode, 
+_hookhangulmodetoggle, _hookinsertmodetoggle
+
+     사용 예
+void hookhanjamodetoggle(bool hanjamode)
+{
+    if (hanjamode) hsetbufcursor(NULL, NULL, HLIGHTRED);
+    else hsetbufcursor(NULL, NULL, DEFAULTCOLOR);
+
+    hputsxy(1, hgetmaxy(), hanjamode ? " 漢字 " : "      ");
+}
+
+가로채기 함수 hookhanjamodetoggle이 이상과 같을 때, 함수 포인터 
+_hookhanjamodetoggle은 프로그램의 초기화 루틴에서 다음과 같이 간
+단하게 설정해 주면 된다.
+
+    _hookhanjamodetoggle = hookhanjamodetoggle;
+_hookhgetdata
+═════════════════════════════════════════════════
+
+         기능
+hgetdata 함수가 인식하지 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern bool (*_hookhgetdata)();
+
+         헤더
+hanin.h
+
+         해설
+hgetdata 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 함수 
+포인터 _hookhgetdata가 NULL이 아니면 그 포인터가 가리키는 함수를 
+호출한다. 이 기능에 의해 hgetdata가 제공하지 않는 새로운 편집 글
+쇠를 추가할 수 있다.
+예를 들어 프로그램에서 _hookhgetdata가 어떤 가로채기 함수 
+hookhgetdata를 가리키도록 설정했다면, hookhgetdata는 hgetdata가 
+인식하지 못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+_hookhgetln, _hookhgets, _hookhgetls 등의 함수 포인터와 달리 
+_hookhgetdata, _hookhgetline 등의 경우는 입력 버퍼를 조작할 수 있
+다는 점에서 큰 차이가 있다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+매개 변수 리스트는 고의로 생략되어 있다. 실제로 _hookhgetdata가 
+가리키는 가로채기 함수는 최대 5개까지의 매개 변수를 취할 수 있다. 
+매개 변수 리스트를 생략하지 않았을 때 가로채기 함수, 예컨대 
+hookhgetdata가 가질 수 있는 원형(prototype)은 다음과 같다.
+
+bool hookhgetdata(int *keycodep, byte *string,
+                  int *curpp, int *lastpp, size_t n);
+
+각 매개 변수들의 용도는 다음 표와 같다.
+┌───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────┐ 
+│  keycodep │  입력된 글쇠 코드값이 저장되어 있는 변수를 가리키는 포인터. *keycodep는 글쇠 코드값이다.                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  string   │  입력 버퍼를 가리키는 문자열 포인터. 입력 버퍼는 널 문자로 끝나는 문자열의 구조를 가진다.               │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  curpp    │  현재의 커서 위치가 저장되어 있는 변수를 가리키는 포인터. *curpp는 현재의 커서 위치이며, 0 이상의 값을  │ 
+│           │  가진다.                                                                                                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  lastpp   │  직전의 커서 위치가 저장되어 있는 변수를 가리키는 포인터. *lastpp는 직전의 커서 위치이며, 0 이상의 값을 │ 
+│           │  가진다.                                                                                                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  n        │  널 문자를 제외한 입력 버퍼의 최대 크기값을 가진다. 입력 버퍼의 실제 크기는 (n + 1)이다.                │ 
+└───────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────┘ 
+
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가리키
+는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 또한 
+*keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 것으
+로 hgetdata를 속이는 셈이 된다. 그러나 그 어떤 값은 ENTER(== CR) 
+또는 ESC이어야만이 효과가 있다.
+그리고 마우스로 커서 이동을 지원하거나 그 밖의 다른 이유 등에 
+의해서 *curpp값을 변경해야 할 때, *curpp값에 의한 커서 위치가 반
+드시 정상적일 필요는 없다. 예를 들어서 한글의 2번째 바이트나 필드 
+분리자에 위치시키거나 음의 값을 가지더라도 hgetdata 함수가 그 부
+적절한 커서 위치를 자동 조정해 준다.
+가로챌 때 *lastpp는 항상 *curpp와 같은 값을 가지므로 그 값 자
+체는 별 의미가 없다. 다만 특정한 값(예컨대 0)을 설정하고 복귀함으
+로써 입력 필드 전체 또는 일부를 재출력시키는 용도로 쓰인다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+_hookhgetdata에서 매개 변수 리스트가 생략된 이유는 편의상 불필요
+한 매개 변수를 생략할 수 있도록 하기 위한 것이다. 매개 변수는 뒤
+의 것(오른쪽 끝)부터 차례대로 생략할 수 있다.
+주의할 사항은 C 호출 관행(C calling convention)의 특성상 중간 
+매개 변수만 생략할 수는 없다는 점이다. 예컨대 _hookhgetdata가 가
+리키는 어떤 가로채기 함수가 hookhgetdata이고 그 함수의 매개 변수 
+리스트에서 curpp를 생략하려면 아래와 같이 그 뒤의 것 lastpp와 n도 
+같이 생략해야 한다.
+
+bool hookhgetdata(int *keycodep, byte *string)
+{
+    ......
+}
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+가로채기 함수 hookhgetdata는 추가로 다음의 두 가지 시점에도 호출
+된다.
+
+① 호출 시점: hgetdata 함수가 호출된 직후. 정확히는 화면, 입력 
+버퍼와 각종 내부 변수 등이 초기화된 직후.
+   인식 방법: keycodep가 NULL의 값을 가짐.
+
+② 호출 시점: 최초의 글쇠가 입력되었을 때. 정확히는 최초의 글쇠가 
+입력되고 그에 따른 처리(예를 들어 내정 문자열의 
+삭제 등)가 진행된 직후.
+   인식 방법: keycodep가 NULL의 값을 가진 호출의 바로 다음 호출. 
+*keycodep는 최초로 입력된 글쇠값을 가짐.
+
+①번 시점에서 호출되는 이유는 가로채기 함수 hookhgetdata로 하여금 
+변수나 화면 등을 초기화할 수 있도록 하기 위한 것이다. 이 기능에 
+의해 각종 상태의 내정값을 화면에 표시할 수 있으며, hgetdata를 호
+출하기 전에 필요한 초기화를 매번 해야 하는 수고를 덜 수 있다.
+②번 시점에서 호출되는 이유는 내정 문자열의 처리를 위한 것이
+다. 자세한 사항은 함수 포인터 _hookhgetline 설명의 사용 예를 참조
+한다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+화면 상의 실제 커서가 있는 위치는 현재 커서 위치로 파악할 수 있
+다. 즉, 실제 커서 위치와 hgetpx나 hwherex 함수로 알아낸 현재 커서 
+위치값이 일치한다. 참고로, 입력 필드 전체를 출력하기 위해 그 첫 
+문자의 커서 위치를 알아내려면, 다음과 같은 수식을 쓴다.
+
+∘  텍스트 좌표 사용 시: hwherex() - *curpp
+∘  그래픽 좌표 사용 시: hgetpx() - *curpp * hgetcharspace()
+
+또한 한글 조합 중에 가로채면 매개 변수값 *curpp이 조합 중인 
+한글 위치를 가지게 된다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+hgetdata의 반환값은 화면의 갱신 여부를 의미한다. 그 값이 true이면 
+입력 버퍼가 화면에 재출력된다. false이면 입력 버퍼를 재출력하지 
+않는다. 만약 가로채기 함수가 입력 버퍼를 전혀 수정하지 않았다면
+(상태 전환만 했을 경우) false를 반환하는 게 처리 속도상 바람직하
+다. 반환값이 true일 경우에 갱신되는 영역은 정확히 *curpp와 
+*lastpp의 값 중에서 작은 쪽의 위치부터 화면 상의 입력 버퍼 끝까지
+이다. 즉, string + min(*curpp, *lastpp) 이후의 내용이 화면에 재출
+력된다.
+
+         반환
+true이면 *lastpp로 지정된 위치 이후의 입력 버퍼가 화면에 재출력된
+다. false이면 입력 버퍼를 재출력하지 않는다.
+
+   관련 함수
+hgetdata
+
+   관련 변수
+_hookhgetline, _hookhgetnumdata
+
+         주의
+_hookhgetline의 경우와 달리 _hookhgetdata의 경우에는 입력 버퍼에 
+삽입, 삭제 등을 포함한 어떠한 변경이라도 가하는 것은 가급적 피해
+야 한다. 왜냐 하면, 그런 변경을 가하기 위해서는 반드시 형틀
+(template)을 고려해야만 하는데, 형틀은 매개 변수로 넘어오지 않기 
+때문이다. 이는 형틀을 고려할 때 필수적으로 생기는 갖가지 경계 처
+리 문제가 지나치게 복잡한 관계로 조금만 허점을 보여도 입력 버퍼가 
+엉망이 되기 때문에, 의도적으로 형틀을 매개 변수로 넘기지 않은 것
+이다. 따라서 string과 같은 매개 변수는 함수 포인터 _hookhgetline 
+설명의 사용 예에서 든 정도의 용도로만 쓰는 것이 안전하다.
+
+     사용 예
+함수 포인터 _hookhgetline 설명의 사용 예를 참고한다.
+_hookhgetline
+═════════════════════════════════════════════════
+
+         기능
+hgetline 함수가 인식하지 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern bool (*_hookhgetline)();
+
+         헤더
+hanin.h
+
+         해설
+hgetline 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 함수 
+포인터 _hookhgetline이 NULL이 아니면 그 포인터가 가리키는 함수를 
+호출한다. 이 기능에 의해 hgetline이 제공하지 않는 새로운 편집 글
+쇠를 추가할 수 있다.
+예를 들어 프로그램에서 _hookhgetline이 어떤 가로채기 함수 
+hookhgetline을 가리키도록 설정했다면, hookhgetline은 hgetline이 
+인식하지 못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+_hookhgetln, _hookhgets, _hookhgetls 등의 함수 포인터와 달리 
+_hookhgetline, _hookhgetdata 등의 경우는 입력 버퍼를 조작할 수 있
+다는 점에서 큰 차이가 있다. 사실 hgetln과 hgetline 함수의 유일한 
+차이는 바로 가로채기 기능에 있다는 점에 주목한다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+매개 변수 리스트는 고의로 생략되어 있다. 실제로 _hookhgetline이 
+가리키는 가로채기 함수는 최대 5개까지의 매개 변수를 취할 수 있다. 
+매개 변수 리스트를 생략하지 않았을 때 가로채기 함수, 예컨대 
+hookhgetline이 가질 수 있는 원형(prototype)은 다음과 같다.
+
+bool hookhgetline(int *keycodep, byte *string,
+                  int *curpp, int *lastpp, size_t n);
+
+각 매개 변수의 용도는 다음 장의 표와 같다.
+┌───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────┐ 
+│  keycodep │  입력된 글쇠 코드값이 저장되어 있는 변수를 가리키는 포인터. *keycodep는 글쇠 코드값이다.                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  string   │  입력 버퍼를 가리키는 문자열 포인터. 입력 버퍼는 널 문자로 끝나는 문자열의 구조를 가진다.               │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  curpp    │  현재의 커서 위치가 저장되어 있는 변수를 가리키는 포인터. *curpp는 현재의 커서 위치이며, 0 이상의 값을  │ 
+│           │  가진다.                                                                                                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  lastpp   │  직전의 커서 위치가 저장되어 있는 변수를 가리키는 포인터. *lastpp는 직전의 커서 위치이며, 0 이상의 값을 │ 
+│           │  가진다.                                                                                                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  n        │  널 문자를 제외한 입력 버퍼의 최대 크기값을 가진다. 입력 버퍼의 실제 크기는 (n + 1)이다.                │ 
+└───────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────┘ 
+
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가리키
+는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 또한 
+*keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 것으
+로 hgetdata를 속이는 셈이 된다. 그러나 그 어떤 값은 ENTER(== CR) 
+또는 ESC이어야만이 효과가 있다.
+그리고 마우스로 커서 이동을 지원하거나 그 밖의 다른 이유 등에 
+의해서 *curpp값을 변경해야 할 때, *curpp값에 의한 커서 위치가 반
+드시 정상적일 필요는 없다. 예를 들어서 한글의 2번째 바이트나 필드 
+분리자에 위치시키거나 음의 값을 가지더라도 hgetline 함수가 그 부
+적절한 커서 위치를 자동 조정해 준다.
+가로챌 때 *lastpp는 항상 *curpp와 같은 값을 가지므로 그 값 자
+체는 별 의미가 없다. 다만 특정한 값(예컨대 0)을 설정하고 복귀함으
+로써 입력 필드 전체 또는 일부를 재출력시키는 용도로 쓰인다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+_hookhgetline에서 매개 변수 리스트가 생략된 이유는 편의상 불필요
+한 매개 변수를 생략할 수 있도록 하기 위한 것이다. 매개 변수는 뒤
+의 것(오른쪽 끝)부터 차례대로 생략할 수 있다.
+주의할 사항은 C 호출 관행(C calling convention)의 특성상 중간 
+매개 변수만 생략할 수는 없다는 점이다. 예컨대 _hookhgetline이 가
+리키는 어떤 가로채기 함수가 hookhgetline이고 그 함수의 매개 변수 
+리스트에서 curpp를 생략하려면 아래와 같이 그 뒤의 것 lastpp와 n도 
+같이 생략해야 한다.
+
+bool hookhgetline(int *keycodep, byte *string)
+{
+    ......
+}
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+가로채기 함수 hookhgetline은 추가로 다음의 두 가지 시점에도 호출
+된다. _hookhgetln의 경우와 비교해 볼 때 ②번 사항이 추가된 것에 
+유의한다.
+
+① 호출 시점: hgetline 함수가 호출된 직후. 정확히는 화면, 입력 
+버퍼와 각종 내부 변수 등이 초기화된 직후.
+   인식 방법: keycodep가 NULL의 값을 가짐.
+
+② 호출 시점: 최초의 글쇠가 입력되었을 때. 정확히는 최초의 글쇠가 
+입력되고 그에 따른 처리(예를 들어 내정 문자열의 
+삭제 등)가 진행된 직후.
+   인식 방법: keycodep가 NULL의 값을 가진 호출의 바로 다음 호출. 
+*keycodep는 최초로 입력된 글쇠값을 가짐.
+
+①번 시점에서 호출되는 이유는 가로채기 함수 hookhgetline으로 하여
+금 변수나 화면 등을 초기화할 수 있도록 하기 위한 것이다. 이 기능
+에 의해 각종 상태의 내정값을 화면에 표시할 수 있으며, hgetline을 
+호출하기 전에 번번이 필요한 초기화를 해야 하는 수고를 덜 수 있다.
+②번 시점에서 호출되는 이유는 내정 문자열의 처리를 위한 것이
+다. 자세한 사항은 사용 예를 참조한다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+화면 상의 실제 커서가 있는 위치는 현재 커서 위치로 파악할 수 있
+다. 즉, 실제 커서 위치와 hgetpx나 hwherex 함수로 알아낸 현재 커서 
+위치값이 일치한다. 참고로, 입력 필드 전체를 출력하기 위해 그 첫 
+문자의 커서 위치를 알아내려면, 다음과 같은 수식을 쓴다.
+
+∘  텍스트 좌표 사용 시: hwherex() - *curpp
+∘  그래픽 좌표 사용 시: hgetpx() - *curpp * hgetcharspace()
+
+또한 한글 조합 중에 가로채면 매개 변수값 *curpp이 조합 중인 
+한글 위치를 가지게 된다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+hgetline의 반환값은 화면의 갱신 여부를 의미한다. 그 값이 true이면 
+입력 버퍼가 화면에 재출력된다. false이면 입력 버퍼를 재출력하지 
+않는다. 만약 가로채기 함수가 입력 버퍼를 전혀 수정하지 않았다면
+(상태 전환만 했을 경우) false를 반환하는 게 처리 속도상 바람직하
+다. 반환값이 true일 경우에 갱신되는 영역은 정확히 *curpp와 
+*lastpp의 값 중에서 작은 쪽의 위치부터 화면 상의 입력 버퍼 끝까지
+이다. 즉, string + min(*curpp, *lastpp) 이후의 내용이 화면에 재출
+력된다.
+
+         반환
+true이면 *lastpp로 지정된 위치 이후의 입력 버퍼가 화면에 재출력된
+다. false이면 입력 버퍼를 재출력하지 않는다.
+
+   관련 함수
+hgetline, hgetlongline
+
+   관련 변수
+_hookhgetdata, _hookhgetnumdata
+
+     사용 예
+함수 포인터 _hookhgetln의 설명에서 예로 든 ctrlkey_proc 함수도 
+_hookhgetline에 그대로 수정 없이 적용할 수 있다. 여기서는 
+_hookhgetln 등이 제공하지 못하는 기능, 즉 입력 버퍼를 참조하는 예
+를 든다.
+아래는 내정 문자열을 역상(원래 역상이었으면 정상)으로 표시했
+다가 최초의 글쇠가 입력되면 다시 원래의 속성으로 표시해 주는 가로
+채기 함수의 한 예이다. 이 때 최초의 글쇠를 전후해서 커서의 색상을 
+달리하도록 했다.
+
+bool hookhgetline(int *keycodep, byte *string)
+{
+    static bool reverse;
+    static bool first;
+
+    if (keycodep == NULL) {  ←  첫번째의 호출
+        first = true;
+        reverse = isreverse();
+        hsetreverse(!reverse);  ←  반전시켜 표시한다.
+        hsetbufcursor(NULL, NULL, HLIGHTRED);   ←  ①
+        hputsxy(hwherex(), hwherey(), string);  ←  ②
+        ......  ←  그 밖의 변수 및 화면 초기화
+    } else if (first) {  ←  두번째의 호출
+        first = false;
+        hsetreverse(reverse);  ←  원래대로 표시한다.
+        hsetbufcursor(NULL, NULL, DEFAULTCOLOR);  ←  ③
+        hputsxy(hwherex(), hwherey(), string);    ←  ②
+    } else switch (*keycodep) {  ←  세번째 이후의 호출
+        ......  ←  사용자 정의 편집 글쇠
+    }
+
+    return false;  ←  입력 버퍼를 재출력하지 않도록 한다.
+}
+
+가로채기 함수 hookhgetline이 위와 같을 때, 함수 포인터 
+_hookhgetline은 아래와 같이 간단하게 설정하면 된다.
+
+    _hookhgetline = hookhgetline;
+
+참고로, 가로채기 함수 내에서 hwherex() 및 hwherey()는 현재의 커서 
+위치가 아니라 hgetline 호출 직전의 커서 위치, 즉 입력 버퍼 선두의 
+상대 좌표를 나타냄에 유의한다. 따라서 ②는 화면의 입력 버퍼 위에 
+그대로 덮어쓰도록 한다.
+①, ③을 아래와 같이 하면, 내정 문자열을 표시할 때 커서의 색
+깔만 변하게 되는데, HANHGC를 제외한 모드에서 유용하게 쓸 수 있으
+므로 참고한다.
+
+    ① →  _blockheight = 0;
+          hsetbufcursor(BLOCKCURSOR, BLOCKCURSOR, HLIGHTRED);
+    ③ →  hsetbufcursor(DEFAULTCURSOR, DEFAULTCURSOR,
+                        DEFAULTCOLOR);
+_hookhgetln
+═════════════════════════════════════════════════
+
+         기능
+hgetln 함수가 인식하지 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhgetln)(int *keycodep);
+
+         헤더
+hanin.h
+
+         해설
+hgetln 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 함수 
+포인터 _hookhgetln이 NULL이 아니면 그 포인터가 가리키는 함수를 호
+출한다. 이 기능에 의해 hgetln이 제공하지 않는 새로운 편집 글쇠를 
+추가할 수 있다. 단, 추가되는 편집 글쇠는 입력 버퍼를 조작하지 못
+한다는 기능상의 제약을 가진다.
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가
+리키는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 
+또한 *keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 
+것으로 hgetln을 속이는 셈이 된다. 그러나 그 어떤 값은 ENTER(== 
+CR) 또는 ESC이어야만이 효과가 있다.
+예를 들어 프로그램에서 _hookhgetln이 어떤 가로채기 함수 
+hookhgetln을 가리키도록 설정했다면, hookhgetln은 hgetln이 인식하
+지 못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+한편, 가로채기 함수 hookhgetln은 위 경우 이외에, hgetln 함수
+가 호출된 직후에도 호출된다. 이는 hookhgetln으로 하여금 변수나 화
+면 등을 초기화할 수 있도록 하기 위한 것이다. 이 기능에 의해 각종 
+상태의 내정값을 화면에 표시할 수 있으며, hgetln을 호출하기 전에 
+필요한 초기화를 번번이 행해야 하는 수고를 덜 수 있다.
+
+   관련 함수
+hgetln
+
+   관련 변수
+_hookhtinypad
+
+     사용 예
+다음은 가로채기 함수의 예로서 함수 포인터 _hookhgetln은 물론이고 
+_hookhgetline, _hookhgetdata, _hookhtinypad에서도 공통적으로 적용
+할 수 있다. 가로채기 함수 ctrlkey_proc는 기존의 편집 글쇠에 더불
+어 네 가지의 사용자 정의 편집 글쇠를 추가한다.
+┌─────────┬─────────────────────────────────────────────────┐ 
+│  ALT_X  │  편집을 취소하고 강제로 입력을 종료하도록 한다. │ 
+│  ALT_B  │  두벌식/세벌식 자판을 전환한다.                 │ 
+│  ALT_M  │  오자 입력 허용/금지 여부를 전환한다.           │ 
+│  ALT_W  │  풀어쓰기 허용/금지 여부를 전환한다.            │ 
+└─────────┴─────────────────────────────────────────────────┘ 
+
+이 때, 위 편집 글쇠들의 공통점에서 볼 수 있듯이 추가되는 편집 글
+쇠는 제한적인 기능만을 가질 수 있다. 즉, 편집 중인 입력 버퍼를 조
+작하는 것은 원칙적으로 불가능하다는 점이다. hgetln과 hgetline 함
+수의 유일한 차이점이 바로 입력 버퍼의 조작 기능을 제공하느냐의 여
+부라는 점에 유의한다.
+한편, 추가된 편집 글쇠 중에서 ALT_X는 단축 글쇠(hot key)에 해
+당한다. 단축 글쇠가 눌려지면 우선적으로 편집을 종료하고 입력 함수
+를 빠져나가는 것이 필요하다. 물론 입력 함수를 빠져나가지 않고서도 
+해당 기능을 전부 수행할 수 있는 경우는 예외이다.
+이와 같이 편집을 강제로 종료하고 입력 함수를 빠져나가기 위해
+서는 글쇠값(즉, *keycodep)을 입력 종료/취소 글쇠인 ENTER(== CR)
+나 ESC로 변경하면 된다(정확히는 _key.enter 및 _key.cancel). 그러
+면 입력 함수는 마치 <Enter>나 <ESC> 글쇠가 눌려진 것처럼 편집을 
+종료하거나 취소한다. 여기서 대개의 경우에 단축 글쇠들은 입력을 취
+소한다는 의미를 동시에 포함하고 있기 때문에 글쇠값을 ESC로 변경하
+는 것이 타당할 것이다.
+또한 만약 단축 글쇠에 의해 입력 함수를 들락날락 해야 할 필요
+가 있다면, 입력 함수들이 가지고 있는 최초 입력에 의한 내정 문자열
+의 삭제 기능과 <ESC> 글쇠에 의한 입력 버퍼 삭제 기능을 금지시켜
+야 할 것이다. 그러기 위해서는 bool형 변수 _allowfirstdelline과 
+_allowcanceldelline을 둘 다 false로 설정하면 된다.
+
+void ctrlkey_proc(int *keycodep)
+{
+    bool reverse;
+
+    storehanfont();
+    storeengfont();
+    registerhanfont(HAN8GD1);
+    registerengfont(ENGGD5);
+
+    reverse = isreverse();
+    hsetreverse(true);
+
+    if (keycodep == NULL) {
+        hputsxy(22, hgetmaxy(), " 두벌식 ");
+        hputsxy(30, hgetmaxy(), " 오자 허용 ");
+        hputsxy(41, hgetmaxy(), " 풀어쓰기 허용 ");
+    } else switch (*keycodep) {
+    case ALT_X:
+        *keycodep = ESC;
+        break;
+    case ALT_B:
+        if (ishan2board()) {
+            hputsxy(22, hgetmaxy(), " 세벌식 ");
+            hsethan390board(issplitmode());
+        } else {
+            hputsxy(22, hgetmaxy(), " 두벌식 ");
+            hsethan2board(issplitmode());
+        }
+        break;
+    case ALT_M:
+        if (_allowmistyping) {
+            hputsxy(30, hgetmaxy(), " 오자 금지 ");
+            _allowmistyping = false;
+        } else {
+            hputsxy(30, hgetmaxy(), " 오자 허용 ");
+            _allowmistyping = true;
+        }
+        break;
+    case ALT_W:
+        if (issplitmode()) {
+            hputsxy(41, hgetmaxy(), " 풀어쓰기 금지 ");
+            ishan2board() ? hsethan2board(false) :
+                            hsethan390board(false);
+        } else {
+            hputsxy(41, hgetmaxy(), " 풀어쓰기 허용 ");
+            ishan2board() ? hsethan2board(true) :
+                            hsethan390board(true);
+        }
+        break;
+    }
+
+    hsetreverse(reverse);
+
+    restoreengfont();
+    restorehanfont();
+}
+
+가로채기 함수 ctrlkey_proc가 위와 같을 때, _hookhgetln은 프로그램
+의 초기화 루틴에서 다음과 같이 간단하게 설정해 주면 된다. 
+
+    _hookhgetln = ctrlkey_proc;
+_hookhgetls
+═════════════════════════════════════════════════
+
+         기능
+hgetls 함수가 인식하지 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhgetls)(int *keycodep);
+
+         헤더
+hanin.h
+
+         해설
+hgetls 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 함수 
+포인터 _hookhgetls가 NULL이 아니면 그 포인터가 가리키는 함수를 호
+출한다. 이 기능에 의해 hgetls가 제공하지 않는 새로운 편집 글쇠를 
+추가할 수 있다. 단, 추가되는 편집 글쇠는 입력 버퍼를 조작하지 못
+한다는 기능상의 제약을 가진다.
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가
+리키는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 
+또한 *keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 
+것으로 hgetls를 속이는 셈이 된다. 그러나 그 어떤 값은 ENTER(== 
+CR)이어야만이 효과가 있다.
+예를 들어 프로그램에서 _hookhgetls가 어떤 가로채기 함수 
+hookhgetls를 가리키도록 설정했다면, hookhgetls는 hgetls가 인식하
+지 못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+
+   관련 함수
+hgetls
+
+   관련 변수
+_hookhgets
+
+     사용 예
+함수 포인터 _hookhgets 설명의 사용 예를 참조한다.
+_hookhgetnumdata
+═════════════════════════════════════════════════
+
+         기능
+hgetnumdata 함수가 인식 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern bool (*_hookhgetnumdata)();
+
+         헤더
+hanin.h
+
+         해설
+hgetnumdata 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 
+함수 포인터 _hookhgetnumdata가 NULL이 아니면 그 포인터가 가리키는 
+함수를 호출한다. 이 기능에 의해 hgetnumdata가 제공하지 않는 새로
+운 편집 글쇠를 추가할 수 있다.
+예를 들어 프로그램에서 _hookhgetnumdata가 어떤 가로채기 함수 
+hookhgetnumdata를 가리키도록 설정했다면, 그 함수는 hgetnumdata가 
+인식하지 못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+_hookhgetln, _hookhgets, _hookhgetls 등의 함수 포인터와 달리 
+_hookhgetnumdata, _hookhgetline 등의 경우는 입력 버퍼를 조작할 수 
+있다는 점에서 큰 차이가 있다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+매개 변수 리스트는 고의로 생략되어 있다. 실제로 _hookhgetnumdata
+가 가리키는 가로채기 함수는 최대 5개까지의 매개 변수를 취할 수 있
+다. 매개 변수 리스트를 생략하지 않았을 때 가로채기 함수, 예컨대 
+hookhgetnumdata가 가질 수 있는 원형(prototype)은 다음과 같다.
+
+bool hookhgetnumdata(int *keycodep, byte *string,
+                     int *curpp, int *lastpp, size_t n);
+
+각 매개 변수의 용도는 다음 장의 표와 같다.
+┌───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────┐ 
+│  keycodep │  입력된 글쇠 코드값이 저장되어 있는 변수를 가리키는 포인터. *keycodep는 글쇠 코드값이다.                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  string   │  입력 버퍼를 가리키는 문자열 포인터. 입력 버퍼는 널 문자로 끝나는 문자열의 구조를 가진다.               │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  curpp    │  현재의 커서 위치가 저장되어 있는 변수를 가리키는 포인터. *curpp는 현재의 커서 위치이며, 0 이상의 값을  │ 
+│           │  가진다.                                                                                                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  lastpp   │  직전의 커서 위치가 저장되어 있는 변수를 가리키는 포인터. *lastpp는 직전의 커서 위치이며, 0 이상의 값을 │ 
+│           │  가진다.                                                                                                │ 
+├───────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤ 
+│  n        │  널 문자를 제외한 입력 버퍼의 최대 크기값을 가진다. 입력 버퍼의 실제 크기는 (n + 1)이다.                │ 
+└───────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────┘ 
+
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가리키
+는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 또한 
+*keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 것으
+로 hgetnumdata 함수를 속이는 셈이 된다. 그러나 그 어떤 값은 
+ENTER(== CR) 또는 ESC이어야만이 효과가 있다.
+그리고 마우스로 커서 이동을 지원하거나 그 밖의 다른 이유 등에 
+의해서 *curpp값을 변경해야 할 때, *curpp값에 의한 커서 위치가 반
+드시 정상적일 필요는 없다. 예를 들어서 한글의 2번째 바이트나 필드 
+분리자에 위치시키거나 음의 값을 가지더라도 hgetnumdata 함수가 그 
+부적절한 커서 위치를 자동 조정해 준다.
+가로챌 때 *lastpp는 항상 *curpp와 같은 값을 가지므로 그 값 자
+체는 별 의미가 없다. 다만 특정한 값(예컨대 0)을 설정하고 복귀함으
+로써 입력 필드 전체 또는 일부를 재출력시키는 용도로 쓰인다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+_hookhgetnumdata에서 매개 변수 리스트가 생략된 이유는 편의상 불필
+요한 매개 변수를 생략할 수 있도록 하기 위한 것이다. 매개 변수는 
+뒤의 것(오른쪽 끝)부터 차례대로 생략할 수 있다.
+주의할 사항은 C 호출 관행(C calling convention)의 특성상 중간 
+매개 변수만 생략할 수는 없다는 점이다. 예컨대 _hookhgetnumdata가 
+가리키는 어떤 가로채기 함수가 hookhgetnumdata이고 그 함수의 매개 
+변수 리스트에서 curpp를 생략하려면 아래와 같이 그 뒤의 것 lastpp
+와 n도 같이 생략해야 한다.
+
+bool hookhgetnumdata(int *keycodep, byte *string)
+{
+    ......
+}
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+가로채기 함수 hookhgetnumdata는 추가로 다음 두 가지 시점에도 호출
+된다.
+
+① 호출 시점: hgetnumdata 함수가 호출된 직후. 정확히는 화면, 입력 
+버퍼와 각종 내부 변수 등이 초기화된 직후.
+   인식 방법: keycodep가 NULL의 값을 가짐.
+
+② 호출 시점: 최초의 글쇠가 입력되었을 때. 정확히는 최초의 글쇠가 
+입력되고 그에 따른 처리(예를 들어 내정 문자열의 
+삭제 등)가 진행된 직후.
+   인식 방법: keycodep가 NULL의 값을 가진 호출의 바로 다음 호출. 
+*keycodep는 최초로 입력된 글쇠값을 가짐.
+
+①번 시점에서 호출되는 이유는 가로채기 함수 hookhgetnumdata로 하
+여금 변수나 화면 등을 초기화할 수 있도록 하기 위한 것이다. 이 기
+능에 의해 각종 상태의 내정값을 화면에 표시할 수 있으며, 
+hgetnumdata를 호출하기 전에 필요한 초기화를 번번이 행해야 하는 수
+고를 덜 수 있다.
+②번 시점에서 호출되는 이유는 내정 문자열의 처리를 위한 것이
+다. 자세한 사항은 함수 포인터 _hookhgetline 설명의 사용 예를 참조
+한다.
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+화면 상의 실제 커서가 있는 위치는 현재 커서 위치로 파악할 수 있
+다. 즉, 실제 커서 위치와 hgetpx나 hwherex 함수로 알아낸 현재 커서 
+위치값이 일치한다. 참고로, 입력 필드 전체를 출력하기 위해 그 첫 
+문자의 커서 위치를 알아내려면, 다음과 같은 수식을 쓴다.
+
+∘  텍스트 좌표 사용 시: hwherex() - *curpp
+∘  그래픽 좌표 사용 시: hgetpx() - *curpp * hgetcharspace()
+
+□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□□
+hgetnumdata의 반환값은 화면의 갱신 여부를 의미한다. 그 값이 true
+이면 입력 버퍼가 화면에 재출력된다. false이면 입력 버퍼를 재출력
+하지 않는다. 만약 가로채기 함수가 입력 버퍼를 전혀 수정하지 않았
+다면(상태 전환만 했을 경우) false를 반환하는 게 처리 속도상 바람
+직하다. 반환값이 true일 경우에 갱신되는 영역은 정확히 *curpp와 
+*lastpp의 값 중에서 작은 쪽의 위치부터 화면 상의 입력 버퍼 끝까지
+이다. 즉, string + min(*curpp, *lastpp) 이후의 내용이 화면에 재출
+력된다.
+
+         반환
+true이면 *lastpp로 지정된 위치 이후의 입력 버퍼가 화면에 재출력된
+다. false이면 입력 버퍼를 재출력하지 않는다.
+
+   관련 함수
+hgetnumdata
+
+   관련 변수
+_hookhgetdata, _hookhgetline
+
+         주의
+_hookhgetline의 경우와 달리 _hookhgetnumdata의 경우에는 입력 버퍼
+에 삽입, 삭제 등을 포함한 어떠한 변경이라도 가하는 것은 가급적 피
+해야 한다. 왜냐 하면, 그런 변경을 가하기 위해서는 반드시 형틀
+(template)을 고려해야만 하는데, 형틀은 매개 변수로 넘어오지 않기 
+때문이다. 이는 형틀을 고려할 때 필수적으로 생기는 갖가지 경계 처
+리 문제가 지나치게 복잡한 관계로 조금만 허점을 보여도 입력 버퍼가 
+엉망이 되기 때문에, 의도적으로 형틀을 매개 변수로 넘기지 않은 것
+이다.
+
+     사용 예
+함수 포인터 _hookhgetline 설명의 사용 예를 참고한다.
+_hookhgets
+═════════════════════════════════════════════════
+
+         기능
+hgets 함수가 인식하지 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhgets)(int *keycodep);
+
+         헤더
+hanin.h
+
+         해설
+hgets 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 함수 포
+인터 _hookhgets가 NULL이 아니면 그 포인터가 가리키는 함수를 호출
+한다. 이 기능에 의해 hgets가 제공하지 않는 새로운 편집 글쇠를 추
+가할 수 있다. 단, 추가되는 편집 글쇠는 입력 버퍼를 조작하지 못한
+다는 기능상의 제약을 가진다.
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가
+리키는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 
+또한 *keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 
+것으로 hgets를 속이는 셈이 된다. 그러나 그 어떤 값은 ENTER(== 
+CR)이어야만이 효과가 있다.
+예를 들어 프로그램에서 _hookhgets가 어떤 가로채기 함수 
+hookhgets를 가리키도록 설정했다면, hookhgets는 hgets가 인식하지 
+못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+
+   관련 함수
+hgets
+
+   관련 변수
+_hookhgetls
+
+     사용 예
+다음은 가로채기 함수의 예로서 _hookhgets는 물론이고 _hookhgetls에
+서도 공통적으로 쓸 수 있다. 가로채기 함수 ctrlkey_proc는 기존의 
+편집 글쇠에 네 가지의 사용자 정의 편집 글쇠를 추가한다.
+┌─────────┬─────────────────────────────────────────────────┐ 
+│  ALT_X  │  편집을 취소하고 강제로 입력을 종료하도록 한다. │ 
+│  ALT_B  │  두벌식/세벌식 자판을 전환한다.                 │ 
+│  ALT_M  │  오자 입력 허용/금지 여부를 전환한다.           │ 
+│  ALT_W  │  풀어쓰기 허용/금지 여부를 전환한다.            │ 
+└─────────┴─────────────────────────────────────────────────┘ 
+
+이 때, 추가된 편집 글쇠들의 공통점에서 볼 수 있듯이 이 편집 글쇠
+들은 제한적인 기능만을 가질 수 있다. 즉, 편집 중인 입력 버퍼를 조
+작하는 것은 원칙적으로 불가능하다는 점이다.
+한편, 추가된 편집 글쇠 중에서 ALT_X는 단축 글쇠(hot key)에 해
+당한다. 단축 글쇠가 눌려지면 우선적으로 편집을 종료하고 입력 함수
+를 빠져나가는 것이 필요하다. 물론 입력 함수를 빠져나가지 않고서도 
+해당 기능을 전부 수행할 수 있는 경우는 예외이다.
+이와 같이 편집을 강제로 종료하고 입력 함수를 빠져나가기 위해
+서는 글쇠값(즉, *keycodep)을 입력 종료 글쇠인 ENTER(== CR)로 변
+경하면 된다(정확히는 _key.enter). 그러면 입력 함수는 마치 <Enter> 
+글쇠가 눌려진 것처럼 편집을 종료한다.
+
+void ctrlkey_proc(int *keycodep)
+{
+    bool reverse;
+
+    storehanfont();
+    storeengfont();
+    registerhanfont(HAN8GD1);
+    registerengfont(ENGGD5);
+
+    reverse = isreverse();
+    hsetreverse(true);
+
+    switch (*keycodep) {
+    case ALT_X:
+        *keycodep = ENTER;
+        break;
+    case ALT_B:
+        if (ishan2board()) {
+            hputsxy(12, hgetmaxy(), " 세벌식 ");
+            hsethan390board(issplitmode());
+        } else {
+            hputsxy(12, hgetmaxy(), " 두벌식 ");
+            hsethan2board(issplitmode());
+        }
+        break;
+    case ALT_M:
+        if (_allowmistyping) {
+            hputsxy(20, hgetmaxy(), " 오자 금지 ");
+            _allowmistyping = false;
+        } else {
+            hputsxy(20, hgetmaxy(), " 오자 허용 ");
+            _allowmistyping = true;
+        }
+        break;
+    case ALT_W:
+        if (issplitmode()) {
+            hputsxy(31, hgetmaxy(), " 풀어쓰기 금지 ");
+            ishan2board() ? hsethan2board(false) :
+                            hsethan390board(false);
+        } else {
+            hputsxy(31, hgetmaxy(), " 풀어쓰기 허용 ");
+            ishan2board() ? hsethan2board(true) :
+                            hsethan390board(true);
+        }
+        break;
+    }
+
+    hsetreverse(reverse);
+
+    restoreengfont();
+    restorehanfont();
+}
+
+가로채기 함수 ctrlkey_proc가 위와 같을 때, 함수 포인터 _hookhgets
+는 프로그램의 초기화 루틴에서 다음과 같이 설정해 주면 된다. 이는 
+_hookhgetls의 경우에서도 마찬가지이다. 더불어 화면의 초기화도 따
+로 해 주어야 한다.
+
+    _hookhgets = ctrlkey_proc;
+
+    hputsxy(22, hgetmaxy(), " 두벌식 ");
+    hputsxy(30, hgetmaxy(), " 오자 허용 ");
+    hputsxy(41, hgetmaxy(), " 풀어쓰기 허용 ");
+_hookhtinypad
+═════════════════════════════════════════════════
+
+         기능
+htinypad 함수가 인식하지 못하는 글쇠가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhtinypad)(int *keycodep);
+
+         헤더
+hanin.h
+
+         해설
+htinypad 함수는 자신이 인식하지 못하는 글쇠가 입력되었을 때, 함수 
+포인터 _hookhtinypad가 NULL이 아니면 그 포인터가 가리키는 함수를 
+호출한다. 이 기능에 의해 htinypad가 제공하지 않는 새로운 편집 글
+쇠를 추가할 수 있다.
+예를 들어 프로그램에서 _hookhtinypad가 어떤 가로채기 함수 
+hookhtinypad를 가리키도록 설정했다면, hookhtinypad는 htinypad가 
+인식하지 못하는 글쇠를 사용자가 입력할 때마다 호출된다.
+매개 변수 keycodep는 입력된 글쇠값이 저장되어 있는 변수를 가
+리키는 포인터이다. 따라서 *keycodep는 입력된 글쇠값을 의미한다. 
+또한 *keycodep에 어떤 값을 대입하는 것은 마치 다른 글쇠가 입력된 
+것으로 htinypad를 속이는 셈이 된다. 그러나 그 어떤 값은 입력 종료 
+글쇠(ALT_X로 내정) 또는 입력 취소 글쇠(통상 ESC)이어야만이 효과가 
+있다.
+_hookhgetln의 경우와 비교해 볼 때, _hookhtinypad에서는 입력 
+종료 글쇠가 _key.enter(통상 ENTER)가 아닌 _tpadkey.quit(ALT_X로 
+내정)라는 점에 유의한다. 따라서 _hookhtinypad의 경우 강제로 입력
+을 종료해야 할 때 *keycodep에 대입할 수 있는 값은 _tpadkey.quit 
+또는 _key.cancel 둘 중에 하나가 된다.
+한편, 가로채기 함수 hookhtinypad는 위 경우 이외에, htinypad 
+함수가 호출된 직후에도 호출된다. 이는 hookhtinypad로 하여금 변수
+나 화면 등을 초기화할 수 있도록 하기 위한 것이다. 이 기능에 의해 
+각종 상태의 내정값을 화면에 표시할 수 있으며, htinypad를 호출하기 
+전에 필요한 초기화를 번번이 행해야 하는 수고를 덜 수 있다.
+
+   관련 함수
+htinypad
+
+   관련 변수
+_hookhgetln
+
+     사용 예
+함수 포인터 _hookhgetln의 설명에서 예로 든 ctrlkey_proc를 그대로 
+수정 없이 적용할 수 있다. 함수 포인터 _hookhtinypad에 가로채기 함
+수 ctrlkey_proc를 설정하려면 프로그램의 초기화 루틴에서 다음과 같
+이 한다.
+
+    _hookhtinypad = ctrlkey_proc;
+
+덧붙여서, 통상적으로 입력 종료 글쇠 _tpadkey.quit는 ALT_X가 아닌 
+것이 더 바람직할 때가 많다. 그것은 ALT_X가 초소형 글판의 입력 종
+료가 아닌 프로그램의 수행 종료를 의미하는 경우가 더 많기 때문이
+다. 그러므로 _tpadkey.quit는 보통 다른 글쇠로 재정의하는 경우가 
+많은데, 예를 들어 ALT_Q를 입력 종료 글쇠로 재정의하려면 다음과 같
+이 한다.
+
+    _tpadkey.quit = ALT_Q;
+
+위와 같은 방법으로 재정의했을 때 _hookhgetln에서 예로 든 
+ctrlkey_proc 함수는 수정 없이 _hookhtinypad에도 적용할 수 있다. 
+왜냐 하면 ctrkkey_proc 함수에서는 ALT_X가 강제로 입력을 종료하는 
+글쇠, 즉 단축 글쇠(hot key)로 기능하도록 되어 있으므로, 
+_tpadkey.quit의 내정값(ALT_X)과의 충돌을 피하려면, ctrlkey_proc의 
+ALT_X나 _tpadkey.quit 둘 중의 하나를 변경해야 하기 때문이다. 여기
+서는 ctrlkey_proc를 수정 없이 적용할 수 있도록 하기 위하여 
+_tpadkey.quit를 변경하는 예를 들었다.
+_hookhwaitkey
+═════════════════════════════════════════════════
+
+         기능
+모든 한글 입력 함수의 글쇠 입력 대기 루프를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookhwaitkey)(void);
+
+         헤더
+hanin.h
+
+         해설
+모든 한글 입력 함수에 공통으로 쓰이는 글쇠 입력 대기 루프를 가로
+챈다. 일종의 폴링(polling) 목적으로 쓸 수 있다.
+예를 들어 프로그램에서 _hookhwaitkey가 어떤 가로채기 함수 
+hookhwaitkey를 가리키도록 설정했다면, hookhwaitkey는 글쇠 입력을 
+대기할 때 계속적으로 호출된다. 호출 시점은 특정한 주기를 가지지 
+않고 그저 계속적이다. 실제로 hookhwaitkey는 글쇠 입력 대기 루틴의 
+for 루프에서 불린다.
+
+   관련 함수
+hgetch, hremovecursor, hrestartcursor
+
+   관련 변수
+_clearblank(출력), _hookputch(창출력), _hookscroll(창출력), 
+_islinefeednewline(출력)
+
+         주의
+모든 한글 입력 함수는 재진입(re-entrance) 가능하다. 하지만 예외적
+으로 hgetdata 함수에서 Confirm-Off 상태일 때, 즉 외부 변수 
+_confirm이 false일 때에는 재진입이 불가능하다. 만약 이 경우에도 
+재진입을 원한다면 hgetdata의 마지막 사용 예를 참고한다.
+
+     사용 예
+통신 응용과 관련된 _hookhwaitkey의 자세한 사용 방법은 hgetch 함수 
+설명의 사용 예를 참조한다.
+_hookinsertmodetoggle
+═════════════════════════════════════════════════
+
+         기능
+<Ins> 글쇠에 의해 삽입/수정 상태가 전환되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookinsertmodetoggle)(bool insertmode);
+
+         헤더
+hanin.h
+
+         해설
+편집 기능을 제공하는 한글 입력 함수들은 사용자가 <Ins> 글쇠를 눌
+러 삽입(끼워쓰기)/수정(덮어쓰기) 상태를 전환(toggle)했을 때, 함수 
+포인터 _hookinsertmodetoggle이 NULL이 아니면 그 포인터가 가리키는 
+함수를 호출한다. 매개 변수 insertmode는 현재의 삽입/수정 상태를 
+가지고 있다.
+예를 들어 프로그램에서 _hookinsertmodetoggle이 어떤 가로채기 
+함수 hookinsertmodetoggle을 가리키도록 설정했다면, 그 함수는 사용
+자가 <Ins> 글쇠를 누를 때마다 호출된다. 따라서 그 함수에서는 화면
+에 삽입/수정 상태를 표시할 수 있게 된다.
+한편, <Ins>가 눌려진 시점 이외에, 해당 한글 입력 함수가 호출된 
+직후에도 hookinsertmodetoggle이 호출된다. 이는 그 함수로 하여금 
+화면을 초기화할 수 있도록 하기 위한 것이다. 이 기능에 의해 삽입/
+수정 상태의 내정값을 화면에 표시할 수 있으며, 해당 한글 입력 함수
+를 호출하기 전에 삽입/수정 상태의 내정값을 번번이 화면에 표시해야 
+하는 수고를 덜 수 있다. 다만 특별한 이유로 인해 이 초기화 과정을 
+생략하고 싶으면 외부 변수 _allowinitialcall의 값을 false로 설정하
+면 된다.
+
+   관련 함수
+hgetdata, hgetline, hgetln, htinypad
+
+   관련 변수
+_allowinitialcall, _insertmode, _hookhangulmodetoggle, 
+_hookhanjamodetoggle
+
+     사용 예
+void hookinsertmodetoggle(bool insertmode)
+{
+    bool reverse;
+
+    storehanfont();         ←  이전의 한글 글꼴을 보존한다. 
+    storeengfont();         ←  이전의 영문 글꼴을 보존한다. 
+    reverse = isreverse();  ←  이전의 역상 속성 여부를 보존한다.
+
+    registerhanfont(HAN8GD1);
+    registerengfont(ENGGD5);
+    hsetreverse(true);
+
+    hputsxy(12, hgetmaxy(), insertmode ? " 끼워쓰기 " :
+            " 덮어쓰기 ");
+    hsetbufcursor(NULL, NULL, insertmode ? HYELLOW : HWHITE);
+
+    hsetreverse(reverse);
+    restoreengfont();
+    restorehanfont();
+}
+
+가로채기 함수 hookinsertmodetoggle이 위와 같을 때, 함수 포인터 
+_hookinsertmodetoggle은 프로그램의 초기화 루틴에서 다음과 같이 간
+단하게 설정해 주면 된다.
+
+    _hookinsertmodetoggle = hookinsertmodetoggle;
+_hookmistyping
+═════════════════════════════════════════════════
+
+         기능
+오자가 입력되었을 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookmistyping)(void);
+
+         헤더
+hanin.h
+
+         해설
+모든 한글 입력 함수들은 오자 입력 금지 상태에서 사용자가 오자를 
+입력하려 할 때, 함수 포인터 _hookmistyping이 NULL이 아니면 그 포
+인터가 가리키는 함수를 호출한다.
+오자 입력 허용/금지의 여부는 외부 변수 _allowmistyping의 값에 
+따른다. _allowmistyping의 값이 true이면 오자 입력(오타)이 허용되
+며, 자판으로 입력 가능한 모든 한글을 입력할 수 있다. 이 값이 false
+이면 이후부터 오자 입력이 금지된다. 내정값은 true, 즉 오자 입력이 
+허용된다.
+이 기능을 활용하면 몇 가지 범주의 오타는 입력 차원에서 봉쇄할 
+수 있다. 한글 오토마타가 오자로 간주하는 한글 자모 조합은 다음과 
+같다.
+
+① 중성이 있는데 초성이 없는 조합
+② 종성이 있는데 중성이 없는 조합
+③ 초성이 연달아 있는 조합
+
+오자 입력이 금지되었을 때, 위의 자모 구성을 갖는 한글은 절대로 입
+력할 수 없다. 만약 오자 입력 금지 상태에서 그런 오자를 입력하려 
+하면, 한글 오토마타는 오자 입력을 금지시키고 곧 이어 함수 포인터 
+_hookmistyping이 NULL이 아닐 경우 그 함수 포인터가 가리키는 함수
+를 호출하여 사용자가 오자 입력을 시도하려 했음을 호출 프로그램에 
+알린다. 자세한 사항은 _allowmistyping의 설명을 참조한다.
+
+   관련 함수
+모든 한글 입력 함수
+
+   관련 변수
+_allowmistyping
+
+     사용 예
+#include <dos.h>
+
+void hookmistyping(void)
+{
+    sound(1000);  ←  삑’ 소리를 낸다.
+    delay(100);
+    nosound();
+}
+
+가로채기 함수 hookmistyping이 위와 같을 때, 함수 포인터 
+_hookmistyping은 프로그램의 초기화 루틴에서 다음과 같이 간단하게 
+설정해 주면 된다.
+
+    _hookmistyping = hookmistyping;
+_hooktemplate
+═════════════════════════════════════════════════
+
+         기능
+사용자 정의 형틀 기호가 참조될 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern bool (*_hooktemplate)(int *keycodep, char picture,
+                             int status);
+
+         헤더
+hanin.h
+
+         해설
+hgetdata 함수를 사용할 때 사용자 정의 형틀 기호에 의해 입력된 문
+자가 처리될 때를 가로챈다. 사용자 정의 형틀 기호는 
+hsetusertemplate 함수에 의해 설정된 것을 의미한다.
+hgetdata 함수는 커서 위치에 대응하는 형틀 기호에 따라 입력된 
+문자를 정해진 방식대로 처리한다. 예를 들어 커서 위치의 형틀 기호
+가 '9'이면 그 위치에서는 숫자 이외의 입력이 무시된다.
+만약 그 형틀 기호가 hsetusertemplate 함수에 의해 설정된 것이
+면, hgetdata는 함수 포인터 _hooktemplate가 NULL이 아닐 경우에 그 
+포인터가 가리키는 함수를 호출한다.
+그 함수는 keycodep, picture, status의 매개 변수를 가진다. 
+keycodep는 입력된 문자값이 저장되어 있는 변수를 가리키는 포인터이
+다. 입력된 문자를 변환해야 할 경우에는 *keycodep에 변환된 값을 대
+입하면 된다. picture는 사용자 정의 형틀 기호의 문자값이다. 이 값
+으로 어느 형틀 기호가 참조되어 호출된 것인지를 구별할 수 있다.
+status는 문자의 종류를 나타내는 값으로서 그 값의 의미는 
+iswhat 함수의 반환값에 대한 설명을 참고한다. 이 값을 이용하면 매
+크로 상수 IS_...를 써서 입력된 문자의 종류를 간단하게 판별해 낼 
+수 있다.
+
+         반환
+반환값이 false이면 입력된 문자(== *keycodep)가 무시된다. true이
+면 입력이 유효한 것으로 처리된다.
+
+   관련 함수
+hgetdata, hgetusertemplate, hsetusertemplate, iswhat
+
+   관련 상수
+IS_...
+
+     사용 예
+    hsetusertemplate(0, 'U', 'E');  ←  형틀 기호의 설정
+    _hooktemplate = hooktemplate;   ←  가로채기 함수의 설정
+
+다음 예는 사용자 정의 형틀 기호 'U'가 위와 같이 hsetusertemplate 
+함수에 의해 설정되어 있을 때 그 사용자 정의 형틀 기호를 처리해 주
+는 함수이다. 여기서 그 기호는 한글/영문 상태나 CapsLock 상태에 
+상관없이 영문 대문자만을 입력받도록 정의되어 있다.
+
+bool hooktemplate(int *keycodep, int status, char picture)
+{
+    bool valid = false;
+
+    if (picture != 'U') return valid;  ←  'U'가 아니면 입력 무시
+
+    if (status & IS_ALPHA) {  ←  영문 알파벳이면...
+        valid = true;
+        if (*keycodep >= 'a' && *keycodep <= 'z')
+            *keycodep -= 0x20;  ←  소문자→ 대문자 변환
+    }
+
+    return valid;
+}
+
+이상과 같이 하면 hgetdata 함수에 'U' 기호를 쓸 수 있다. 예를 들어 
+8자의 파일명을 영문 대문자로만 입력받으려면 아래와 같이 한다.
+
+    char filename[8 + 1];
+
+    strcpy(filename, "NONAME  ");  ←  내정 문자열 설정
+    hgetdata(filename, "UUUUUUUU");

@@ -1,0 +1,1020 @@
+﻿마우스 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 마우스 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+
+
+
+ 마우스 라이브러리
+ Mouse Library
+
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제1장 함수
+
+
+meq_clrallevn
+═════════════════════════════════════════════════
+
+         기능
+마우스 이벤트 큐 전체를 소거한다.
+
+         문법
+실제 함수
+void meq_clrallevn(void);
+
+         헤더
+hanmeq.h
+
+         해설
+마우스 이벤트 큐 전체를 소거한다. 그럼으로써 meq_clrallevn 함수를 
+호출하기 직전까지 생성된 모든 이벤트 정보들이 무시된다.
+
+   관련 함수
+meq_getevn, meq_isoverflowed, mou_evnwait
+meq_close
+═════════════════════════════════════════════════
+
+         기능
+마우스 이벤트 큐를 종료시킨다.
+
+         문법
+실제 함수
+int meq_close(void);
+
+         헤더
+hanmeq.h
+
+         해설
+마우스 이벤트 큐(이하 이벤트 큐)를 종료(close)시킨다. 이벤트 큐를 
+종료시킬 때 마우스 이벤트 핸들러 및 마우스 구동기 함수(INT 33H)
+도 동시에 종료시킨다.
+종료시킬 때, 마우스 커서는 화면에서 사라지고, 이벤트 큐나 이
+벤트 핸들러가 내부적으로 할당했던 메모리가 모두 해제된다.
+이벤트 큐는 프로그램 실행이 종료될 때 자동으로 종료되므로 마
+우스를 항상 쓰는 프로그램이라면 굳이 명시적으로 이벤트 큐를 종료
+시켜 줄 필요가 없다.
+
+         반환
+이벤트 큐를 성공적으로 종료시켰으면 MEQ_NOERROR를 반환한다. 그렇
+지 않으면 MEQ_ERROR를 반환한다. 이는 이벤트 큐가 초기화되어 있지 
+않은 상태에서 종료시키려 했을 경우이다.
+
+   관련 함수
+changehan(초기화), hrestorecrtmode, meq_init, meq_isactive
+
+   관련 상수
+MEQ_ERROR, MEQ_NOERROR
+meq_findevn
+═════════════════════════════════════════════════
+
+         기능
+특정 이벤트를 찾아서 그 위치를 알아낸다.
+
+         문법
+실제 함수
+int meq_findevn(mouevn_t evn);
+
+         헤더
+hanmeq.h
+
+         해설
+마우스 이벤트 큐(이하 이벤트 큐)에서 특정 이벤트 evn이 있는지 알
+아보고 있으면 그 위치를 반환한다. 여기서 evn은 임의의 조합된 이벤
+트일 수 있다. 그러므로 단위 이벤트, 기본 이벤트, 확장 이벤트나 그 
+조합 등 어느 것이라도 evn으로 지정할 수 있다.
+이벤트 정보들을 검색할 때의 정확한 과정은 다음과 같다.
+
+   “이벤트 큐의 현재 위치(꼬리)에서부터 검색하여, evn에 속한 단
+위 이벤트 중의 어느 하나라도 포함하는 첫 이벤트 정보가 나타나
+면, 현재 위치에 대한 그 이벤트 정보의 상대 위치(offset)를 반
+환한다.”
+
+위에서 검색을 위한 판단 논리는 meq_haveanyevn 함수에 해당한다. 그
+리고 현재 위치의 이벤트 정보는 다음 번 meq_getevn 호출로 얻어지는 
+이벤트 정보를 뜻한다.
+meq_findevn 함수는 크게 두 가지 목적으로 사용된다. 하나는 특
+정 이벤트가 생성되어 있는지의 여부를 판단하기 위한 단순한 목적이
+고, 다른 하나는 meq_scanevn 함수와 더불어 이벤트 큐를 조작하기 위
+한 목적이다. 예를 들어 meq_findevn 함수로 이벤트 큐를 검색하고 
+meq_scanevn 함수로 원하는 특정 이벤트 정보를 변경하는 등의 조작을 
+가할 수 있다.
+
+         반환
+이벤트 큐의 현재 위치(꼬리)에서부터 찾기 시작하여, evn에 속한 단
+위 이벤트 중의 어느 하나라도 포함하는 첫 이벤트 정보가 나타나면, 
+현재 위치에 대한 그 이벤트 정보의 상대 위치를 반환한다. 그렇지 않
+으면 MEQ_ERROR를 반환한다. 상대 위치는 0 이상의 값을 가진다.
+만약 마우스 이벤트 큐가 초기화되어 있지 않으면 MEQ_ERROR를 반
+환한다.
+
+   관련 함수
+meq_findnextevn, meq_getevn, meq_scanevn, meq_skipevn, 
+meq_skiptoevn
+
+   관련 상수
+EVN_..., MEQ_ERROR, XEVN_...
+
+ 관련 자료형
+mouevn_t
+
+     사용 예
+    meq_findevn(EVN_ALL) < 0
+
+위의 수식은 meq_isempty 함수를 쓰는 것과 동일한 결과를 가져온다.
+
+    if (meq_findevn(EVN_LBTN) >= 0) ......
+
+위의 if문은 왼쪽 버튼 이벤트(EVN_LDOWN | EVN_LUP)가 생성되어 있는
+지 알아본다.
+다음 예는 이벤트 큐로부터 이벤트 정보를 꺼내지 않은 채로 오른
+쪽 버튼 이벤트를 왼쪽 버튼 이벤트로 치환한다.
+
+    int evnpos;
+
+    if ((evnpos = meq_findevn(EVN_RBTN)) >= 0) {
+        mouevn = meq_scanevn(evnpos);
+        if (meq_isrdownevn(mouevn))
+            mouevn->evn = mouevn->evn & EVN_RDOWN | EVN_LDOWN;
+        if (meq_isrupevn(mouevn))
+            mouevn->evn = mouevn->evn & EVN_RUP | EVN_LUP;
+    }
+meq_findnextevn
+═════════════════════════════════════════════════
+
+         기능
+지정된 위치에서부터 특정 이벤트를 찾아서 그 위치를 알아낸다.
+
+         문법
+실제 함수
+int meq_findnextevn(int offset, mouevn_t evn);
+
+         헤더
+hanmeq.h
+
+         해설
+마우스 이벤트 큐(이하 이벤트 큐)에서 offset으로 지정된 위치에서부
+터 검색하여 특정 이벤트 evn이 있는지 알아보고, 있으면 그 위치를 
+반환한다. 여기서 evn은 임의의 조합된 이벤트일 수 있다. 그러므로 
+단위 이벤트, 기본 이벤트, 확장 이벤트나 그 조합 등 어느 것이라도 
+evn으로 지정할 수 있다. 또한 상대 위치 offset은 0 이상의 값이어야 
+한다. 상대 위치의 최대값은  meq_uprlimit 함수에 의해 알아낼 수 있
+다. 이벤트 정보들을 검색할 때의 정확한 과정은 다음과 같다.
+
+   “이벤트 큐에서 현재 위치로부터 offset만큼 떨어진 상대 위치에
+서부터 검색하여, evn에 속한 단위 이벤트 중의 어느 하나라도 포
+함하는 첫 이벤트 정보가 나타나면, 현재 위치에 대한 그 이벤트 
+정보의 상대 위치(offset)를 반환한다.”
+
+위에서 검색을 위한 판단 논리는 meq_haveanyevn 함수에 해당한다. 그
+리고 현재 위치의 이벤트 정보는 다음 번 meq_getevn 호출로 얻어지는 
+이벤트 정보를 뜻한다.
+meq_findnextevn 함수는 offset을 지정할 수 있다는 점을 제외하
+면 meq_findevn 함수와 동일한 작업을 수행한다. 실제로 offset에 0을 
+지정하면 meq_findevn 함수와 논리적으로 완전히 동일하다.
+meq_findnextevn 함수는 meq_findevn, meq_scanevn 함수와 더불어 
+주로 이벤트 큐를 조작하는 데 쓰인다. 예를 들어 이벤트 큐 전체에 
+걸쳐 원하는 특정 이벤트 정보들을 검색하고 싶다면, 처음 한 번은 
+meq_findevn 함수를 쓰고 다음부터는 meq_findnextevn 함수를 쓰면 된
+다. 검색된 이벤트 정보는 meq_scanevn 함수로 조작할 수 있다.
+
+         반환
+이벤트 큐의 현재 위치(꼬리)에서부터 찾기 시작하여, evn에 속한 단
+위 이벤트 중의 어느 하나라도 포함하는 첫 이벤트 정보가 나타나면, 
+현재 위치에 대한 그 이벤트 정보의 상대 위치를 반환한다. 그렇지 않
+으면 MEQ_ERROR를 반환한다. 상대 위치는 0 이상의 값을 가진다.
+만약 마우스 이벤트 큐가 초기화되어 있지 않으면 MEQ_ERROR를 반
+환한다.
+
+   관련 함수
+meq_findevn, meq_getevn, meq_getlwrlimit, meq_getuprlimit, 
+meq_scanevn, meq_skipevn, meq_skiptoevn
+
+   관련 상수
+EVN_..., MEQ_ERROR, XEVN_...
+
+ 관련 자료형
+mouevn_t
+
+     사용 예
+다음 예는 이벤트 큐로부터 이벤트 정보를 꺼내지 않은 채로 오른쪽 
+버튼 이벤트를 왼쪽 버튼 이벤트로 치환하는데, 이벤트 큐 전체를 대
+상으로 처리한다.
+
+    int evnpos;
+
+    if ((evnpos = meq_findevn(EVN_RBTN)) >= 0)
+        do {
+            mouevn = meq_scanevn(evnpos);
+            if (meq_isrdownevn(mouevn))
+                mouevn->evn = mouevn->evn & EVN_RDOWN |
+                              EVN_LDOWN;
+            else if (meq_isrupevn(mouevn))
+                mouevn->evn = mouevn->evn & EVN_RUP | EVN_LUP;
+            evnpos = meq_findnextevn(++evnpos, EVN_RBTN);
+        } while (evnpos >= 0);
+meq_genevn
+═════════════════════════════════════════════════
+
+         기능
+소프트웨어적으로 이벤트를 생성시킨다.
+
+         문법
+실제 함수
+int meq_genevn(const mouevnque_t *mouevn, bool resetclock);
+
+         헤더
+hanmeq.h
+
+         해설
+소프트웨어적으로 마우스 이벤트를 생성시킨다. 생성된 이벤트는 마우
+스 이벤트 큐(이하 이벤트 큐)에 저장된다. 소프트웨어적으로 생성되
+는 이벤트는 마우스에 의해 생성되는 하드웨어적인 이벤트와 논리적으
+로 완전히 동등하게 취급된다.
+mouevn은 새로이 생성될 마우스 이벤트 정보를 가리키는 포인터이
+다. resetclock은 mouevn이 가리키는 이벤트 정보의 생성 시각
+(mouevn->clock)을 현재 시각으로 설정할지의 여부를 지정한다. true
+이면 현재 시각으로 설정하고, false이면 기존의 값을 유지한다. 일반
+적으로 true로 설정하면 된다.
+만약 mouevn->evn이 EVN_NONE이면 meq_genevn은 아무 일도 하지 
+않는다.
+
+         반환
+성공적으로 이벤트가 생성되었으면 MEQ_NOERROR를 반환한다. 만약 마
+우스 이벤트 큐가 초기화되어 있지 않거나, 이벤트 큐가 넘치면
+(overflow) MEQ_ERROR를 반환한다.
+
+   관련 함수
+meq_popevn
+
+   관련 상수
+MEQ_ERROR, MEQ_NOERROR
+
+ 관련 자료형
+mouevnque_t
+
+         주의
+매개 변수 resetclock을 false로 지정하려면, 확장 이벤트의 생성 조
+건을 고려하여 mouevn->clock을 적절하게 미리 설정해 두어야 한다.
+
+     사용 예
+    mouevnque_t soft_mouevn;
+
+    soft_mouevn.evn = EVN_LDOWN;
+    soft_mouevn.btnstat = mou_getbtnstat() | BTN_L;
+    soft_mouevn.apx = 100;
+    soft_mouevn.apy = 200;
+    meq_genevn(&soft_mouevn, true);
+
+    soft_mouevn.evn = EVN_LUP;
+    soft_mouevn.btnstat = mou_getbtnstat() & BTL_L;
+    soft_mouevn.apx = 100;
+    soft_mouevn.apy = 200;
+    meq_genevn(&soft_mouevn, true);
+
+위는 절대 위치 (100, 200)에서 마우스 왼쪽 버튼이 눌렸다 떼인 것
+처럼 이벤트 정보를 생성시킨다.
+meq_get...
+═════════════════════════════════════════════════
+
+         기능
+마우스 커서의 좌표를 알아낸다.
+
+         문법
+매크로 함수
+int meq_getapx(mouevnque_t *mouevn);
+int meq_getapy(mouevnque_t *mouevn);
+int meq_getax(mouevnque_t *mouevn);
+int meq_getay(mouevnque_t *mouevn);
+int meq_getpx(mouevnque_t *mouevn);
+int meq_getpy(mouevnque_t *mouevn);
+int meq_getx(mouevnque_t *mouevn);
+int meq_gety(mouevnque_t *mouevn);
+
+         헤더
+hanmeq.h
+
+         해설
+매개 변수 mouevn이 가리키는 이벤트 정보로부터 마우스 커서의 좌표
+를 알아내고 원하는 좌표계의 값으로 변환해 준다. 각 함수들은 사용 
+기준 좌표계에 따라 다음과 같이 분류할 수 있다.
+┌─────────────────┬─────────────────────┐ 
+│  좌표 변환 함수 │  기 준  좌 표 계    │ 
+├─────────────────┼─────────────────────┤ 
+│  meq_getpx      │  상대 그래픽 x 좌표 │ 
+│  meq_getpy      │  상대 그래픽 y 좌표 │ 
+│  meq_getx       │  상대 텍스트 x 좌표 │ 
+│  meq_gety       │  상대 텍스트 y 좌표 │ 
+│  meq_getapx     │  절대 그래픽 x 좌표 │ 
+│  meq_getapy     │  절대 그래픽 y 좌표 │ 
+│  meq_getax      │  절대 텍스트 x 좌표 │ 
+│  meq_getay      │  절대 텍스트 y 좌표 │ 
+└─────────────────┴─────────────────────┘ 
+
+마우스 커서의 좌표는 실제로 그 마우스의 지적점이 위치한 좌표이다. 
+여기서 지적점(hot spot)이란 마우스 버튼이 눌려졌을 때 마우스 커서
+가 지적하는 점이다. 지적점에 관한 보다 자세한 사항은 mou_init 함
+수의 설명을 참조한다.
+
+         반환
+알아낸 좌표값을 반환한다.
+
+   관련 함수
+meq_getbtnstat, meq_getclock, meq_getevn, meq_getmsec, 
+meq_gettime, meq_have..., meq_is...
+
+ 관련 자료형
+mouevnque_t
+
+         주의
+마우스 커서의 좌표는 마우스창(mouse window)과 무관하다. 
+meq_geta...는 전화면에 대한 절대 좌표이며, 나머지는 현재 출력창에 
+대한 상대 좌표임에 유의한다.
+meq_get... 함수는 매개 변수 mouevn이 NULL인지의 여부를 확인하
+지 않으므로 만약 mouevn이 NULL의 값을 가지면 예측할 수 없는 결과
+를 반환한다. 따라서 사용자는 mouevn이 절대로 NULL이 될 수 없도록 
+미리 조치를 취해야 한다. 가장 직접적인 조치로서는 다음과 같은 방
+법이 있다.
+
+    mouevn = meq_getevn();
+    if (mouevn != NULL && meq_get...(mouevn)) ......;
+
+그러나 위의 방법은 mouevn != NULL이라는 수식이 여러 곳에 중복될 
+소지가 있으므로, 가능하면 다음과 같이 meq_getevn을 호출할 때 아무 
+이벤트 정보라도 얻을 때까지 반복하는 방법을 쓴다.
+
+    while ((mouevn = meq_getevn()) != NULL) ;
+    if (meq_get...(mouevn)) ......;
+또는
+    while (meq_isempty()) ;
+    mouevn = meq_getevn();
+    if (meq_get...(mouevn)) ......;
+
+     사용 예
+다음은 왼쪽 버튼을 찍어 끌었을(dragging) 때, 움직인 위치마다에 점
+을 찍는다. 그리고 오른쪽 버튼을 누르면 루프를 빠져나간다.
+
+    mouevnque_t *mouevn;
+
+    for (; ; ) {
+        while (meq_isempty()) ;
+        mouevn = meq_getevn();
+        if (meq_isldragevn(mouevn))
+            hputpixel(meq_getpx(mouevn), meq_getpy(mouevn),
+                      HWHITE);
+        else if (meq_isrdownevn(mouevn)) break;
+    }
+meq_getbtnstat
+═════════════════════════════════════════════════
+
+         기능
+이벤트 정보로부터 버튼 상태를 알아낸다.
+
+         문법
+매크로 함수
+moubtnstat_t meq_getbtnstat(mouevnque_t *mouevn);
+
+         헤더
+hanmeq.h
+
+         해설
+이벤트 정보 mouevn으로부터 그 이벤트 정보가 생성된 시점에서의 버
+튼 상태값을 알아낸다. 버튼 상태값은 16비트값으로서 각 비트는 해당 
+버튼의 상태를 나타내며, 그 비트가 1이면 버튼이 눌려진 상태를, 0이
+면 누르지 않은 상태를 의미한다. 버튼 상태값은 다음과 같은 매크로 
+상수들과 비교될 수 있다.
+┌───────────────┬─────────┬───────┬───────────────┐ 
+│  매크로 상수  │  실제값 │  비트 │  버 튼        │ 
+├───────────────┼─────────┼───────┼───────────────┤ 
+│  BTN_NONE     │  0x00   │  ·    │  ·            │ 
+│  BTN_L        │  0x01   │  0    │  왼쪽 버튼    │ 
+│  BTN_R        │  0x02   │  1    │  오른쪽 버튼  │ 
+│  BTN_C        │  0x04   │  2    │  가운데 버튼  │ 
+│  BTN_ALL      │  0x07   │  ·    │  ·            │ 
+├───────────────┴─────────┴───────┴───────────────┤ 
+│  ◇ 3～15비트는 현재 쓰이지 않는다.             │ 
+└─────────────────────────────────────────────────┘ 
+
+개별적인 버튼들의 상태를 판별하기 위해서는 meq_is... 함수들을 쓰
+는 것이 편리하다.
+
+         반환
+이벤트 정보 mouevn으로부터 그 이벤트 정보가 생성된 시점에서의 버
+튼 상태값을 반환한다.
+
+   관련 함수
+meq_get..., meq_getclock, meq_getevn, meq_getmsec, meq_gettime, 
+meq_have..., meq_is...
+
+   관련 상수
+BTN_...
+
+ 관련 자료형
+moubtnstat_t, mouevnque_t
+
+         주의
+meq_getbtnstat 함수는 매개 변수 mouevn이 NULL인지의 여부를 확인하
+지 않으므로 만약 mouevn이 NULL의 값을 가지면 예측할 수 없는 결과
+를 반환한다. 따라서 사용자는 mouevn이 절대로 NULL이 될 수 없도록 
+미리 조치를 취해야 하며, 그 방법은 meq_get..., meq_is..., 
+meq_have... 함수의 설명을 참고한다.
+
+     사용 예
+다음 예는 마우스의 버튼 상태를 화면에 계속해서 표시한다. 왼쪽 버
+튼과 오른쪽 버튼을 동시에 누르면 for 루프를 빠져나간다.
+
+    mouevnque_t *mouevn;
+    moubtnstat_t btnstat;
+
+    for (; ; ) {
+        while ((mouevn = meq_getevn()) == NULL) ;
+        btnstat = meq_getbtnstat(mouevn);
+        hprintf("버튼 상태값: %#04x\r", btnstat);
+        if (meq_isldown(mouevn) && meq_isrdown(mouevn)) break;
+    }
+meq_getclock
+═════════════════════════════════════════════════
+
+         기능
+이벤트 생성 시각을 클럭 틱 단위로 알아낸다.
+
+         문법
+매크로 함수
+long meq_getclock(mouevnque_t *mouevn);
+
+         헤더
+hanmeq.h
+
+         해설
+이벤트 정보 mouevn에서 그 생성 시각을 클럭 틱(clock tick) 단위로 
+알아낸다. 1 클럭 틱은 약 0.055초(약 18.2Hz의 주파수)의 시간으로 
+환산할 수 있다.
+1 클럭 틱의 근사적인 주파수값인 18.2는 터보 C의 헤더 time.h 
+안에 있는 매크로 상수 CLK_TCK으로 정의되어 있다. 이 CLK_TCK은 
+hanmeq.h에도 정의되어 있다.
+
+         반환
+이벤트 정보 mouevn에서 그 생성 시각을 클럭 틱 단위로 반환한다. 이 
+때 반환값의 절대값은 의미가 없으며, 어떤 기준 시각에 대한 상대 시
+각만이 의미가 있다.
+
+   관련 함수
+clock(time.h), meq_get..., meq_getevn, meq_getmsec, meq_gettime, 
+meq_have..., meq_is...
+
+ 관련 자료형
+mouevnque_t
+
+         주의
+meq_getclock 함수는 매개 변수 mouevn이 NULL인지의 여부를 확인하지 
+않으므로 만약 mouevn이 NULL의 값을 가지면 예측할 수 없는 결과를 
+반환한다. 따라서 사용자는 mouevn이 절대로 NULL이 될 수 없도록 미
+리 조치를 취해야 하며, 그 방법은 meq_get..., meq_is..., 
+meq_have... 함수의 설명을 참고한다.
+meq_getcurevn
+═════════════════════════════════════════════════
+
+         기능
+가장 최근에 생성된 이벤트를 알아낸다.
+
+         문법
+매크로 함수
+mouevn_t meq_getcurevn(void);
+
+         헤더
+hanmeq.h
+
+         해설
+가장 최근에 생성된 이벤트를 알아낸다. meq_getcurevn 함수의 반환값
+에는 기본 이벤트는 물론이고 확장 이벤트도 포함된다.
+
+         반환
+가장 최근에 생성된 이벤트를 반환한다.
+
+   관련 함수
+meq_getevn
+
+   관련 상수
+EVN_..., XEVN_...
+
+ 관련 자료형
+mouevn_t
+meq_getevn
+═════════════════════════════════════════════════
+
+         기능
+마우스 이벤트 큐로부터 이벤트 정보를 꺼낸다.
+
+         문법
+실제 함수
+mouevnque_t *meq_getevn(void);
+
+         헤더
+hanmeq.h
+
+         해설
+마우스 이벤트 큐(mouse event queue, 이하 이벤트 큐)로부터 가장 
+오래된 마우스 이벤트 정보(이하 이벤트 정보)를 꺼낸다. 이벤트 큐의 
+자료 구조는 FIFO 규칙을 따르는 큐(queue)이다. 즉, 먼저 저장된 것
+이 먼저 꺼내진다(First In, First Out). BIOS에 내부적으로 쓰이는 
+원형 글쇠 버퍼(circular key buffer)와 개념적으로 동일한 구조를 가
+진다.
+실제로 meq_getevn은 이벤트 큐를 가리키는 포인터를 반환한다. 
+좀 더 정확하게 말하자면, 이벤트 큐에 저장되어 있는 이벤트 정보들 
+중에서 가장 오래된(먼저의, First In) 것을 가리키는 포인터를 반환한
+다. 이 때 각각의 이벤트 정보들은 구조체이므로, meq_getevn은 구조
+체 포인터를 반환하는 셈이다.
+아래 예에서 mouevn을 이벤트 큐를 가리키는 포인터로 정의했을 
+때, meq_getevn 호출 후에 mouevn은 꺼낸 이벤트 정보를 가리키게 된
+다. 여기서 꺼낸다는 것은 개념적인 동작으로서 실제로는 꺼낸다기보
+다 가리킨다고 해야 함에 유의한다.
+
+    mouevnque_t *mouevn;
+
+    mouevn = meq_getevn();  ←  큐에서 꺼낸 이벤트 정보를 가리킨다.
+
+여기서 이벤트 정보(event information)는 다음의 5가지 사항을 일컫
+는 것이다. 각 정보는 mouevn이 가리키는 구조체의 멤버에 대응한다.
+
+∘  mouevn->evn     생성된 마우스 이벤트
+∘  mouevn->btnstat 그 시점에서의 마우스 버튼 상태
+∘  mouevn->moupx   그 시점에서의 마우스 커서 x 좌표
+∘  mouevn->moupy   그 시점에서의 마우스 커서 y 좌표
+∘  mouevn->clock   그 시점의 시각(클럭 틱)
+
+다음은 이벤트 큐에서 요소(element == 이벤트 정보)를 넣고 꺼내는 
+과정을 보여 준다. 여기서 큐의 길이(요소의 개수)는 편의상 7인 것으
+로 예를 들었다. 실제로는 더 길게 설정되어 있다.
+
+① 이벤트 큐가 비어 있을 때 (머리 == 꼬리)
+┌─────────────────────────────────────────────────────────┐ 
+│                ┌─── 꼬리                                │ 
+│                ├─── 머리                                │ 
+│       ┌─────┬──┴──┬─────┬─────┬─────┬─────┬─────┐       │ 
+│  ┌─→  │  *  │  *  │  *  │  *  │  *  │  *  │  *  │────┐  │ 
+│  │    └─────┴─────┴─────┴─────┴─────┴─────┴─────┘    │  │ 
+│  └───────────────────────────────────────────────────┘  │ 
+│        (‘*’는 쓰레기값을 뜻한다)                        │ 
+└─────────────────────────────────────────────────────────┘ 
+
+② 어떤 이벤트 A, B, C가 생성되었을 때
+┌─────────────────────────────────────────────────────────┐ 
+│                ┌─── 꼬리                                │ 
+│                │                 ┌─── 머리(+3 증가)     │ 
+│       ┌─────┬──┴──┬─────┬─────┬──┴──┬─────┬─────┐       │ 
+│  ┌─→  │  *  │  A  │  B  │  C  │  *  │  *  │  *  │────┐  │ 
+│  │    └─────┴─────┴─────┴─────┴─────┴─────┴─────┘    │  │ 
+│  └───────────────────────────────────────────────────┘  │ 
+└─────────────────────────────────────────────────────────┘ 
+
+머리는 새로 생성될 이벤트가 저장될 위치, 꼬리는 다음 번 
+meq_getevn 함수를 호출할 때 꺼내질 이벤트 정보의 위치를 가리키는 
+포인터이다.
+
+③ 이벤트 정보를 큐로부터 꺼냈을 때, mouevn = meq_getevn()
+┌─────────────────────────────────────────────────────────┐ 
+│                ┌─── mouevn                              │ 
+│                │     ┌─── 꼬리(+1 증가)                 │ 
+│                │     │           ┌─── 머리              │ 
+│       ┌─────┬──┴──┬──┴──┬─────┬──┴──┬─────┬─────┐       │ 
+│  ┌─→  │  *  │  A  │  B  │  C  │  *  │  *  │  *  │────┐  │ 
+│  │    └─────┴─────┴─────┴─────┴─────┴─────┴─────┘    │  │ 
+│  └───────────────────────────────────────────────────┘  │ 
+└─────────────────────────────────────────────────────────┘ 
+
+수행 결과 mouevn은 이벤트 A를 가리키고 꼬리가 +1 증가한다. 이 때 
+이벤트 A는 꼬리 뒤에 있으므로 개념적으로는 이벤트 큐로부터 제거
+된 셈이다(음영 문자로 표시). 그러나 실제로는 ④ 시점에서 제거되므
+로, 프로그램에서 ④ 시점 직전까지는 포인터 mouevn으로 이벤트 A를 
+참조 가능하다.
+
+④ 이벤트 A가 제거되는 시점 == 이벤트 H가 생성되었을 때
+┌─────────────────────────────────────────────────────────┐ 
+│          ┌─── 꼬리                                      │ 
+│          │           ┌─── 머리                          │ 
+│       ┌──┴──┬─────┬──┴──┬─────┬─────┬─────┬─────┐       │ 
+│  ┌─→  │  G  │  H  │  B  │  C  │  D  │  E  │  F  │────┐  │ 
+│  │    └─────┴─────┴─────┴─────┴─────┴─────┴─────┘    │  │ 
+│  └───────────────────────────────────────────────────┘  │ 
+│   (meq_getevn으로 이벤트 B～F를 꺼냈다고 했을 때)       │ 
+└─────────────────────────────────────────────────────────┘ 
+
+이벤트 정보를 꺼내서 처리하는 전형적인 과정은 다음과 같다.
+
+① mouevnque_t *형 변수(이벤트 큐를 가리키는 포인터)를 정의한다.
+
+    mouevnque_t *mouevn;
+
+② 필요한 이벤트 정보만을 얻기 위한 작업을 행한다. 예를 들어, 생
+성되는 각종 이벤트들 중에서 한 가지의 이벤트만 필요하다면, 
+meq_findevn 함수로 그 이벤트가 포함되어 있는 정보가 큐에 있는
+지 알아보고, meq_skipto 함수로 불필요한 이벤트 정보들을 건너뛰
+어 버린다.
+
+    if (meq_findevn(EVN_...) >= 0) {
+        meq_skiptoevn(EVN_...);
+        ......
+    }
+
+   만약 모든 이벤트 정보들을 하나씩 차례대로 꺼내서 직접 이용하거
+나 여러 종류의 이벤트들을 처리해야 한다면, 일단 meq_isempty 함
+수로 이벤트 큐가 비어 있는지의 여부만 확인한다.
+
+    if (!meq_isempty()) {
+        ......
+    }
+
+③ meq_getevn 함수로 저장되어 있는 이벤트 정보를 얻어낸다. 즉, 큐
+에서 꺼낸다.
+
+    mouevn = meq_getevn();
+
+   위의 문장이 실행되면, 포인터 mouevn은 꺼낸 이벤트 정보를 가리
+킨다. 이후부터 각종 판별 함수를 써서 mouevn이 가리키는 이벤트 
+정보로부터 생성된 이벤트, 그 시점의 버튼 상태 및 마우스 커서 
+위치, 그 이벤트의 생성 시각 등을 알아낼 수 있다. 자세한 사항은 
+meq_is..., meq_have..., meq_get... 함수 등등을 참조한다.
+
+    if (meq_isldownevn(mouevn)) ......  ←  왼쪽 버튼이 눌려질 때
+
+④ 꺼낸 하나의 이벤트 정보로부터 그 속에 포함된 개별 이벤트에 따
+라 필요한 작업을 적절히 수행한 후에 ②번 과정부터 다시 한다.
+
+이벤트 큐의 정확한 구조는 deque(double-ended queue)이다. 그것은 
+스택처럼 LIFO(Last In, First Out) 규칙을 따라 이벤트 큐로부터 이
+벤트 정보를 꺼낼 수 있기 때문이다. LIFO 규칙은 큐가 넘칠
+(overflow) 경우의 처리에 주로 사용한다. 자세한 사항은 meq_popevn 
+함수의 설명을 참조한다.
+그 밖에 이벤트 큐로부터 이벤트 정보를 살펴볼 수 있는 함수로는 
+meq_scanevn 함수가 있다. 이 함수로는 어떠한 위치에 있는 이벤트 정
+보라도 꺼내지 않고 살펴볼 수 있다. 예를 들어 이 함수로 이벤트 큐 
+전체를 복사할 수도 있다.
+
+         반환
+이벤트 큐에 저장되어 있는 이벤트 정보 중에서 가장 오래된 것을 가
+리키는 포인터를 반환한다. 만약 마우스 이벤트 큐가 초기화되어 있지 
+않거나 이벤트 큐에 이벤트 정보가 하나도 저장되어 있지 않다면 NULL
+을 반환한다.
+
+   관련 함수
+meq_clrallevn, meq_findevn, meq_findnextevn, meq_get..., 
+meq_getbtnstat, meq_getclock, meq_getcurevn, meq_getevnnum, 
+meq_getmsec, meq_gettime, meq_have..., meq_init, meq_is..., 
+meq_isempty, meq_isoverflowed, meq_popevn, meq_scanevn, 
+meq_skipevn, meq_skiptoevn
+
+   관련 변수
+_meqhookverflow
+
+ 관련 자료형
+mouevnque_t
+
+         주의
+meq_getevn이 반환하는 포인터에 의해 참조되는 이벤트 정보는 원칙적
+으로 다음 번 meq_getevn 함수 호출 직전까지 유효하며 그 때까지만 
+안전하게 참조할 수 있다(실제로는 물리적으로 삭제되기 전까지 유효, 
+meq_scanevn 함수 설명 참조). 이는 내정적으로 큐가 꽉 차 있을 때 
+새로 생성되는 이벤트를 무시하도록 되어 있기 때문이다. 그래서 결코 
+큐가 넘치는(overflow) 일은 절대로 없다.
+그러나 가로채기 벡터 _meqhookoverflow가 설치되어 있으면, 
+_meqhookoverflow가 가리키는 함수의 반환값에 따라 큐가 넘치는 것을 
+허용하기도 하고 금지하기도 한다. 만약 큐가 넘치는 것을 허용했다면 
+meq_getevn이 반환하는 포인터, 예컨대 mouevn가 가리키는 이벤트 정
+보가 언제까지 유효할 지는 알 수가 없게 된다.
+
+         참고
+Robert Sedgewick, “Algorithms” 2nd ed., Chapter 3, Chapter 20
+
+     사용 예
+    mouevnque_t *mouevn;
+
+    while (meq_findevn(EVN_DOWN) >= 0) {
+        meq_skiptoevn(EVN_DOWN);
+        mouevn = meq_getevn();
+        if (meq_isldownevn(mouevn)) ......;
+        if (meq_isrdownevn(mouevn)) ......;
+    }
+
+앞의 예는 왼쪽 또는 오른쪽 버튼이 눌려지는 이벤트(EVN_DOWN)를 처
+리한다. 버튼 누름 이벤트가 생성되어 있는지 찾기 위해 meq_findevn 
+함수를 썼고, 그 이외의 이벤트 정보들을 건너뛰기 위해 
+meq_skiptoevn 함수를 썼음에 유의한다.
+다음 예도 앞의 예와 똑같은 결과를 가져오는데, 다만 약간 방법
+을 달리한 것이다. 단, 처리 속도는 앞의 것이 약간 빠르다.
+
+    while (!meq_isempty()) {
+        mouevn = meq_getevn();
+        if (meq_isldownevn(mouevn)) ......;
+        if (meq_isrdownevn(mouevn)) ......;
+    }
+
+다음과 같이 해도 마찬가지이다.
+
+    while ((mouevn = meq_getevn()) != NULL) {
+        if (meq_isldownevn(mouevn)) ......;
+        if (meq_isrdownevn(mouevn)) ......;
+    }
+
+다음 예는 hgetln 함수로 입력받는 도중에 마우스 버튼 누름 이벤트가 
+발생했을 때, 그 시점에서 입력을 중단하도록 한다. 그러기 위해서는 
+우선 다음과 같이 함수 포인터 _hookhwaitkey와 _hookhgetln을 위한 
+가로채기 함수를 만들고,
+
+#include "ascii.h"
+#include "hanin.h"
+
+#define MOUKEY 0x7fff
+
+void hookhwaitkey(void)
+{
+    if (meq_findevn(EVN_DOWN) >= 0) ungetxch(MOUKEY);
+}
+
+void hookhgetln(int *keycodep)
+{
+    if (c == MOUKEY) *keycodep = ESC;
+}
+
+그 함수 포인터들을 가로채기 함수들로 설정한 후에 hgetln을 호출하
+면 된다.
+
+    _hookhwaitkey = hookhwaitkey;
+    _hookhgetln = hookhgetln;
+    hgetln(s, MAX);
+    if (_lastkey == MOUKEY) ......
+
+바로 위의 if문에서 _lastkey와 MOUKEY를 비교하여 마우스 버튼 누름 
+이벤트가 생성되었는지의 여부를 알아내고 있음에 유의한다.
+이 예는 가로채기 기능을 제공하는 모든 입력 함수에서 마찬가지 
+방법으로 사용할 수 있다.
+meq_getevnnum
+═════════════════════════════════════════════════
+
+         기능
+마우스 이벤트 큐에 저장되어 있는 이벤트 정보의 개수를 알아낸다.
+
+         문법
+실제 함수
+int meq_getevnnum(void);
+
+         헤더
+hanmeq.h
+
+         해설
+현재 마우스 이벤트 큐에 저장되어 있는 이벤트 정보의 개수를 알아낸
+다. 만약 meq_getevnnum의 반환값이 0이면 이벤트 큐가 비어 있음을 
+뜻한다.
+참고로 meq_getevnnum 함수의 반환값은 (meq_getuprlimit() - 
+meq_getlwrlimit() + 1)의 값과 서로 일치한다.
+
+         반환
+현재 마우스 이벤트 큐에 저장되어 있는 이벤트 정보의 개수를 반환한
+다. 만약 마우스 이벤트 큐가 초기화되어 있지 않으면 MEQ_ERROR를 반
+환한다.
+
+   관련 함수
+meq_getevn, meq_getlwrlimit, meq_getuprlimit
+
+   관련 상수
+MEQ_ERROR
+meq_getlwrlimit
+═════════════════════════════════════════════════
+
+         기능
+이벤트 정보 상대 위치의 하한값을 알아낸다.
+
+         문법
+실제 함수
+int meq_getlwrlimit(void);
+
+         헤더
+hanmeq.h
+
+         해설
+현재 시점에서 마우스 이벤트 큐에서 저장되어 있는 이벤트 정보들의 
+상대 위치(offset)의 음의 하한값을 알아낸다.
+-1에서부터 meq_getlwrlimit()까지의 음의 상대 위치값은 그 이
+벤트 정보들이 meq_getevn 함수에 의해 이미 꺼내졌음을 뜻한다. 이러
+한 이벤트 정보들은 이벤트 큐로부터 논리적으로는 삭제되었으나 물리
+적으로는 아직 삭제되지 않은 것들이다. 실제 물리적으로 삭제되는 시
+점은 새로 생성된 이벤트 정보가 그 논리적으로 삭제된 이벤트 정보에 
+덮어써질 때이다.
+
+         반환
+현재 시점에서 마우스 이벤트 큐에서 저장되어 있는 이벤트 정보들의 
+상대 위치의 음의 상한값을 반환한다.
+
+   관련 함수
+meq_getlwrlimit, meq_scanevn
+
+         주의
+meq_getlwrlimit의 값은 이벤트 생성과 삭제에 따라 수시로 변하므로, 
+그 값이 고정적이라고 간주하면 안 된다. 이 함수의 반환값은 새로운 
+이벤트가 생성되거나 meq_getevn으로 이벤트 정보를 꺼내기 전까지 유
+효하다.
+meq_getmsec
+═════════════════════════════════════════════════
+
+         기능
+이벤트 생성 시각을 1/1000초 단위로 알아낸다.
+
+         문법
+매크로 함수
+long meq_getmsec(mouevnque_t *mouevn);
+
+         헤더
+hanmeq.h
+
+         해설
+이벤트 정보 mouevn에서 그 생성 시각을 1/1000초(milisecond) 단위
+로 알아낸다. 반환값이 double형이 아니라 long형이라는 점이 
+meq_gettime과 다른 점이다.
+
+         반환
+이벤트 정보 mouevn에서 그 생성 시각을 1/1000초 단위로 반환한다. 
+이 때 반환값의 절대값은 의미가 없으며, 어떤 기준 시각에 대한 상대 
+시각만이 의미가 있다.
+
+   관련 함수
+meq_get..., meq_getclock, meq_getevn, meq_gettime, meq_have..., 
+meq_is...
+
+ 관련 자료형
+mouevnque_t
+
+         주의
+meq_getmsec 함수는 매개 변수 mouevn이 NULL인지의 여부를 확인하지 
+않으므로 만약 mouevn이 NULL의 값을 가지면 예측할 수 없는 결과를 
+반환한다. 따라서 사용자는 mouevn이 절대로 NULL이 될 수 없도록 미
+리 조치를 취해야 하며, 그 방법은 meq_get..., meq_is..., 
+meq_have... 함수의 설명을 참고한다.
+meq_gettime
+═════════════════════════════════════════════════
+
+         기능
+이벤트 생성 시각을 초 단위로 알아낸다.
+
+         문법
+매크로 함수
+long meq_gettime(mouevnque_t *mouevn);
+
+         헤더
+hanmeq.h
+
+         해설
+이벤트 정보 mouevn에서 그 생성 시각을 초(second) 단위로 알아낸다. 
+반환값이 long형이 아니라 double형이라는 점이 meq_gettime과 다른 
+점이다.
+
+         반환
+이벤트 정보 mouevn에서 그 생성 시각을 초 단위로 반환한다. 이 때 
+반환값의 절대값은 의미가 없으며, 어떤 기준 시각에 대한 상대 시각
+만이 의미가 있다.
+
+   관련 함수
+meq_get..., meq_getclock, meq_getevn, meq_getmsec, meq_have..., 
+meq_is...
+
+ 관련 자료형
+mouevnque_t
+
+         주의
+meq_gettime 함수는 매개 변수 mouevn이 NULL인지의 여부를 확인하지 
+않으므로 만약 mouevn이 NULL의 값을 가지면 예측할 수 없는 결과를 
+반환한다. 따라서 사용자는 mouevn이 절대로 NULL이 될 수 없도록 미
+리 조치를 취해야 하며, 그 방법은 meq_get..., meq_is..., 
+meq_have... 함수의 설명을 참고한다.
+이 함수는 수십 킬로바이트 크기의 부동 소수점 연산 라이브러리
+를 링크시키므로, 실수(부동 소수점 수)를 전혀 쓰지 않는 프로그램에
+서는 가급적 사용을 피하는 것이 좋다. 그 경우 meq_getmsec 또는 
+meq_getclock 함수를 대신 쓰도록 한다.
+meq_getuprlimit
+═════════════════════════════════════════════════
+
+         기능
+이벤트 정보 상대 위치의 상한값을 알아낸다.
+
+         문법
+실제 함수
+int meq_getuprlimit(void);
+
+         헤더
+hanmeq.h
+
+         해설
+현재 시점에서 마우스 이벤트 큐에서 저장되어 있는 이벤트 정보들의 
+상대 위치(offset)의 양의 상한값을 알아낸다.
+0에서부터 meq_getuprlimit()까지의 상대 위치값은 그 이벤트 정
+보들이 meq_getevn 함수에 의해 아직 꺼내지지 않았음을 뜻한다.
+
+         반환
+현재 시점에서 마우스 이벤트 큐에서 저장되어 있는 이벤트 정보들의 
+상대 위치의 양의 상한값을 반환한다.
+
+   관련 함수
+meq_getlwrlimit, meq_scanevn
+
+         주의
+meq_getlwrlimit의 값은 이벤트 생성과 삭제에 따라 수시로 변하므로, 
+그 값이 고정적이라고 간주하면 안 된다. 이 함수의 반환값은 새로운 
+이벤트가 생성되거나 meq_getevn으로 이벤트 정보를 꺼내기 전까지 유
+효하다.
+meq_have...
+═════════════════════════════════════════════════
+
+         기능
+생성된 이벤트 정보를 특정 이벤트와 비교한다.
+
+         문법
+매크로 함수
+bool meq_haveanyevn(mouevn_t *mouevn, mouevn_t event);
+bool meq_havenoevn(mouevn_t *mouevn, mouevn_t event);
+bool meq_havenootherevn(mouevn_t *mouevn, mouevn_t event);
+bool meq_haveotherevn(mouevn_t *mouevn, mouevn_t event);
+
+         헤더
+hanmeq.h
+
+         해설
+매개 변수 mouevn이 가리키는 이벤트 정보와 매개 변수 event를 비교
+한다. 구체적으로 mouevn->evn과 event를 비교한다. 이벤트 판별 함수
+인 meq_is... 함수들과 개념은 유사하나, 판별할 이벤트를 매개 변수
+로 지정할 수 있다는 장점이 있다.
+┌─────────────────────┬───────────────────────────────────────────────────┐ 
+│  이벤트 비교 함수   │  비 교  내 용  및  대 응  수 식                   │ 
+├─────────────────────┼───────────────────────────────────────────────────┤ 
+│  meq_haveanyevn     │  event 중의 어느 하나라도 포함하면 true           │ 
+│                     │  (mouevn->evn & event) != 0x00                    │ 
+│  meq_haveotherevn   │  event를 제외한 어느 하나라도 포함하면 true       │ 
+│                     │  (mouevn->evn & ~event) != 0x00                   │ 
+│  meq_havenoevn      │  event 중의 어느 하나도 포함하지 않으면 true      │ 
+│                     │  (mouevn->evn & event) == 0x00                    │ 
+│  meq_havenootherevn │  event를 제외한 어느 하나도 포함하지 않으면 true  │ 
+│                     │  (mouevn->evn & ~event) == 0x00                   │ 
+└─────────────────────┴───────────────────────────────────────────────────┘ 
+
+매개 변수 event로 매크로 상수 EVN_..., XEVN_...을 지정할 수 있으
+며, | 연산자를 써서 조합시킬 수도 있다. 물론 변수를 지정해도 된다.
+
+         반환
+비교 조건을 만족하면 true를, 만족하지 않으면 false를 반환한다.
+
+   관련 함수
+meq_get..., meq_getbtnstat, meq_getclock, meq_getevn, 
+meq_getmsec, meq_gettime, meq_is...
+
+   관련 상수
+EVN_..., XEVN_...
+
+ 관련 자료형
+mouevnque_t, mouevn_t
+
+         주의
+meq_have... 함수는 매개 변수 mouevn이 NULL인지의 여부를 확인하지 
+않으므로 만약 mouevn이 NULL의 값을 가지면 예측할 수 없는 결과를 
+반환한다. 따라서 사용자는 mouevn이 절대로 NULL이 될 수 없도록 미
+리 조치를 취해야 한다. 가장 직접적인 조치로서는 다음과 같은 방법
+이 있다.
+
+    mouevn = meq_getevn();
+    if (mouevn != NULL && meq_have...(mouevn, event)) ......;
+
+그러나 위의 방법은 mouevn != NULL이라는 수식이 여러 곳에 중복될 
+소지가 있으므로, 가능하면 다음과 같이 meq_getevn을 호출할 때 아무 
+이벤트 정보라도 얻을 때까지 반복하는 방법을 쓴다.
+
+    while ((mouevn = meq_getevn()) != NULL) ;
+    if (meq_have...(mouevn, event)) ......;
+또는
+    while (meq_isempty()) ;
+    mouevn = meq_getevn();
+    if (meq_have...(mouevn, event)) ......;
+
+     사용 예
+쌍을 이루는 다음 식들은 서로 동등하다. 즉 같은 결과를 가져온다.
+
+    meq_haveanyevn(mouevn, EVN_LDOWN) 
+    == meq_isldownevn(mouevn)
+
+    meq_haveanyevn(mouevn, EVN_LDOWN | EVN_RDOWN)
+    == meq_haveanyevn(mouevn, EVN_DOWN)
+    == meq_isdownevn(mouevn)
+    == meq_isldownevn(mouevn) | meq_isrdownevn(mouevn)
+
+    meq_havenoevn(mouevn, EVN_MOVE)
+    == !meq_haveanyevn(mouevn, EVN_MOVE)
+    == !meq_ismovevn(mouevn)
+
+    meq_haveotherevn(mouevn, EVN_MOVE)
+    == meq_haveanyevn(mouevn, ~EVN_MOVE)
+
+    meq_havenootherevn(mouevn, EVN_MOVE)
+    == meq_havenoevn(mouevn, ~EVN_MOVE)
+    == !meq_haveanyevn(mouevn, ~EVN_MOVE)

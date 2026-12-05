@@ -1,0 +1,17 @@
+* text=auto
+*.FNT binary
+*.F24 binary
+*.fnt binary
+*.f24 binary
+*.EXE binary
+*.exe binary
+*.webp binary
+*.png binary
+*.bmp binary
+*.BMP binary
+*.c -text
+*.h -text
+*.u8 -text
+*.inc -text
+*.sh text eol=lf
+Makefile text eol=lf

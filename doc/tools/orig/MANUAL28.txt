@@ -1,0 +1,908 @@
+﻿입력 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 입력 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+제3장 상수
+
+
+표준 ASCII 코드
+═════════════════════════════════════════════════
+
+         기능
+표준 ASCII 코드를 정의한다.
+
+         문법
+매크로 상수
+#define NUL '\x00'
+#define SOH '\x01'
+#define STX '\x02'
+#define ETX '\x03'
+#define EOT '\x04'
+#define ENQ '\x05'
+#define ACK '\x06'
+#define BEL '\x07'
+#define BS  '\x08'
+#define HT  '\x09'
+#define LF  '\x0a'
+#define VT  '\x0b'
+#define FF  '\x0c'
+#define CR  '\x0d'
+#define SO  '\x0e'
+#define SI  '\x0f'
+#define DLE '\x10'
+#define DC1 '\x11'
+#define DC2 '\x12'
+#define DC3 '\x13'
+#define DC4 '\x14'
+#define NAK '\x15'
+#define SYN '\x16'
+#define ETB '\x17'
+#define CAN '\x18'
+#define EM  '\x19'
+#define SUB '\x1a'
+#define ESC '\x1b'
+#define FS  '\x1c'
+#define GS  '\x1d'
+#define RS  '\x1e'
+#define US  '\x1f'
+#define DEL '\x7f'
+
+#define CTRL_A 0x01
+#define CTRL_B 0x02
+#define CTRL_C 0x03
+#define CTRL_D 0x04
+#define CTRL_E 0x05
+#define CTRL_F 0x06
+#define CTRL_G 0x07
+#define CTRL_H 0x08
+#define CTRL_I 0x09
+#define CTRL_J 0x0a
+#define CTRL_K 0x0b
+#define CTRL_L 0x0c
+#define CTRL_M 0x0d
+#define CTRL_N 0x0e
+#define CTRL_O 0x0f
+#define CTRL_P 0x10
+#define CTRL_Q 0x11
+#define CTRL_R 0x12
+#define CTRL_S 0x13
+#define CTRL_T 0x14
+#define CTRL_U 0x15
+#define CTRL_V 0x16
+#define CTRL_W 0x17
+#define CTRL_X 0x18
+#define CTRL_Y 0x19
+#define CTRL_Z 0x1a
+
+#define CTRL_LEFTBRACKET  0x1b  ←  <Ctrl-[>(ESC)
+#define CTRL_BACKSLASH    0x1c  ←  <Ctrl-\>(FS)
+#define CTRL_RIGHTBRACKET 0x1d  ←  <Ctrl-]>(GS)
+#define CTRL_CIRCUMFLEX   0x1e  ←  <Ctrl-^>(RS)
+#define CTRL_UNDERSCORE   0x1f  ←  <Ctrl-_>(US)
+
+#define CTRL_ENTER     LF  ←  <Ctrl-J>
+#define CTRL_BACKSPACE DEL
+
+#define ENTER  CR   ←  <Ctrl-M>
+#define CANCEL ESC  ←  <Ctrl-[>
+#define TAB    HT   ←  <Ctrl-I>
+#define SPACE  ' '
+
+         헤더
+ascii.h
+
+         해설
+표준 ASCII 코드(standard ASCII code)를 정의한다. ASCII 문자들은 
+ascii.h에 매크로 상수로서 두 가지 방식에 의해 정의되어 있으니 용
+도에 맞는 걸로 골라 쓴다.
+
+① ASCII 명칭에 의한 정의: 문자 상수  예) CR, LF
+② 제어 글쇠에 의한 정의:  16진 상수  예) CTRL_Z, CTRL_BACKSLASH
+③ 관용명에 의한 정의:     문자 상수  예) ENTER, CANCEL, TAB
+④ 그 밖의 특수한 정의:    문자 상수  예) CTRL_ENTER
+
+   관련 함수
+getxch, getkey, getxkey, iswhat
+
+   관련 변수
+_finalkey, _key, _lastkey, _lastxkey, _tpadkey
+
+     사용 예
+    if (c == ESC) return;
+한글 색인 코드
+═════════════════════════════════════════════════
+
+         기능
+한글 색인 코드를 정의한다.
+
+         문법
+매크로 상수
+#define H1_FC   0x80  /*  FC  */
+#define H1_G    0x81  /*  ㄱ  */
+#define H1_GG   0x82  /*  ㄲ  */
+#define H1_N    0x83  /*  ㄴ  */
+#define H1_D    0x84  /*  ㄷ  */
+#define H1_DD   0x85  /*  ㄸ  */
+#define H1_R    0x86  /*  ㄹ  */
+#define H1_M    0x87  /*  ㅁ  */
+#define H1_B    0x88  /*  ㅂ  */
+#define H1_BB   0x89  /*  ㅃ  */
+#define H1_S    0x8a  /*  ㅅ  */
+#define H1_SS   0x8b  /*  ㅆ  */
+#define H1_O    0x8c  /*  ㅇ  */
+#define H1_J    0x8d  /*  ㅈ  */
+#define H1_JJ   0x8e  /*  ㅉ  */
+#define H1_C    0x8f  /*  ㅊ  */
+#define H1_K    0x90  /*  ㅋ  */
+#define H1_T    0x91  /*  ㅌ  */
+#define H1_P    0x92  /*  ㅍ  */
+#define H1_H    0x93  /*  ㅎ  */
+
+#define H2_FC   0xa0  /*  FC  */
+#define H2_A    0xa1  /*  ㅏ  */
+#define H2_AE   0xa2  /*  ㅐ  */
+#define H2_YA   0xa3  /*  ㅑ  */
+#define H2_YAE  0xa4  /*  ㅒ  */
+#define H2_EO   0xa5  /*  ㅓ  */
+#define H2_E    0xa6  /*  ㅔ  */
+#define H2_YEO  0xa7  /*  ㅕ  */
+#define H2_YE   0xa8  /*  ㅖ  */
+#define H2_O    0xa9  /*  ㅗ  */
+#define H2_WA   0xaa  /*  ㅘ  */
+#define H2_WAE  0xab  /*  ㅙ  */
+#define H2_OI   0xac  /*  ㅚ  */
+#define H2_YO   0xad  /*  ㅛ  */
+#define H2_U    0xae  /*  ㅜ  */
+#define H2_WEO  0xaf  /*  ㅝ  */
+#define H2_WE   0xb0  /*  ㅞ  */
+#define H2_WI   0xb1  /*  ㅟ  */
+#define H2_YU   0xb2  /*  ㅠ  */
+#define H2_EU   0xb3  /*  ㅡ  */
+#define H2_EUI  0xb4  /*  ㅢ  */
+#define H2_I    0xb5  /*  ㅣ  */
+
+#define H3_FC   0xc0  /*  FC  */
+#define H3_G    0xc1  /*  ㄱ  */
+#define H3_GG   0xc2  /*  ㄲ  */
+#define H3_GS   0xc3  /*  ㄳ  */
+#define H3_N    0xc4  /*  ㄴ  */
+#define H3_NJ   0xc5  /*  ㄵ  */
+#define H3_NH   0xc6  /*  ㄶ  */
+#define H3_D    0xc7  /*  ㄷ  */
+#define H3_R    0xc8  /*  ㄹ  */
+#define H3_RG   0xc9  /*  ㄺ  */
+#define H3_RM   0xca  /*  ㄻ  */
+#define H3_RB   0xcb  /*  ㄼ  */
+#define H3_RS   0xcc  /*  ㄽ  */
+#define H3_RT   0xcd  /*  ㄾ  */
+#define H3_RP   0xce  /*  ㄿ  */
+#define H3_RH   0xcf  /*  ㅀ  */
+#define H3_M    0xd0  /*  ㅁ  */
+#define H3_B    0xd1  /*  ㅂ  */
+#define H3_BS   0xd2  /*  ㅄ  */
+#define H3_S    0xd3  /*  ㅅ  */
+#define H3_SS   0xd4  /*  ㅆ  */
+#define H3_NG   0xd5  /*  ㅇ  */
+#define H3_J    0xd6  /*  ㅈ  */
+#define H3_C    0xd7  /*  ㅊ  */
+#define H3_K    0xd8  /*  ㅋ  */
+#define H3_T    0xd9  /*  ㅌ  */
+#define H3_P    0xda  /*  ㅍ  */
+#define H3_H    0xdb  /*  ㅎ  */
+
+         헤더
+extkey.h
+
+         해설
+한글 색인 코드(Hangul index code)를 정의한다. 이 코드는 한글 오
+토마타 내부에서 쓰이는 한글 색인 코드이다. 조합형 코드를 직접 쓰
+지 않고 한글 색인 코드를 씀으로써 사용자는 임의의 한글 자판을 설
+계할 수 있게 된다.
+한글 색인 코드는 0x80～0xff 범위의 값을 가지기 때문에 자판으
+로 입력할 수 있는 0x00～0x7f 범위의 문자와 충돌하지 않는다.
+새로운 한글 자판을 설정하려면 포인터 _alpha2hantbl이 가리키는 
+변환표와 각종 한글 오토마타 옵션들을 그 자판에 맞게 바꾸어 주어야 
+하는데, 이 때 그 변환표에 쓰이는 코드가 바로 한글 색인 코드이다. 
+자세한 사항은 사용자 정의 한글 자판의 설정을 참고한다.
+FC는 채움 코드(fill code)를 의미한다.
+
+   관련 함수
+alpha2han
+
+   관련 변수
+_alpha2hantbl, _alpha2hantbl2, _alpha2hantbl3
+
+ 관련 자료형
+han_t(출력)
+확장 글쇠 코드
+═════════════════════════════════════════════════
+
+         기능
+확장 글쇠 코드를 정의한다.
+
+         문법
+매크로 상수
+
+① 기능 글쇠(function key) 조합
+
+#define F1  0x3b00
+#define F2  0x3c00
+#define F3  0x3d00
+#define F4  0x3e00
+#define F5  0x3f00
+#define F6  0x4000
+#define F7  0x4100
+#define F8  0x4200
+#define F9  0x4300
+#define F10 0x4400
+#define F11 ((int)0x8500)
+#define F12 ((int)0x8600)
+
+#define SHIFT_F1  0x5400
+#define SHIFT_F2  0x5500
+#define SHIFT_F3  0x5600
+#define SHIFT_F4  0x5700
+#define SHIFT_F5  0x5800
+#define SHIFT_F6  0x5900
+#define SHIFT_F7  0x5a00
+#define SHIFT_F8  0x5b00
+#define SHIFT_F9  0x5c00
+#define SHIFT_F10 0x5d00
+#define SHIFT_F11 ((int)0x8700)
+#define SHIFT_F12 ((int)0x8800)
+
+#define CTRL_F1  0x5e00
+#define CTRL_F2  0x5f00
+#define CTRL_F3  0x6000
+#define CTRL_F4  0x6100
+#define CTRL_F5  0x6200
+#define CTRL_F6  0x6300
+#define CTRL_F7  0x6400
+#define CTRL_F8  0x6500
+#define CTRL_F9  0x6600
+#define CTRL_F10 0x6700
+#define CTRL_F11 ((int)0x8900)
+#define CTRL_F12 ((int)0x8a00)
+
+#define ALT_F1  0x6800
+#define ALT_F2  0x6900
+#define ALT_F3  0x6a00
+#define ALT_F4  0x6b00
+#define ALT_F5  0x6c00
+#define ALT_F6  0x6d00
+#define ALT_F7  0x6e00
+#define ALT_F8  0x6f00
+#define ALT_F9  0x7000
+#define ALT_F10 0x7100
+#define ALT_F11 ((int)0x8b00)
+#define ALT_F12 ((int)0x8c00)
+
+② 영숫자 글쇠(alphanumeric key) 조합
+
+#define ALT_1 0x7800
+#define ALT_2 0x7900
+#define ALT_3 0x7a00
+#define ALT_4 0x7b00
+#define ALT_5 0x7c00
+#define ALT_6 0x7d00
+#define ALT_7 0x7e00
+#define ALT_8 0x7f00
+#define ALT_9 ((int)0x8000)
+#define ALT_0 ((int)0x8100)
+
+#define ALT_Q 0x1000
+#define ALT_W 0x1100
+#define ALT_E 0x1200
+#define ALT_R 0x1300
+#define ALT_T 0x1400
+#define ALT_Y 0x1500
+#define ALT_U 0x1600
+#define ALT_I 0x1700
+#define ALT_O 0x1800
+#define ALT_P 0x1900
+
+#define ALT_A 0x1e00
+#define ALT_S 0x1f00
+#define ALT_D 0x2000
+#define ALT_F 0x2100
+#define ALT_G 0x2200
+#define ALT_H 0x2300
+#define ALT_J 0x2400
+#define ALT_K 0x2500
+#define ALT_L 0x2600
+
+#define ALT_Z 0x2c00
+#define ALT_X 0x2d00
+#define ALT_C 0x2e00
+#define ALT_V 0x2f00
+#define ALT_B 0x3000
+#define ALT_N 0x3100
+#define ALT_M 0x3200
+
+③ 특수 문자 글쇠(special character key) 조합
+
+#define ALT_MINUS ((int)0x8200)  ←  <Alt--> 또는 <Alt-_>
+#define ALT_EQUAL ((int)0x8300)  ←  <Alt-=> 또는 <Alt-+>
+
+#define ALT_SEMICOLON  0x2700  ←  <Alt-;> 또는 <Alt-:>
+#define ALT_APOSTROPHE 0x2800  ←  <Alt-'> 또는 <Alt-">
+#define ALT_TILDE      0x2900  ←  <Alt-`> 또는 <Alt-~>
+#define ALT_COMMA      0x3300  ←  <Alt-,> 또는 <Alt-<>
+#define ALT_PERIOD     0x3400  ←  <Alt-.> 또는 <Alt->>
+#define ALT_SLASH      0x3500  ←  <Alt-/> 또는 <Alt-?>
+
+④ 제어 글쇠(control key) 조합
+
+#define NULLKEY 0x0300  ←  <Ctrl-@>
+
+#define ALT_ESC 0x0100  ←  <Alt-ESC>
+
+#define ALT_BACKSPACE 0x0e00  ←  <Alt-Backspace>
+
+#define SHIFT_TAB 0x0f00         ←  <Shift-Tab>
+#define CTRL_TAB  ((int)0x9400)  ←  <Ctrl-Tab>
+#define ALT_TAB   ((int)0xa500)  ←  <Alt-Tab>
+
+⑤ 화살표 글쇠(arrow key) 및 편집 글쇠(edit key) 조합
+
+#define LEFTARROW  0x4b00  ←  <← >
+#define RIGHTARROW 0x4d00  ←  <→ >
+#define UPARROW    0x4800  ←  <↑ >
+#define DOWNARROW  0x5000  ←  <↓ >
+
+#define HOMEKEY 0x4700  ←  <Home>
+#define ENDKEY  0x4f00  ←  <End>
+#define PGUPKEY 0x4900  ←  <PgUp>
+#define PGDNKEY 0x5100  ←  <PgDn>
+
+#define INSKEY 0x5200  ←  <Ins>
+#define DELKEY 0x5300  ←  <Del>
+
+#define CTRL_LEFT  0x7300
+#define CTRL_RIGHT 0x7400
+#define CTRL_UP    ((int)0x8d00)
+#define CTRL_DOWN  ((int)0x9100)
+
+#define CTRL_HOME 0x7700
+#define CTRL_END  0x7500
+#define CTRL_PGUP ((int)0x8400)
+#define CTRL_PGDN 0x7600
+
+#define CTRL_INSKEY ((int)0x9200)
+#define CTRL_DELKEY ((int)0x9300)
+
+⑥ 숫자 키패드 상에 있지 않은 편집 글쇠의 조합
+
+#define ALT_LEFT  ((int)0x9b00)
+#define ALT_RIGHT ((int)0x9d00)
+#define ALT_UP    ((int)0x9800)
+#define ALT_DOWN  ((int)0xa000)
+
+#define ALT_HOME ((int)0x9700)
+#define ALT_END  ((int)0x9f00)
+#define ALT_PGUP ((int)0x9900)
+#define ALT_PGDN ((int)0xa100)
+
+#define ALT_INSKEY ((int)0xa200)
+#define ALT_DELKEY ((int)0xa300)
+
+⑦ 숫자 키패드 상의 특수 문자 글쇠 조합
+
+#define CTRL_NUMSLASH    ((int)0x9500)
+#define CTRL_NUM5        ((int)0x8f00)
+#define CTRL_NUMASTERISK ((int)0x9600)
+#define CTRL_NUMMINUS    ((int)0x8e00)
+#define CTRL_NUMPLUS     ((int)0x9000)
+
+#define ALT_NUMSLASH    ((int)0xa400)
+#define ALT_NUMASTERISK 0x3700
+#define ALT_NUMMINUS    0x4a00
+#define ALT_NUMPLUS     0x4e00
+#define ALT_NUMENTER    ((int)0xa600)
+
+⑧ <Ctrl-Break> 글쇠
+
+#define CTRL_BREAK ((int)0xffff)
+
+⑨ 한글 및 한자 글쇠
+
+#define HANKEY   0x5700  ←  <한/영>
+#define HANJAKEY 0x5600  ←  <한자>
+
+         헤더
+extkey.h
+
+         해설
+확장 글쇠 코드(extended key code)를 정의한다. 확장 글쇠 코드는 다
+음과 같은 구조를 가진다.
+┌─────────────────────┐ 
+│  상위───┐   ┌──하위 │ 
+│         │   │       │ 
+│      ┌────┬───┐     │ 
+│      │ xx │ 0 │     │ 
+│      └────┴───┘     │ 
+└─────────────────────┘ 
+
+확장 글쇠가 눌려졌을 경우 터보 C의 getch 함수는 먼저 하위 바이트 
+0x00을 반환하여 확장 글쇠가 입력되었음을 알리고, 다음 번 getch 함
+수 호출에서 상위 바이트인 제2코드(second code) xx(확장 글쇠의 주
+사 코드)를 반환한다. 따라서 extkey.h의 매크로 상수들을 사용할 수 
+없다.
+반면에 getxch 함수는 확장 글쇠가 눌려졌을 경우 상위·하위 바이
+트를 한꺼번에 반환한다. 이 때 제2코드는 반환값의 상위 8비트에, 
+0x00은 하위 8비트에 위치한다. 따라서 extkey.h의 매크로 상수를 그
+대로 사용할 수 있다. 그리고 getxch 함수의 반환값을 0x100과 비교
+해 봄으로써 확장 글쇠의 여부를 확인할 수도 있다.
+
+   관련 함수
+getxch, getkey, getxkey, hsethanjakey, hsethankey, iswhat
+
+   관련 변수
+_finalkey, _key, _lastkey, _lastxkey, _tpadkey
+
+         주의
+확장 글쇠 코드를 포함한 모든 문자 코드를 문자열이 아닌 단일 문자
+로 취급할 경우 항상 int형으로 처리하도록 되어 있다. 따라서 16진 
+값으로 0x8000 이상인 확장 글쇠 코드들도 unsigned나 word가 아닌 
+int형으로 처리해야 하기 때문에 그 값이 실제로는 0 이하의 음수로 
+인식된다. 그러므로 부등호 연산자에 의한 비교 연산이 필요할 때에는 
+특히 주의해야 한다.
+NULLKEY는 <Ctrl-@>(== <Ctrl-Shift-2>) 글쇠가 눌렸을 때 입력 
+함수로부터 반환된다. 그 글쇠가 눌렸을 때 NUL이 반환되지 않음에 주
+의한다. CTRL_BREAK는 마찬가지로 <Ctrl-Break> 글쇠에 대응한다.
+이상의 확장 글쇠들은 IBM-PC/AT 또는 상위 호환 기종에서 사
+용 가능한 AT 확장 글쇠 코드이다. 따라서 구형 IBM-PC/XT 또는 
+XT용 84 글쇠 자판에서는 인식이 안 되는 조합이 있다. 구체적으로, 
+①번 조합에서 <F11>, <F12>와 그 조합, ⑤번 조합에서 CTRL_UP, 
+CTRL_DOWN, CTRL_INSKEY, CTRL_DELKEY 등 네 가지 글쇠, 그리고 
+NULLKEY를 제외한 ③, ④, ⑥, ⑦번 조합 전체 등등은 XT 자판에서 입
+력할 수 없다.
+XT 키보드 바이오스와 AT 확장 키보드 바이오스는 내부적으로 
+자동 인식된다.
+...CURSOR
+═════════════════════════════════════════════════
+
+         기능
+커서의 형상을 각종 속성으로 설정한다.
+
+         문법
+매크로 상수
+#define BLOCKCURSOR   hsetblock
+#define BOLDCURSOR    hsetbold
+#define FAINTCURSOR   hsetfaint
+#define FRAMECURSOR   hsetframe
+#define OUTLINECURSOR hsetoutline
+#define REVERSECURSOR hsetreverse
+#define SHADOWCURSOR  hsetshadow
+#define THREEDCURSOR  hsetthreed
+#define UNDERCURSOR   hsetunder
+
+         헤더
+hanin.h
+
+         해설
+커서의 각종 속성에 대응하는 매크로 상수이며 hsetcursor 함수의 매
+개 변수로 지정되면 커서의 형상이 해당 속성으로 설정된다. 매크로 
+상수와 커서 속성과의 관계는 다음 표와 같다.
+┌─────────────────┬─────────────────────────┐ 
+│  매크로 상수    │  커 서  속 성           │ 
+├─────────────────┼─────────────────────────┤ 
+│  BLOCKCURSOR    │  부분 역상(block) 속성  │ 
+│  BOLDCURSOR     │  굵은(bold) 속성        │ 
+│  FAINTCURSOR    │  흐린(faint) 속성       │ 
+│  FRAMECURSOR    │  테두리(frame) 속성     │ 
+│  OUTLINECURSOR  │  윤곽선(outline) 속성   │ 
+│  REVERSECURSOR  │  역상(reverse) 속성     │ 
+│  SHADOWCURSOR   │  음영(shadow) 속성      │ 
+│  THREEDCURSOR   │  3차원(3D) 속성         │ 
+│  UNDERCURSOR    │  밑줄(underline) 속성   │ 
+└─────────────────┴─────────────────────────┘ 
+
+부분 역상 속성의 경우 역상으로 반전되는 부분(즉 block)의 두께(높
+이)는 원하는 대로 변경할 수 있는데, 이에 대한 자세한 사항은 외부 
+변수 _blockheight를 참조한다. 내정적으로는 문자 높이의 아래쪽 반
+만 역상으로 반전된다.
+
+   관련 함수
+hset...(출력)
+
+   관련 변수
+_blockheight(출력)
+
+   관련 상수
+DEFAULTCURSOR
+
+ 관련 자료형
+cursor_t
+DEFAULTCOLOR
+═════════════════════════════════════════════════
+
+         기능
+커서의 색상이 현재 색상을 따르도록 한다.
+
+         문법
+매크로 상수
+#define DEFAULTCOLOR (-1)
+
+         헤더
+hanin.h
+
+         해설
+hsetcursor 함수의 매개 변수로 지정되며, 커서의 색상이 hsetcolor 
+함수로 지정된 현재 색상(current color)을 따르도록 한다.
+
+   관련 함수
+hsetcursor
+DEFAULTCURSOR
+═════════════════════════════════════════════════
+
+         기능
+커서의 형상을 내정 속성으로 설정한다.
+
+         문법
+매크로 상수
+#define DEFAULTCURSOR REVERSECURSOR
+
+         헤더
+hanin.h
+
+         해설
+hsetcursor 함수의 매개 변수로 지정되며, 커서의 형상을 내정
+(default) 속성으로 설정한다. 내정 속성은 역상 속성이다.
+
+   관련 함수
+hsetcursor
+
+   관련 상수
+...CURSOR
+
+ 관련 자료형
+cursor_t
+IS_...
+═════════════════════════════════════════════════
+
+         기능
+지정된 문자의 종류를 판별한다.
+
+         문법
+매크로 상수
+#define IS_CTRL    0x01
+#define IS_KOREAN  0x02
+#define IS_ALPHA   0x04
+#define IS_DIGIT   0x08
+#define IS_SPECIAL 0x10
+#define IS_SIGN    0x20
+#define IS_SPACE   0x40
+#define IS_USER    0x80
+
+         헤더
+hanin.h
+
+         해설
+iswhat의 매개 변수로 지정된 문자의 종류를 판별한다. 판별하기 위해
+서는 iswhat 함수의 반환값과 이 상수(들)을 비트 AND 연산하면 된
+다. 각 상수의 의미는 다음과 같다.
+┌───────────────┬─────────────────────────────────────────────────────────────────┐ 
+│  매크로 상수  │  의 미                                                          │ 
+├───────────────┼─────────────────────────────────────────────────────────────────┤ 
+│  IS_CTRL      │  문자가 제어 코드나 확장 글쇠 코드 중의 하나이다.               │ 
+│  IS_KOREAN    │  문자가 한글 색인 코드 중의 하나이다.                           │ 
+│  IS_ALPHA     │  문자가 알파벳 문자 중의 하나이다.                              │ 
+│  IS_DIGIT     │  문자가 숫자 중의 하나이다.                                     │ 
+│  IS_SPECIAL   │  문자가 특수 문자 중의 하나이다.                                │ 
+│  IS_SIGN      │  문자가 부호 문자 중의 하나이다.                                │ 
+│  IS_SPACE     │  문자가 공백(whitespace) 중의 하나이다.                         │ 
+│  IS_USER      │  문자가 매개 변수 user에 지정한 사용자 지정 문자 중의 하나이다. │ 
+└───────────────┴─────────────────────────────────────────────────────────────────┘ 
+
+∘  제어 코드는 0x00～0x1f 및 0x7f(DEL)를 의미한다.
+∘  확장 글쇠 코드는 0x100 이상을 의미한다.
+∘  한글 색인 코드는 관련 설명을 참조한다.
+∘  알파벳 문자는 'A'～'Z', 'a'～'z'를 의미한다.
+∘  숫자는 '0'～'9'를 의미한다.
+∘  특수 문자는 위의 어느 범주에도 속하지 않는 문자를 의미한다.
+∘  공백(whitespace)은 0x09～0x0d(HT, LF, VT, FF, CR)의 형식 
+문자(format character)와, 0x20의 공백 문자(blank)를 의미한다.
+∘  부호 문자는 '+', '-'의 두 문자를 의미한다.
+
+   관련 함수
+iswhat
+
+   관련 상수
+표준 ASCII 코드, 한글 색인 코드, 확장 글쇠 코드
+
+         주의
+공백과 부호 문자는 특수 문자에 속한다.
+
+제4장 자료형
+
+
+charkind_t
+═════════════════════════════════════════════════
+
+         기능
+문자의 종류를 판별하기 위한 자료형을 정의한다.
+
+         문법
+열거형 형틀(template)
+enum charkind_t {ASCII, HANGUL1ST, HANGUL2ND};
+
+         헤더
+hanin.h
+
+         해설
+hgetch 함수는, 사용자가 함수 호출 후에 반환된 1바이트 크기의 문자
+의 종류를 판별할 수 있도록 외부 변수 _charkind를 설정한다. 이 변
+수의 값을 검사하는 데 아래 표에 나열된 enum charkind_t형의 열거형 
+상수가 쓰인다.
+┌───────────────┬─────────────────────────────────────┐ 
+│  ASCII        │  반환한 문자가 ASCII 문자           │ 
+│               │  이 경우 반환값의 비트 7은 반드시 0 │ 
+├───────────────┼─────────────────────────────────────┤ 
+│  HANGUL1ST    │  반환한 문자가 한글의 첫번째 바이트 │ 
+│               │  이 경우 반환값의 비트 7은 반드시 1 │ 
+├───────────────┼─────────────────────────────────────┤ 
+│  HANGUL2ND    │  반환한 문자가 한글의 두번째 바이트 │ 
+│               │  이 경우 반드시 HANGUL1ST의 직후임  │ 
+├───────────────┼─────────────────────────────────────┤ 
+│  HANCOMBI1ST  │  한글 조합의 시작(hgetxch만)        │ 
+│               │  이 경우 반환값은 항상 NUL          │ 
+├───────────────┼─────────────────────────────────────┤ 
+│  HANCOMBI     │  한글 조합 중(hgetxch만)            │ 
+│               │  이 경우 반환값은 항상 NUL          │ 
+├───────────────┼─────────────────────────────────────┤ 
+│  HANNULL      │  한글 자소 완전 삭제(hgetxch만)     │ 
+│               │  이 경우 반환값은 항상 NUL          │ 
+└───────────────┴─────────────────────────────────────┘ 
+
+   관련 함수
+hgetch, hgetxch
+
+   관련 변수
+_charkind
+cursor_t
+═════════════════════════════════════════════════
+
+         기능
+커서형을 정의한다.
+
+         문법
+형 정의
+typedef void (*cursor_t)(bool flag);
+
+         헤더
+hanin.h
+
+         해설
+hsetcursor 함수의 매개 변수 normalcursor, blankcursor를 위한 자료
+형이다.
+
+   관련 함수
+모든 한글 입력 함수, hsetcursor
+
+   관련 상수
+...CURSOR
+key_t
+═════════════════════════════════════════════════
+
+         기능
+행 단위의 한글 입력 함수에 쓰이는 편집 글쇠를 모아 놓은 구조체의 
+자료형을 정의한다.
+
+         문법
+구조체 형틀(template)
+struct key_t {
+    int enter;
+    int cancel;
+    int leftchar;
+    int rightchar;
+    int leftword;
+    int rightword;
+    int linebegin;
+    int lineend;
+    int delleft;
+    int delchar;
+    int delword;
+    int delafter;
+    int delline;
+};
+
+         헤더
+hanin.h
+
+         해설
+행 단위의 한글 입력 함수에 쓰이는 편집 글쇠를 모아 놓은 구조체를 
+정의한다. 각 편집 글쇠의 의미와 실제의 편집 글쇠 지정은 구조체 
+_key의 설명을 참고한다.
+
+   관련 함수
+모든 한글 입력 함수
+
+   관련 변수
+_key
+
+   관련 상수
+표준 ASCII 코드, 확장 글쇠 코드
+shiftstatus_t
+═════════════════════════════════════════════════
+
+         기능
+쉬프트 상태를 나타내기 위한 자료형을 정의한다.
+
+         문법
+열거형 형틀(template)
+enum shiftstatus_t {
+    NO_SHIFT     = 0x0000,
+    RIGHT_SHIFT  = 0x0001,
+    LEFT_SHIFT   = 0x0002,
+    SHIFT        = 0x0003,
+    CTRL         = 0x0004,
+    ALT          = 0x0008,
+    SCROLL_LOCK  = 0x0010,
+    NUM_LOCK     = 0x0020,
+    CAPS_LOCK    = 0x0040,
+    INSERT       = 0x0080,
+    LEFT_CTRL    = 0x0100,
+    LEFT_ALT     = 0x0200,
+    RIGHT_CTRL   = 0x0400,
+    RIGHT_ALT    = 0x0800,
+    SHIFTSTATUS  = 0xffff,
+};
+
+         헤더
+hanin.h
+
+         해설
+쉬프트 상태(shift status)를 나타내기 위한 자료형 shiftstatus_t를 
+정의한다. shiftstatus 함수의 매개 변수를 지정할 때 shiftstatus_t
+형 상수가 쓰인다. 만약 상수들을 비트 OR하여 매개 변수로 지정한 
+경우 그 중 어느 한 쉬프트 글쇠만 눌려져 있어도 true를 반환함에 주
+의한다.
+보통 shiftstatus 함수는 bool형의 값을 반환하지만, 매개 변수로 
+SHIFTSTATUS를 지정하면 쉬프트 상태를 나타내는 8비트값을 반환한다. 
+이 값에서 쉬프트 상태를 판별하려면 shiftstatus_t형 상수와 비트 
+AND 연산을 행한다. 여러 군데에서 쉬프트 상태를 판별해야 할 경우
+에 유용하다.
+
+   관련 함수
+hsethankey, shiftstatus
+
+         주의
+SHIFT는 양쪽 <Shift> 글쇠 중에 어느 한 글쇠를 뜻한다. CTRL과 ALT의 
+경우에도 마찬가지이다.
+tpadinfo_t
+═════════════════════════════════════════════════
+
+         기능
+초소형 글판의 각종 정보를 가지는 구조체의 자료형을 정의한다.
+
+         문법
+형 정의
+typedef struct {
+    byte *buffer;
+    bool refresh;
+    int x1, y1;
+    int width, height;
+    int curx, cury;
+} tpadinfo_t;
+
+         헤더
+hanin.h
+
+         해설
+초소형 글판(tinypad, 이하 간단히 글판)의 각종 정보를 가지는 구조
+체의 자료형을 정의한다. 이 구조체로 하나의 글판을 완전하게 정의할 
+수 있다. 따라서 하나의 프로그램 내에서 여러 개의 글판을 편집할 수
+도 있다.
+구조체의 각 멤버가 가지는 의미는 다음과 같다.
+
+∘  buffer:     글판의 버퍼를 가리키는 포인터. 버퍼에는 글판의 
+편집 내용이 저장되어 있다. 포인터를 임의로 
+변경해서는 안 된다. 그러나 버퍼의 내용은 
+필요하다면 변경해도 된다.
+∘  refresh:    htinypad 함수 호출 시, 편집 직전에 글판의 내용을 
+화면에 일단 전부 출력할 것인지의 여부를 지정한다. 
+필요하면 변경할 수 있다.
+∘  x1, y1:     hsettinypad에 지정한 x1, y1값이 저장되어 있다. 
+필요하면 변경할 수 있다.
+∘  width:      글판의 폭이 저장되어 있다. 임의로 변경할 수 없다.
+∘  height:     글판의 높이가 저장되어 있다. 역시 변경할 수 없다.
+∘  curx, cury: 글판 편집 종료 직전의 커서 위치가 상대 좌표로 
+저장된다. 좌상단의 좌표는 [1, 1]이다. 필요하면 
+변경할 수 있다.
+
+버퍼의 내용을 변경하는 방법은 hgettpadln 함수를 참고한다. 차후에 
+글판의 위치를 변경하여 편집하고 싶으면 x1, y1에 원하는 위치를 지
+정하면 된다.
+하나의 글판에 대하여 최초의 htinypad 호출 시에는 반드시 
+refresh가 true이어야 한다. 안 그러면 화면에 글판의 내용이 보이지 
+않는다. 반면에 일단 한번 편집이 끝난 후에 재차 동일한 위치에서 편
+집할 경우에는 화면에 글판의 내용을 출력할 필요가 없다. 그럴 경우 
+refresh를 false로 하면 시간을 절약할 수 있다. 물론 동일한 위치가 
+아닌 곳에서 재편집을 해야 할 경우에는 반드시 refresh가 true이어야 
+한다. refresh의 설정 시점은 해당 htinypad 호출 이전이면 된다.
+
+   관련 함수
+hgettpadln, hgettinypad, hsettinypad, htinypad 
+tpadkey_t
+═════════════════════════════════════════════════
+
+         기능
+초소형 글판 입력 함수 htinypad에 추가로 쓰이는 편집 글쇠를 모아 
+놓은 구조체의 자료형을 정의한다.
+
+         문법
+구조체 형틀(template)
+struct tpadkey_t {
+    int quit;
+    int upline;
+    int downline;
+    int padhome;
+    int padend;
+};
+
+         헤더
+hanin.h
+
+         해설
+초소형 글판 입력 함수 htinypad에 추가로 쓰이는 편집 글쇠를 모아 
+놓은 구조체를 정의한다. 각 편집 글쇠의 의미와 실제의 편집 글쇠 지
+정은 구조체 _tpadkey의 설명을 참고한다.
+
+   관련 함수
+htinypad
+
+   관련 변수
+_key, _tpadkey
+
+   관련 상수
+표준 ASCII 코드, 확장 글쇠 코드
+xkey_t
+═════════════════════════════════════════════════
+
+         기능
+확장 글쇠를 정의한다.
+
+         문법
+형 정의
+typedef struct {
+    int key;
+    int scan;
+    word status;
+} xkey_t;
+
+         헤더
+hanget.h, hanin.h, haninp.h, hanout.h
+
+         해설
+글쇠를 저수준에서 정밀하게 입력받기 위한 확장 글쇠 정보 xkey_t형
+을 정의한다. 확장 글쇠는 다음과 같은 정보로 구성되어 있다.
+
+∘  key    글쇠 코드 - ASCII 코드 또는 확장 글쇠 코드
+∘  scan   주사 코드
+∘  status 쉬프트 상태
+
+글쇠 코드(key code)는 getxch가 반환하는 값과 의미가 동일하며, 표
+준 ASCII 코드 또는 확장 글쇠 코드(extended key code)이다.
+주사 코드(scan code)는 물리적인 글쇠마다 고유하게 매겨져 있
+는 일련 번호로서, 논리적으로 같은 글쇠일지라도(예를 들어 두 군데
+의 <Enter> 글쇠) 물리적으로는 다른 주사 코드값을 가질 수 있다.
+쉬프트 상태(shift status)는 좌우의 <Shift>, <Ctrl>, <Alt> 글쇠 
+등등이 눌려진 상태를 2진수의 조합으로 나타낸 것이다. 이를 이용해
+서 존재하지 않는, 즉 키보드 바이오스가 인식하지 못하는 글쇠의 조
+합, 예를 들어 <LeftShift-Space> 글쇠 등을 인식해 낼 수 있다.
+
+   관련 함수
+checkhankey, checkhanjakey, getxkey, hsethanjakey, hsethankey, 
+line_..., ungetxkey, xkey_...
+
+   관련 변수
+_hookgetxkey, _lastxkey
+
+   관련 상수
+표준 ASCII 코드, 확장 글쇠 코드
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+

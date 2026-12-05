@@ -1,0 +1,49 @@
+<h1>설치와 컴파일 <small>INSTALL</small></h1>
+
+<h2 id="hw">하드웨어 및 소프트웨어 요구 사항</h2>
+<pre class="code">(1) PC 시스템: 386 이상의 호환 PC, VGA 또는 VESA BIOS를 갖춘 SVGA,
+               AT 호환 자판 및 마이크로소프트 호환 마우스
+(2) 운영 체제: MS-DOS 5.0 이상 또는 호환, 또는 윈도우즈의 도스 창
+(3) DPMI 호스트: CWSDPMI.EXE 등(윈도우즈의 도스 창에서는 필요 없음)
+(4) 컴파일러: DJGPP(gcc), 크로스 컴파일러 i586-pc-msdosdjgpp-gcc 또는
+              도스에서 동작하는 DJGPP</pre>
+<p>DJGPP로 만든 실행 파일은 32비트 보호 모드 프로그램이므로 실행하려면 DPMI 호스트가 필요합니다. 순수 도스에서는 CWSDPMI.EXE를 실행 파일과 같은 디렉토리나 도스 PATH에 등록된 디렉토리에 두면 자동으로 적재됩니다.</p>
+<p>SVGA 모드(HANSVGA..., HANHICOL..., HANTRUE...)를 쓰려면 비디오 보드에 VESA BIOS(VBE)가 있어야 합니다. VBE 2.0 이상이면 선형 프레임 버퍼를 쓰므로 출력이 더 빠릅니다.</p>
+
+<h2 id="dirs">디렉토리 구성</h2>
+<pre class="code">HLPRO30        원래의 한라프로 3.0 배포판(고치지 않음)
+src            DJGPP 판 라이브러리의 소스
+src\include    한라프로의 헤더 파일(*.H)
+src\lib        한라프로의 라이브러리 파일 libhanla.a
+src\fonts      실행 파일에 내장되는 글꼴(원래의 글꼴 파일에서 만든 C 소스)
+src\tools      소스 변환 및 글꼴 생성용 도구
+demo           한라프로의 예제(*.C)
+demo\bin       컴파일된 예제, 글꼴 파일(*.FNT), CWSDPMI.EXE
+doc            이 설명서</pre>
+<p>원래의 HLIB\LIB, HLIB\BCLIB의 여러 라이브러리 파일(hanout?.lib, hanin?.lib, hanmou?.lib, handev.lib 등)은 DJGPP 판에서 libhanla.a 하나로 합쳐졌습니다. 메모리 모델별로 라이브러리를 고를 필요가 없습니다. 내장 글꼴(DEFHANFONT, FNT..., FSG... 등)도 libhanla.a에 들어 있습니다.</p>
+
+<h2 id="build">라이브러리 만들기</h2>
+<p>DJGPP 판은 라이브러리 파일을 소스에서 만들어 씁니다. DJGPP의 크로스 컴파일러와 GNU make가 도스 PATH(또는 윈도우즈의 PATH)에 등록되어 있는지 확인한 후에 src 디렉토리에서 make를 실행합니다.</p>
+<pre class="code">cd src
+make</pre>
+<p>이상과 같이 하면 src\lib\libhanla.a가 만들어집니다. 도스에서 동작하는 DJGPP로 만들려면 크로스 컴파일러의 접두어를 빼도록 다음과 같이 합니다.</p>
+<pre class="code">make CROSS=</pre>
+
+<h2 id="compile">프로그램의 컴파일과 링크</h2>
+<p>한라프로를 쓰는 프로그램은 헤더 디렉토리를 -I 옵션으로 지정하고 libhanla.a를 링크해서 만듭니다. 예를 들어 한라프로가 D:\HLPRO에 설치되어 있다면 다음과 같이 합니다.</p>
+<pre class="code">i586-pc-msdosdjgpp-gcc -O2 -std=gnu89 -ID:/HLPRO/src/include prog.c D:/HLPRO/src/lib/libhanla.a -lm -o prog.exe</pre>
+<ul>
+<li><b>-std=gnu89</b>: 한라프로의 헤더와 원래의 예제는 옛 C(K&amp;R 및 C89) 문법으로 작성되어 있으므로 이 옵션을 주는 것이 안전합니다.</li>
+<li><b>-lm</b>: 수학 함수 라이브러리를 링크합니다.</li>
+<li>-Wall 옵션을 주면 문자열 상수를 byte *형에 대입하는 곳마다 경고가 발생합니다. 필요하면 -Wno-pointer-sign 옵션으로 그 경고를 끕니다. 자세한 사항은 <a href="out.html#기본자료형">기본 자료형</a>을 참고하기 바랍니다.</li>
+<li>프로그램의 소스 파일은 반드시 조합형 코드로 저장해야 합니다. UTF-8로 작성한 소스는 다음과 같이 하여 조합형으로 바꿀 수 있습니다(파이썬 3 필요).
+<pre class="code">python src/tools/u2johab.py prog.u8 prog.c</pre></li>
+</ul>
+
+<h2 id="fonts">글꼴 파일</h2>
+<p>inithanlib 등으로 등록하는 내장 글꼴은 실행 파일에 포함되므로 별도의 파일이 필요 없습니다. load...font 함수로 외부 글꼴 파일(*.FNT, *.F24, *.FSG 등)을 적재하는 프로그램은 실행할 때 그 글꼴 파일을 현재 디렉토리에 두거나 함수에 경로를 지정합니다. 원래의 글꼴 파일은 HLPRO30\HLIB\FONTS에 있으며, 예제를 만들 때 demo\bin으로 복사됩니다.</p>
+
+<h2 id="run">실행</h2>
+<p>만들어진 실행 파일은 도스나 윈도우즈의 도스 창, 또는 DOSBox 등의 에뮬레이터에서 실행합니다. 순수 도스에서는 CWSDPMI.EXE가 함께 있어야 합니다.</p>
+<pre class="code">C:\HLPRO\DEMO\BIN&gt;hellohan</pre>
+<p>참고로 한라프로의 예제를 만들어 실행시켜 보려면 <a href="examples.html">예제 컴파일 방법</a>을 읽어보기 바랍니다.</p>

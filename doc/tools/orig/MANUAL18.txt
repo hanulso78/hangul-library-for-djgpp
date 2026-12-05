@@ -1,0 +1,996 @@
+﻿출력 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 출력 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+제3장 상수
+
+
+ALT...COLOR
+═════════════════════════════════════════════════
+
+         기능
+int형 색상값을 취하는 함수가 True-Color값을 참조하도록 한다.
+
+         문법
+매크로 상수
+#define ALTCOLOR   0x8000
+#define ALTBKCOLOR 0x8001
+
+         헤더
+hancolor.h
+
+         해설
+24BPP(Bits Per Pixel)의 True-Color 모드에서, 기존의 모든 출력 함
+수는 16비트의 int형 색상값을 취하므로 최대 16BPP(== 65536 색
+상)의 색상값만을 지정할 수 있다. 이 매크로 상수들은 int형 색상값을 
+취하는 함수에 24BPP의 True-Color값을 지정하기 위한 방법을 제공
+한다.
+이 매크로 상수들을 사용자가 직접 지정할 일은 없으며, 주로 TC, 
+TBC, truecolor, truebkcolor 등의 함수를 사용할 때 그 함수들의 반
+환값으로 쓰인다. 이 때 TC와 truecolor는 항상 ALTCOLOR를, TBC와 
+truebkcolor는 항상 ALTBKCOLOR를 반환한다.
+이 함수들이 반환한 ALT...COLOR 값은 대개 int형 색상값을 취하
+는 함수에 지정되는데, 이 때 그 함수는 별도로 설정해 둔 외부 변수
+를 참조하여 24BPP의 색상을 취한다.
+True-Color 모드일 때 이러한 색상값 처리는 모두 저수준에서 이
+루어진다. 색상값을 취하는 저수준 함수들은 다음과 같은 알고리즘으
+로 색상값을 처리한다.
+
+① 주어진 색상값이 15BPP(0~32767) 범위에 있으면, 그 색상값을 
+15BPP의 Hi-Color값으로 간주하고 24BPP의 True-Color값으로 
+변환한다.
+② 주어진 색상값이 ALTCOLOR나 ALTBKCOLOR이면, 24BPP의 값을 가지
+는 외부 변수(long형)의 값을 색상값으로 사용한다. 이 외부 변수
+는 truecolor, TC 또는 truebkcolor, TBC 함수에 의해서 설정된다.
+
+이상의 알고리즘은 속성 독립적 출력창과 무관하게 전역(global)적으
+로 동작한다. 따라서 다른 24BPP 색상 전용 함수들과 마찬가지로 모
+든 출력창에 영향을 미친다.
+
+         주의
+이 매크로 상수들은 True-Color 모드에서만 유효하다. 다른 모드에서
+는 색상값을 ALTCOLOR나 ALTBKCOLOR의 실제값으로 지정하는 효과만 있
+을 뿐이다. 그리고 ALTCOLOR는 반드시 전경색을 취하는 함수에만, 그
+리고 ALTBKCOLOR는 반드시 배경색을 취하는 함수에만 지정해야 한다.
+ALTCOLOR가 색상값으로 지정된 출력 함수는 가장 최근에 호출된 
+truecolor 또는 TC 함수의 매개 변수값을 색상값으로 사용한다. 그 이
+전에 truecolor 또는 TC 호출이 있었다면 무시된다. 이는 ALTBKCOLOR
+의 경우에도 마찬가지이다.
+hsetcolor24, truecolor, TC 함수로 24BPP의 전경색값을 설정한 
+경우에, hgetcolor 함수는 ALTCOLOR의 값을 반환하여 현재 설정되어 
+있는 색상이 15BPP가 아니고 24BPP임을 알려 준다. 이는 
+ALTBKCOLOR의 경우에도 마찬가지이다.
+
+   관련 함수
+hgetbkcolor24, hgetcolor24, hsetbkcolor24, hsetcolor24, TBC, TC, 
+truebkcolor, truecolor
+
+   관련 상수
+T...
+CODE_...
+═════════════════════════════════════════════════
+
+         기능
+각종 한글 코드를 지정한다.
+
+         문법
+매크로 상수
+#define CODE_7BITFIXED (&_code_7BITFIXED)
+#define CODE_COMMON    (&_code_COMMON)
+#define CODE_DKBII     (&_code_DKBII)
+#define CODE_GOLDSTAR  (&_code_GOLDSTAR)
+#define CODE_IYGKS     (&_code_IYGKS)
+#define CODE_KS        (&_code_KS)
+#define CODE_KSSM      (&_code_KSSM)
+#define CODE_OLDKS     (&_code_OLDKS)
+#define CODE_SAMSUNG   (&_code_SAMSUNG)
+
+         헤더
+hancode.h
+
+         해설
+각종 한글 코드에 대응하는 매크로 상수이며 그 종류는 다음과 같다.
+┌───────────────────────────────────┬───────────────────────────────────────────┬─────────────────────────────────────┐ 
+│  매크로 상수                      │  대 응  코 드                             │  문 자  종 류                       │ 
+├───────────────────────────────────┼───────────────────────────────────────────┼─────────────────────────────────────┤ 
+│  CODE_KSSM                        │  KSSM 코드                                │  CBHG, KSHJ, KSSP, TGSP             │ 
+│  CODE_KS                          │  KS C 5601-1987 완성형 코드               │  KSHG, KSHJ, KSSP                   │ 
+│  CODE_IYGKS                       │  이야기 확장 KS 완성형 코드               │  KSHG, KSHJ, KSSP, TGSP             │ 
+│  CODE_COMMON                      │  상용·삼보 조합형 한글 코드               │  CBHG                               │ 
+│  CODE_SAMSUNG                     │  삼성 조합형 한글 코드                    │  CBHG                               │ 
+│  CODE_GOLDSTAR                    │  금성 조합형 한글 코드                    │  CBHG                               │ 
+│                                   │  (KS C 5601-1982)                         │                                     │ 
+│  CODE_OLDKS                       │  구 KS 조합형 한글 코드                   │  CBHG                               │ 
+│  CODE_DKBII                       │  도깨비 II 조합형 한글 코드               │  CBHG                               │ 
+│  CODE_7BITFIXED                   │  7비트 완성형 코드                        │  한글 일부                          │ 
+├───────────────────────────────────┴───────────────────────────────────────────┴─────────────────────────────────────┤ 
+│  ◇ CBHG: 조합형 한글, KSHG: 완성형 한글 2350자, KSSP: KS 특수 문자 1128자, TGSP: TG 특수 문자 128자. 별도 지정하지 │ 
+│  않으면 CODE_KSSM이 내정됨.                                                                                         │ 
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘ 
+
+주로 code_set, code_cnvt... 함수 등의 코드 설정·변환 함수나 내정 
+코드를 설정하기 위한 매크로 DECODE의 매개 변수로 지정된다.
+
+   관련 함수
+code_cnvt..., code_get, code_set
+
+   관련 상수
+DEFCODE
+
+ 관련 자료형
+code_t
+__CPPARGS
+═════════════════════════════════════════════════
+
+         기능
+C·C++ 겸용으로 인터럽트 서비스 함수의 매개 변수 리스트를 지정
+한다.
+
+         문법
+매크로 상수
+#define __CPPARGS      ←  C일 때
+#define __CPPARGS ...  ←  C++일 때
+
+         헤더
+typedef.h
+
+         해설
+C·C++ 겸용 코드를 작성할 때 인터럽트 서비스 함수의 매개 변수 리
+스트를 지정하는 데 쓰인다. 사용 방법은 아래와 같다.
+
+void interrupt intrvect(__CPPARGS)
+{
+    ......
+}
+
+위와 같이 정의된 인터럽트 서비스 함수 intrvect는 setvect 함수로 
+설치할 수 있다.
+
+     사용 예
+다음은 __CPPARGS를 쓰지 않았을 때와 썼을 때 인터럽트 서비스 함수 
+선언의 차이점을 보여 주는 예이다. 아래에서 oldvect는 인터럽트 서
+비스 함수를 가리키는 함수 포인터이다.
+
+void interrupt (*oldvect)();           ←  C 전용
+void interrupt (*oldvect)(...);        ←  C++ 전용
+void interrupt (*oldvect)(__CPPARGS);  ←  C·C++ 겸용
+
+이상과 같이 정의된 oldvect는 특정한 인터럽트 벡터(예컨대 IRQ4)를 
+가로채기 전에 아래와 같이 getvect 함수를 써서 이전의 벡터값을 보
+존하는데 쓰인다.
+
+#include <dos.h>
+
+    oldvect = getvect(0x0c);  ←  IRQ4의 이전 벡터값을 보존한다.
+    setvect(0x0c, intrvect);  ←  IRQ4에 새로운 벡터를 설정한다.
+DEFCHARSIZE
+═════════════════════════════════════════════════
+
+         기능
+내정 문자 출력 방식과 글꼴 생성 함수를 설정한다.
+
+         문법
+매크로
+#define DEFCHARSIZE(putfont, putch) \
+        putfont_t *_defputfont = (putfont); \
+        putch_t *_defputch = (putch);
+
+         헤더
+hanout.h
+
+         해설
+내정 문자 출력 방식과 내정 글꼴 생성 함수를 설정한다. 이 내정값들
+은 한글 라이브가 초기화될 때 기본적으로 내정되는 것이며, 
+hsetoutputmode와 hsetputch 함수로 바꾸지 않는 한 계속 유지된다. 
+설정 방법은 아래와 같다.
+
+#include "hanlib.h" 또는 "hanout.h"
+
+DEFCHARSIZE(문자출력방식, 글꼴생성함수)
+
+void main(void)
+{
+    ......
+}
+
+이 매크로는 위에서 보인 바와 같이 반드시 hanout.h나 hanlib.h를 포
+함한 이후에 외부 변수가 놓이는 곳에 존재해야 한다. 그리고 전체 프
+로그램에 걸쳐서 단 한 곳에만 존재해야 된다.
+이 매크로는 특정 글꼴 크기와 형식만을 사용하는 프로그램, 예컨
+대 1024× 768 해상도의 그래픽 모드에서 24 크기의 글꼴 세그먼트만
+을 쓰는 프로그램을 만든다든지 할 때 쓰인다. 그럴 경우에 이 매크로
+를 쓰지 않으면, inithanlib 함수에 24 크기의 글꼴 세그먼트를 지정
+하더라도 원래 내정되어 있는 16 크기용 저수준 출력 함수와 표준 글
+꼴 생성 함수들은 사장 코드(dead code)가 되므로 주의를 요한다.
+다음은 설정하고자 하는 글꼴 크기와 형식에 대응하는 매크로 
+DEFCHARSIZE의 설정 방법이다. 여기서 겹쳐쓰기나 문자 확대의 경우는 
+사용할 가능성이 희박하므로 생략한다.
+┌───────┬─────────────────┬─────────────────────────────────────────┐ 
+│  크기 │  형 식          │  설 정  방 법                           │ 
+├───────┼─────────────────┼─────────────────────────────────────────┤ 
+│  16   │  표준 글꼴      │  DEFCHARSIZE(OVERWRITE, PUTCH16)        │ 
+│  16   │  글꼴 세그먼트  │  DEFCHARSIZE(OVERWRITE, PUTCH16_FSG)    │ 
+│  24   │  표준 글꼴      │  DEFCHARSIZE(OVERWRITE24, PUTCH24)      │ 
+│  24   │  글꼴 세그먼트  │  DEFCHARSIZE(OVERWRITE24, PUTCH24_FSG)  │ 
+└───────┴─────────────────┴─────────────────────────────────────────┘ 
+
+DEFCHARSIZE를 쓰지 않으면 DEFCHARSIZE(OVERWRITE, PUTCH16)이 내정
+된다.
+
+   관련 함수
+hsetoutputmode, hsetputch, hsetwindow...(창출력), inithanlib
+DEFCODE
+═════════════════════════════════════════════════
+
+         기능
+원하는 한글 코드로 내정 코드를 설정한다.
+
+         문법
+매크로
+#define DEFCODE(code) code_t *_code = (code);
+
+         헤더
+hancode.h
+
+         해설
+원하는 한글 코드로 내정 코드를 설정한다. 내정 코드(default code)
+는 한글 라이브가 초기화될 때 기본적으로 내정되는 한글 코드이다. 
+이 내정 코드는 code_set 함수로 바꾸지 않는 한 현재 코드로서 계속 
+유지된다. 내정 코드의 설정 방법은 아래와 같다.
+
+DEFCODE(매크로상수)
+
+위에서 매크로 상수는 CODE_... 중의 하나가 될 수 있다(단, 
+CODE_7BITFIXED는 제외). 이 때 DEFCODE는 반드시 hancode.h가 포함된 
+이후의 함수 외부 영역에, 그리고 전체 프로그램에 걸쳐서 단 한 곳에
+만 존재해야 된다.
+DEFCODE를 쓰지 않으면 KSSM 코드가 내정된다.
+
+   관련 함수
+code_cnvt..., code_get, code_set, inithanlib
+
+   관련 상수
+CODE_...
+
+ 관련 자료형
+code_t
+
+         주의
+내정 코드를 지정하지 않으면 원래 내정 코드인 KSSM 코드 관련 루
+틴이 그 사용 여부에 관계없이 항상 실행 파일에 링크된다. 따라서 
+KSSM을 제외한 다른 특정 코드만의 전용 프로그램을 작성할 때에는, 
+code_set 함수로 그 코드를 설정하지 말고 DEFCODE 매크로를 사용하여
+야만, 실행 파일에 불필요한 KSSM 코드 관련 루틴이 붙는 것을 막을 
+수 있다.
+
+     사용 예
+#include "hancode.h"
+#include "hanlib.h"
+
+DEFCODE(CODE_KS)  ←  KS 완성형 코드를 내정 코드로 설정
+
+void main(void)
+{
+    ......
+}
+...ERROR
+═════════════════════════════════════════════════
+
+         기능
+오류 발생 여부를 나타낸다.
+
+         문법
+매크로 상수
+#define ERROR (-1)
+#define NOERROR 0
+
+         헤더
+hanerror.h, typedefs.h
+
+         해설
+오류 발생 여부를 나타내는 매크로 상수를 정의한다. ERROR는 오류가 
+발생했음을, NOERROR는 발생하지 않았음을 의미한다.
+주로 int형 반환값으로 오류 발생 여부를 알려 주는 함수의 반환
+값을 비교하는 데 쓰인다.
+
+         주의
+오류가 발생하면 ERROR값뿐만 아니라 error_t형의 다른 음의 값도 반
+환할 수 있으므로, 오류 발생은 가능하면 아래와 같이 NOERROR보다 반
+환값이 작은지의 여부로 판단하는 것이 좋다.
+
+    int result;
+
+    result = ......;              ←  int형 값을 반환하는 함수
+    if (result < NOERROR) ......  ←  오류 발생 처리
+
+ 관련 자료형
+error_t
+H...
+═════════════════════════════════════════════════
+
+         기능
+그래픽 모드 독립적인 표준 색상을 지정한다.
+
+         문법
+매크로 상수
+#define HBLACK        _colormap[BLACK]
+#define HBLUE         _colormap[BLUE]
+#define HGREEN        _colormap[GREEN]
+#define HCYAN         _colormap[CYAN]
+#define HRED          _colormap[RED]
+#define HMAGENTA      _colormap[MAGENTA]
+#define HBROWN        _colormap[BROWN]
+#define HLIGHTGRAY    _colormap[LIGHTGRAY]
+#define HDARKGRAY     _colormap[DARKGRAY]
+#define HLIGHTBLUE    _colormap[LIGHTBLUE]
+#define HLIGHTGREEN   _colormap[LIGHTGREEN]
+#define HLIGHTCYAN    _colormap[LIGHTCYAN]
+#define HLIGHTRED     _colormap[LIGHTRED]
+#define HLIGHTMAGENTA _colormap[LIGHTMAGENTA]
+#define HYELLOW       _colormap[YELLOW]
+#define HWHITE        _colormap[WHITE]
+
+         헤더
+hancolor.h
+
+         해설
+표준 색상(standard color)은 그래픽 모드 독립적인 16개의 색상 상수
+이다. 하나의 표준 색상에 대해서 그 표준 색상은 그래픽 모드에 상관
+없이 동일한 색상으로 화면에 표시되므로, 표준 색상은 그래픽 모드 
+독립적(graphics mode independent)인 색상 체계라고 할 수 있다. 
+반면에 특정 색상 번호는 그래픽 모드에 따라 화면에 표현되는 색상이 
+달라진다.
+예를 들어 표준 색상 HWHITE는 어느 모드에서나 흰색으로 나타나
+지만, 색상 번호 15(== WHITE)는 모드에 따라 다른 색상으로 나타난
+다. 예컨대 색상 번호 15가 16·256색 모드에서는 흰색을 지정하고, 
+32768색 모드에서는 색상 번호 15가 짙은 남색을 지정한다.
+표준 색상은 매크로 상수로 표시되며, 각 표준 색상과 그에 대응
+하는 색상명은 다음 표와 같다.
+┌─────────────────┬─────────────┬─────────────┬─────────────────┐ 
+│  표준 색상      │  일련 번호  │  색상명     │  색상 계열      │ 
+├─────────────────┼─────────────┼─────────────┼─────────────────┤ 
+│  HBLACK         │  0          │  검은색     │  짙은색 계열    │ 
+│  HBLUE          │  1          │  남색       │  (dark color)   │ 
+│  HGREEN         │  2          │  녹색       │                 │ 
+│  HCYAN          │  3          │  짙은하늘색 │                 │ 
+│  HRED           │  4          │  빨간색     │                 │ 
+│  HMAGENTA       │  5          │  자주색     │                 │ 
+│  HBROWN         │  6          │  갈색       │                 │ 
+│  HLIGHTGRAY     │  7          │  엷은회색   │                 │ 
+├─────────────────┼─────────────┼─────────────┼─────────────────┤ 
+│  HDARKGRAY      │  8          │  짙은회색   │  엷은색 계열    │ 
+│  HLIGHTBLUE     │  9          │  파란색     │  (light color)  │ 
+│  HLIGHTGREEN    │  10         │  연두색     │                 │ 
+│  HLIGHTCYAN     │  11         │  하늘색     │                 │ 
+│  HLIGHTRED      │  12         │  다홍색     │                 │ 
+│  HLIGHTMAGENTA  │  13         │  연보라색   │                 │ 
+│  HYELLOW        │  14         │  노란색     │                 │ 
+│  HWHITE         │  15         │  흰색       │                 │ 
+└─────────────────┴─────────────┴─────────────┴─────────────────┘ 
+
+앞의 표에 나열한 표준 색상들은 막바로 쓸 수가 없다. 표준 색상들이 
+그래픽 모드에 독립적이도록 하려면, 반드시 초기화 이후에 
+hsetallcolormap을 호출해 주어야 한다. 그래서 hsetallcolormap은 설
+정된 그래픽 모드에 맞게 표준 색상들을 사상(mapping)시켜 주는 함
+수인 것이다.
+단색 HANHGC 모드에서는 16색을 표시할 수가 없기 때문에 
+hsetallcolormap이 호출되면 색상이 다른 방식으로 사상된다. HANHGC
+일 때 hsetallcolormap은 색상을 다음 표와 같이 사상시킨다. 아래에
+서 흰색은 단색 모니터(monochrome monitor)의 표시 색상에 따라 실
+제로 달라질 수 있다. 이를테면 흰색(white), 황갈색(amber), 또는 녹
+색(green) 등일 수 있다.
+┌─────────────┬─────────┐ 
+│  표준 색상  │  색상   │ 
+├─────────────┼─────────┤ 
+│  HBLACK     │  검은색 │ 
+│  그 외      │  흰색   │ 
+└─────────────┴─────────┘ 
+
+표준 색상의 내정값은 일련 번호값과 같다. 예를 들어 HWHITE는 WHITE
+로 내정된다. 따라서 16·256색 모드에서는 hsetallcolormap을 호출해 
+주지 않고서도 표준 색상들을 사용할 수 있다.
+
+   관련 함수
+HCOLOR, hgetbkcolor, hgetcolor, hsetallcolormap, hsetbkcolor, 
+hsetcolor, hsetcolormap
+
+   관련 상수
+W..., T...
+
+ 관련 자료형
+enum hicolor..._t
+
+         주의
+HGC의 HANHGC 모드에서는 문자의 배경색 설정이 무시된다. 즉, 배경
+색의 값에 상관없이 전경색이 0이 아닌 값이면 검은 바탕에 흰 글자, 
+0이면 흰 바탕에 검은 글자가 출력된다.
+T...
+═════════════════════════════════════════════════
+
+         기능
+True-Color 기본 색상을 지정한다.
+
+         문법
+매크로 상수
+#define TBLACK        0x000000L
+#define TBLUE         0x0000aaL
+#define TGREEN        0x00aa00L
+#define TCYAN         0x00aaaaL
+#define TRED          0xaa0000L
+#define TMAGENTA      0xaa00aaL
+#define TBROWN        0xaa5500L
+#define TLIGHTGRAY    0xaaaaaaL
+#define TDARKGRAY     0x555555L
+#define TLIGHTBLUE    0x5555ffL
+#define TLIGHTGREEN   0x55ff55L
+#define TLIGHTCYAN    0x55ffffL
+#define TLIGHTRED     0xff5555L
+#define TLIGHTMAGENTA 0xff55ffL
+#define TYELLOW       0xffff55L
+#define TWHITE        0xffffffL
+
+         헤더
+hancolor.h
+
+         해설
+True-Color 기본 색상은 24BPP(Bits Per Pixel)의 True-Color 모드
+에서 쓰이는 16색의 기본 색상이다. 대응하는 매크로 상수들은 
+24BPP 전용의 색상 설정 함수(hset...color24)에 지정할 수 있다. 제
+공하는 매크로 상수와 대응하는 색상명은 다음 표와 같다.
+┌─────────────────┬─────────────┬─────────────────┐ 
+│  기본 색상      │  색상명     │  색상 계열      │ 
+├─────────────────┼─────────────┼─────────────────┤ 
+│  TBLACK         │  검은색     │  짙은색 계열    │ 
+│  TBLUE          │  남색       │  (dark color)   │ 
+│  TGREEN         │  녹색       │                 │ 
+│  TCYAN          │  짙은하늘색 │                 │ 
+│  TRED           │  빨간색     │                 │ 
+│  TMAGENTA       │  자주색     │                 │ 
+│  TBROWN         │  갈색       │                 │ 
+│  TLIGHTGRAY     │  엷은회색   │                 │ 
+├─────────────────┼─────────────┼─────────────────┤ 
+│  TDARKGRAY      │  짙은회색   │  엷은색 계열    │ 
+│  TLIGHTBLUE     │  파란색     │  (light color)  │ 
+│  TLIGHTGREEN    │  연두색     │                 │ 
+│  TLIGHTCYAN     │  하늘색     │                 │ 
+│  TLIGHTRED      │  다홍색     │                 │ 
+│  TLIGHTMAGENTA  │  연보라색   │                 │ 
+│  TYELLOW        │  노란색     │                 │ 
+│  TWHITE         │  흰색       │                 │ 
+└─────────────────┴─────────────┴─────────────────┘ 
+
+   관련 함수
+hgetbkcolor24, hgetcolor24, hsetbkcolor24, hsetcolor24, TBC, TC, 
+truebkcolor, truecolor
+
+   관련 상수
+ALT...COLOR, H..., W...
+
+ 관련 자료형
+enum hicolor..._t
+
+         주의
+이 매크로 상수들은 True-Color 모드에서 24BPP 전용의 함수에만 지정
+해야 한다. 다른 그래픽 모드에서 쓰거나 int형 값을 취하는 일반 함
+수에 지정하면 예기치 못한 색이 지정된다.
+W...
+═════════════════════════════════════════════════
+
+         기능
+MS-Windows 호환 기본 색상을 지정한다.
+
+         문법
+매크로 상수
+#define WBLACK      _wcolormap[0]
+#define WDARKRED    _wcolormap[1]
+#define WDARKGREEN  _wcolormap[2]
+#define WGOLDGREEN  _wcolormap[3]
+#define WDARKBLUE   _wcolormap[4]
+#define WPURPLE     _wcolormap[5]
+#define WBLUEGRAY   _wcolormap[6]
+#define WDARKGRAY   _wcolormap[7]
+#define WLIGHTGRAY  _wcolormap[8]
+#define WLIGHTRED   _wcolormap[9]
+#define WLIGHTGREEN _wcolormap[10]
+#define WYELLOW     _wcolormap[11]
+#define WLIGHTBLUE  _wcolormap[12]
+#define WMAGENTA    _wcolormap[13]
+#define WCYAN       _wcolormap[14]
+#define WWHITE      _wcolormap[15]
+
+         헤더
+hancolor.h
+
+         해설
+MS-Windows 호환 기본 색상은 MS-Windows의 16개 기본 색상과 동
+일한 팔레트를 가지도록 hsetwindowspalette 함수에 의해 설정된 색상
+으로서, 16색 및 256색 모드에서 사용할 수 있다. 이에 대응하는 매
+크로 상수와 색상명은 다음 표와 같다.
+┌───────────────┬─────────────┬───────────┐ 
+│  매크로 상수  │  상대 번호  │  색상명   │ 
+├───────────────┼─────────────┼───────────┤ 
+│  WBLACK       │  +0         │  검은색   │ 
+│  WDARKRED     │  +1         │  짙은적색 │ 
+│  WDARKGREEN   │  +2         │  짙은녹색 │ 
+│  WGOLDGREEN   │  +3         │  금녹색   │ 
+│  WDARKBLUE    │  +4         │  짙은청색 │ 
+│  WPURPLE      │  +5         │  보라색   │ 
+│  WBLUEGRAY    │  +6         │  청회색   │ 
+│  WDARKGRAY    │  +7         │  짙은회색 │ 
+│  WLIGHTGRAY   │  +8         │  엷은회색 │ 
+│  WLIGHTRED    │  +9         │  빨간색   │ 
+│  WLIGHTGREEN  │  +10        │  녹색     │ 
+│  WYELLOW      │  +11        │  노란색   │ 
+│  WLIGHTBLUE   │  +12        │  파란색   │ 
+│  WMAGENTA     │  +13        │  자주색   │ 
+│  WCYAN        │  +14        │  하늘색   │ 
+│  WWHITE       │  +15        │  흰색     │ 
+└───────────────┴─────────────┴───────────┘ 
+
+16색 모드의 경우에 매크로 상수 W...의 실제값은 상대 번호값과 동일
+하다. 반면에 256색 모드의 경우에는 hsetwindowspalette 함수의 매
+개 변수 first에 가장 최근에 지정된 값에 따라 달라지며, 그 실제값
+은 first에 표의 상대 번호를 더한 값이 된다.
+
+   W... == first + (상대 번호)
+
+예를 들어 16색 모드에서 WWHITE의 실제값은 항상 15이며, 256색 모
+드에서는 first가 16이었을 때 WWHITE의 실제값이 16 + 15 = 31이 
+된다.
+
+   관련 함수
+hgetbkcolor, hgetcolor, hsetbkcolor, hsetcolor, 
+hsetwindowspalette, WCOLOR
+
+   관련 상수
+H..., T...
+
+ 관련 자료형
+enum hicolor..._t
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제4장 자료형
+
+
+기본 자료형
+═════════════════════════════════════════════════
+
+         기능
+기본 자료형들을 정의한다.
+
+         문법
+형 정의
+typedef enum {false, true} bool;
+
+typedef char byte;           ←  C일 때
+typedef unsigned char byte;  ←  C++일 때
+
+typedef char hchar;           ←  C일 때
+typedef unsigned char hchar;  ←  C++일 때
+
+typedef unsigned long longword;
+
+typedef signed char shortbool;
+
+typedef unsigned char uchar;
+
+typedef unsigned word;
+
+         헤더
+typedefs.h
+
+         해설
+한글 라이브의 모든 선언과 정의에 기본이 되는 자료형으로서 특히 다
+음의 세 가지 형이 많이 쓰인다.
+
+∘  bool boolean형, 어떤 상태의 진위를 나타내는 데 쓰인다.
+        오류 처리를 위해 -1값을 가지는 경우도 있다.
+∘  byte 비트 구조를 가지는 8비트 자료.
+        주로 한글 문자열이나 8비트 레지스터 처리에 쓰인다.
+∘  word 비트 구조를 가지는 16비트 자료.
+        주로 16비트 레지스터 처리에 쓰인다.
+
+그 밖에 다음과 같은 기본 자료형들이 제공된다.
+
+∘  uchar     C·C++에 상관없이 항상 부호 없는 8비트값.
+             주로 byte형과 수치를 비교할 때 형 변환에 쓰인다.
+∘  hchar     byte형과 동일, byte형 대신에 사용 가능하다.
+∘  shortbool 1바이트 크기의 boolean형.
+             2바이트의 bool형을 쓰기 곤란한 데 쓰인다.
+∘  longword  비트 구조를 가지는 32비트 자료.
+
+         주의
+byte형과 hchar형은 C와 C++에서 서로 다르게 정의된다. C에서는 
+0~255 범위의 unsigned char형이고 C++에서는 -128~+127 범위의 
+char형이다. 따라서 byte형이나 hchar형의 자료와 수치를 비교할 때 
+그 값의 범위에 신중을 기해야 한다. 예를 들어 C++에서는 다음과 
+같은 비교는 허용되지 않는다.
+
+    byte c;  ←  C에서는 unsigned char형, C++에서는 char형
+
+    if (c >= 128) ......  ←  C에서는 정상 작동, C++에서는 비정상 작동
+
+이럴 때 만약 C와 C++ 겸용의 코드를 작성하기 위해서는 (uchar) 
+연산자를 써서 형변환을 해 주면 된다.
+
+    if ((uchar)c >= (uchar)128) ...  ←  C·C++에서 모두 정상 작동
+
+한편, C에서 byte형과 hchar형은 unsigned char형으로 정의되는 반면
+에 문자열 상수는 char *형이다. 그래서 C에서 문자열 상수를 byte *
+형 변수나 hchar *형 변수에 대입하면 컴파일러 옵션 설정값에 따라 
+“Mixing pointers to signed and unsigned char” 경고가 발생할 수 있
+다. 이 문제를 해결하기 위해 한글 라이브의 각종 헤더 파일에서는 
+#pragra warn문을 써서 자동으로 그 경고를 Off시켜 준다(chkver.h 참
+고).
+그런데 볼랜드 C++에서 “Pre-compiled headers” 옵션을 사용할 
+경우에는, 컴파일할 때 한글 라이브의 헤더가 재컴파일되지 않으면 그 
+경고가 자동으로 Off되지 않으므로 문자열 상수가 쓰이는 곳마다 그 
+경고가 무더기로 발생하게 된다. 그러므로 “Pre-compiled headers” 옵
+션을 사용할 경우에는 사용자가 직접 컴파일러 옵션에서 그 경고를 
+Off로 설정해 주어야 한다.
+
+     사용 예
+    byte *s;
+
+    s = "한글 문자열";
+
+위의 예는 byte *형 변수(문자열 포인터 변수) s가 문자열 상수 "한글 
+문자열"을 가리키도록 한다. 한글 문자열을 다루기 때문에 char *형 
+대신에 byte *형을 썼음에 유의한다.
+code_t
+═════════════════════════════════════════════════
+
+         기능
+주어진 한글 코드에 따라 2바이트 코드와 색인 코드간의 변환을 위한 
+구조체의 자료형을 정의한다.
+
+         문법
+형 정의
+typedef struct {
+    void (*getidx)(codeidx_t *codeidx, byte code1, byte code2);
+    void (*getcode)(byte *code1, byte *code2,
+                    codeidx_t *codeidx);
+} code_t;
+
+         헤더
+hancode.h
+
+         해설
+주어진 한글 코드에 따라 2바이트 코드와 색인 코드간의 변환을 위한 
+구조체의 자료형을 정의한다. code_t형 구조체의 멤버 getidx와 
+getcode는 함수 포인터이며, 한글 라이브에 의해 외부 변수의 초기값
+으로서 한글 코드마다 개별적으로 기정의되어 있다(매크로 상수 
+CODE_... 참고). 이 포인터가 가리키는 함수는 다음과 같은 변환을 수
+행한다.
+
+∘  getidx  현재 한글 코드에 따라 2바이트 코드 code1, code2를
+           분석하여 색인 정보 codeidx를 생성
+∘  getcode 현재 한글 코드에 따라 색인 정보 codeidx로부터
+           2바이트 코드 *code1, *code2를 설정
+
+getidx에 의해 생성된 색인 정보는 코드 독립적(code independent)이
+며, 주로 한글 라이브 내부에서 문자를 출력할 때 글꼴을 생성하는 데 
+쓰인다. 글쇠를 입력받을 때에는 주로 색인 정보로부터 특정한 한글 
+코드의 2바이트 코드를 생성하는 데 getcode가 쓰인다.
+또한 특정한 한글 코드를 위한 getidx를 써서 색인 정보를 얻은 
+후에 다시 다른 한글 코드의 getcode에 그 색인 정보를 지정해 호출함
+으로써 서로 다른 한글 코드를 변환할 수 있다.
+
+   관련 함수
+code_cnvt..., code_get, code_set
+
+   관련 상수
+CODE_..., DEFCODE
+
+ 관련 자료형
+codeidx_t
+
+     사용 예
+다음은 KSSM 코드를 KS 코드로 변환하는 예이다. 여기서는 
+code_cnvt... 함수를 쓰지 않고 직접 매크로 상수 CODE_...의 구조체 
+멤버인 getidx와 getcode 함수를 호출한다. 매크로 상수 CODE_...가 
+실제로는 code_t형 구조체 포인터이므로 -> 연산자로 그 멤버를 참조
+할 수 있음에 유의한다.
+
+    byte s[] = "한";  ←  KSSM 코드
+    codeidx_t codeidx;
+
+    CODE_KSSM->getidx(&codeidx, s[0], s[1]);
+    CODE_KS->getcode(s, s + 1, &codeidx);  ←  s가 KS 코드로 변환됨
+codeidx_t
+═════════════════════════════════════════════════
+
+         기능
+2바이트 코드의 색인 정보를 가지는 구조체의 자료형을 정의한다.
+
+         문법
+형 정의
+typedef struct {
+    codekind_t kind;
+    byte code1, code2;
+    han_t han;
+    int index;
+} codeidx_t;
+
+         헤더
+hancode.h
+
+         해설
+2바이트 코드의 색인 정보를 가지는 구조체의 자료형을 정의한다. 다
+음은 각 구조체 멤버들의 의미이다.
+
+∘  kind  2바이트 코드 code1, code2의 종류
+∘  code1 2바이트 코드의 첫번째 바이트
+∘  code2 2바이트 코드의 두번째 바이트
+∘  han   2바이트 코드가 한글 코드일 때의 한글 색인 코드
+∘  index 2바이트 코드가 한글 코드가 아닐 때의 색인 코드
+
+이 자료형은 2바이트 코드의 변환 과정이나 한글 라이브 내부에서 글
+꼴 생성이나 글쇠 입력을 위한 코드 분석(parsing)에 주로 쓰인다.
+
+ 관련 자료형
+code_t, codekind_t, han_t
+codekind_t
+═════════════════════════════════════════════════
+
+         기능
+2바이트 코드의 종류를 판별하기 위한 자료형을 정의한다.
+
+         문법
+형 정의
+typedef enum {
+    CODEKIND_NOCODE, CODEKIND_HANGUL, CODEKIND_HANJA,
+    CODEKIND_SPECIAL, CODEKIND_TGSPECIAL,
+} codekind_t;
+
+         헤더
+hancode.h
+
+         해설
+2바이트 코드 분석 과정에서 코드의 종류를 판별하기 위해서 아래의 
+표에 나열된 codekind_t형의 열거형 상수들이 쓰인다.
+┌─────────────────────┬───────────────────────────────────────┐ 
+│  CODEKIND_NOCODE    │  존재하지 않는 코드                   │ 
+├─────────────────────┼───────────────────────────────────────┤ 
+│  CODEKIND_HANGUL    │  한글 코드(조합형 또는 완성형 2350자) │ 
+├─────────────────────┼───────────────────────────────────────┤ 
+│  CODEKIND_HANJA     │  한자 코드(4888자)                    │ 
+├─────────────────────┼───────────────────────────────────────┤ 
+│  CODEKIND_SPECIAL   │  KS 특수 문자 코드(1128자)            │ 
+├─────────────────────┼───────────────────────────────────────┤ 
+│  CODEKIND_TGSPECIAL │  TG 특수 문자 코드(128자)             │ 
+└─────────────────────┴───────────────────────────────────────┘ 
+
+주로 codeidx_t형 구조체의 멤버로서 쓰이며, 그 구조체에 저장할 코
+드의 종류를 지정하거나 거기에 들어 있는 코드의 종류를 알아내는 데 
+사용된다.
+
+ 관련 자료형
+codeidx_t
+error_t
+═════════════════════════════════════════════════
+
+         기능
+오류를 판별하기 위한 자료형을 정의한다.
+
+         문법
+형 정의
+typedef enum {
+    ERR_NOTDETECTED  = -11,
+    ERR_BGINOTLINKED = -12,
+    ERR_BGINOTFOUND  = -13,
+    ERR_NOTENOUGHMEM = -14,
+
+    ERR_OUTOFRANGE = -21,
+    ERR_OUTOFMEM   = -22,
+
+    ERR_NOTFOUND      = -31,
+    ERR_WRONGSIZE     = -32,
+    ERR_READERROR     = -33,
+    ERR_TOPOFSTACK    = -34,
+    ERR_STACKOVER     = -35,
+    ERR_INVALIDHEADER = -36,
+} error_t;
+
+         헤더
+hanerror.h
+
+         해설
+오류(error)를 판별하기 위한 자료형을 정의한다. 오류값은 항상 음의 
+값을 가지며, 그 값들의 의미는 다음과 같다.
+
+① 초기화 오류
+   ERR_NOTDETECTED  Adapter not detected
+   ERR_BGINOTLINKED BGI driver not linked
+   ERR_BGINOTFOUND  BGI driver not found
+   ERR_NOTENOUGHMEM Super VGA memory not enough
+
+② 매개 변수 오류와 메모리 부족 오류
+   ERR_OUTOFRANGE Out of range
+   ERR_OUTOFMEM   Out of memory
+
+③ 글꼴 파일 적재 오류와 내부 스택 오류
+   ERR_NOTFOUND      File not found
+   ERR_WRONGSIZE     File size wrong
+   ERR_READERROR     Reading error
+   ERR_TOPOFSTACK    Top of stack
+   ERR_STACKOVER     Stack overflow
+   ERR_INVALIDHEADER Invalid header
+
+①의 오류는 그래픽 모드를 초기화해 주는 함수를 쓸 때 발생하며, ②
+의 오류는 주로 좌표를 취하는 함수나 내부에서 메모리를 할당하는 함
+수에서 발생한다. ③의 오류는 글꼴을 적재하거나 별도의 내부 스택을 
+다루는 함수에서 주로 발생한다.
+
+   관련 상수
+...ERROR
+han_t
+═════════════════════════════════════════════════
+
+         기능
+초·중·종성으로 분리된 한글 색인 코드 정보를 가지는 구조체의 자료
+형을 정의한다.
+
+         문법
+형 정의
+typedef struct {
+    byte initial;
+    byte medial;
+    byte final;
+} han_t;
+
+         헤더
+hantypes.h
+
+         해설
+초·중·종성으로 분리된 한글 색인 코드 정보를 가지는 구조체의 자료
+형을 정의한다. 다음은 각 구조체 멤버들에 대응하는 한글 음소와 한
+글 색인 코드의 매크로 상수이다. 다음 예는 한글 코드 '주'와 '한'을 
+분리했을 경우이다.
+
+∘  initial 초성, H1_..., 예) H1_J('ㅈ'), H1_H('ㅎ')
+∘  medial  중성, H2_..., 예) H2_U('ㅜ'), H2_A('ㅏ')
+∘  final   종성, H3_..., 예) H3_FC(FC), H3_N('ㄴ')
+
+위에서 FC는 채움 코드(fill code)를 의미한다.
+이 자료형은 한글 코드의 변환 과정이나 한글 라이브 내부에서 한
+글 글꼴 생성이나 한글 조합을 위한 한글 코드 분석(parsing)에 주로 
+쓰인다. 참고로 이 자료형은 일종의 코드 독립적(code independent)
+인 3바이트 한글 코드이다.
+
+   관련 상수
+한글 색인 코드(입력)
+
+ 관련 자료형
+codeidx_t
+hicolor..._t
+═════════════════════════════════════════════════
+
+         기능
+15BPP 또는 16BPP의 Hi-Color 기본 색상을 정의한다.
+
+         문법
+열거형 형틀(template)
+enum hicolor_t {
+    HIBLACK        = 0x0000,
+    HIBLUE         = 0x0015,
+    HIGREEN        = 0x02a0,
+    HICYAN         = 0x02b5,
+    HIRED          = 0x5400,
+    HIMAGENTA      = 0x5415,
+    HIBROWN        = 0x5540,
+    HILIGHTGRAY    = 0x56b5,
+    HIDARKGRAY     = 0x294a,
+    HILIGHTBLUE    = 0x295f,
+    HILIGHTGREEN   = 0x2bea,
+    HILIGHTCYAN    = 0x2bff,
+    HILIGHTRED     = 0x7d4a,
+    HILIGHTMAGENTA = 0x7d5f,
+    HIYELLOW       = 0x7fea,
+    HIWHITE        = 0x7fff,
+};
+
+enum hicolor16_t {
+    HIBLACK16        = 0x0000,
+    HIBLUE16         = 0x0015,
+    HIGREEN16        = 0x0540,
+    HICYAN16         = 0x0555,
+    HIRED16          = 0xa800,
+    HIMAGENTA16      = 0xa815,
+    HIBROWN16        = 0xaaa0,
+    HILIGHTGRAY16    = 0xad55,
+    HIDARKGRAY16     = 0x52aa,
+    HILIGHTBLUE16    = 0x52bf,
+    HILIGHTGREEN16   = 0x57ea,
+    HILIGHTCYAN16    = 0x57ff,
+    HILIGHTRED16     = 0xfaaa,
+    HILIGHTMAGENTA16 = 0xfabf,
+    HIYELLOW16       = 0xffea,
+    HIWHITE16        = 0xffff,
+};
+
+         헤더
+hancolor.h
+
+         해설
+Hi-Color 기본 색상은 15BPP(Bits Per Pixel, 32768색) 또는 
+16BPP(65536색)의 Hi-Color 모드에서 int형 색상값을 취하는 각종 
+함수에 16색의 기본 색상을 지정하는 데 쓰인다. 열거형 상수 HI...16
+은 16BPP Hi-Color용이고 나머지 상수들은 15BPP용이다. 각 상수들
+에 대응하는 색상은 다음 표와 같다.
+┌─────────────────────┬─────────────┬─────────────────┐ 
+│  기본 색상          │  색상명     │  색상 계열      │ 
+├─────────────────────┼─────────────┼─────────────────┤ 
+│  HIBLACK...         │  검은색     │  짙은색 계열    │ 
+│  HIBLUE...          │  남색       │  (dark color)   │ 
+│  HIGREEN...         │  녹색       │                 │ 
+│  HICYAN...          │  짙은하늘색 │                 │ 
+│  HIRED...           │  빨간색     │                 │ 
+│  HIMAGENTA...       │  자주색     │                 │ 
+│  HIBROWN...         │  갈색       │                 │ 
+│  HILIGHTGRAY...     │  엷은회색   │                 │ 
+├─────────────────────┼─────────────┼─────────────────┤ 
+│  HIDARKGRAY...      │  짙은회색   │  엷은색 계열    │ 
+│  HILIGHTBLUE...     │  파란색     │  (light color)  │ 
+│  HILIGHTGREEN...    │  연두색     │                 │ 
+│  HILIGHTCYAN...     │  하늘색     │                 │ 
+│  HILIGHTRED...      │  다홍색     │                 │ 
+│  HILIGHTMAGENTA...  │  연보라색   │                 │ 
+│  HIYELLOW...        │  노란색     │                 │ 
+│  HIWHITE...         │  흰색       │                 │ 
+└─────────────────────┴─────────────┴─────────────────┘ 
+
+   관련 함수
+hgetbkcolor, hgetcolor, hicolor..., hsetbkcolor, hsetcolor
+
+   관련 상수
+H..., T..., W...
+
+         주의
+이 열거형 상수들은 32768색 또는 65536색 모드 전용이며, 다른 그래
+픽 모드에서 사용하면 예기치 못한 색이 지정된다.
+rgbpalette_t
+═════════════════════════════════════════════════
+
+         기능
+RGB 팔레트형을 정의한다.
+
+         문법
+형 정의
+typedef byte rgbpalette_t[3];
+
+         헤더
+hancolor.h
+
+         해설
+각종 팔레트 설정·질의 함수에서 RGB 팔레트를 지정하기 위한 형을 
+정의한다.
+정의에 따라 rgbpalette_t형은 배열 요소가 3개인 byte형 배열이
+다. 각 배열 요소에 저장되는 내용은 8비트값을 가지는 적색, 녹색, 청
+색의 성분 색상(component color)으로서 구체적으로 다음 표와 같다.
+┌─────────────┬─────────────┬─────────┐ 
+│  배열 요소  │  성분 색상  │  범 위  │ 
+├─────────────┼─────────────┼─────────┤ 
+│  palette[0] │  적색       │  0～255 │ 
+│  palette[1] │  녹색       │  0～255 │ 
+│  palette[2] │  청색       │  0～255 │ 
+└─────────────┴─────────────┴─────────┘ 
+
+적색, 녹색, 청색의 각 8비트값이 0이면 0%를, 255이면 100%를 나타
+내며, 그 사이의 값들은 선형적이다.
+팔레트의 구조로 인해, 저장된 각 성분 색상의 8비트 중에서 상위 
+6비트(비트 2～비트 7)만이 유효하며, 나머지 비트들은 무시되거나 0
+으로 채워진다.
+
+   관련 함수
+hgetallrgbpalette, hgetrgbpalette, hsetallrgbpalette, 
+hsetrgbpalette
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+

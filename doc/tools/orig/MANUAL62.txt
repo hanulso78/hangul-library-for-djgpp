@@ -1,0 +1,522 @@
+﻿창출력 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 창출력 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+제2장 외부 변수
+
+
+_CW
+═════════════════════════════════════════════════
+
+         기능
+현재 출력창을 가리킨다.
+
+         문법
+외부 변수(구조체 포인터 변수)
+extern window_t *_CW;
+
+         헤더
+hanwcord.h, hancoord.h
+
+         해설
+현재 출력창 포인터 _CW는 임의의 출력창 정보를 가리키는 포인터로 
+정의되어 있다. h... 계열의 모든 입출력 함수는 _CW가 가리키는 출력
+창 정보를 참조하여 입출력을 수행한다. 따라서 _CW를 변경하면 출력
+창에 포함된 모든 정보, 즉 출력창 경계, 좌표계, 색상, 문자 속성, 글
+꼴 등 출력에 관계된 모든 속성이 한꺼번에 교체된다. 출력창에 포함
+된 정보들은 window_t형 설명을 참조한다.
+_CW의 내정값은 DEFWIN이다. 즉, 현재 출력창 포인터는 내정 출력
+창을 가리키도록 초기화된다.
+
+   관련 함수
+모든 한글 입출력 함수, hlastcurwindow, hsetcurwindow, 
+hsetwindow..., htempcurwindow
+
+   관련 변수
+_FW
+
+   관련 상수
+DEFWIN
+
+ 관련 자료형
+window_t
+_defwin
+═════════════════════════════════════════════════
+
+         기능
+내정 출력창을 정의한다.
+
+         문법
+외부 변수(구조체 변수)
+extern window_t _defwin;
+
+         헤더
+hanwcord.h, hancoord.h
+
+         해설
+기정의되어 있는 내정 출력창 _defwin을 정의한다. 이 내정 출력창은 
+한글 라이브가 초기화되었을 때 현재 출력창으로 내정된다. 즉, 현재 
+출력창 포인터 _CW는 &_defwin으로 초기화된다. 참고로 (&_defwin)은 
+DEFWIN이라는 매크로 상수로 기정의되어 있다.
+사용자가 현재 출력창을 변경하지 않으면, h... 계열 함수에 의한 
+모든 입출력은 내정 출력창 정보를 참조하여 수행된다. 그럼으로써 속
+성 독립적 출력창 개념이 h... 계열 입출력 함수와 호환성을 유지할 
+수 있도록 한다.
+
+   관련 상수
+DEFWIN
+
+ 관련 자료형
+window_t
+_FW
+═════════════════════════════════════════════════
+
+         기능
+전화면 출력창을 가리킨다.
+
+         문법
+외부 변수(구조체 포인터 변수)
+extern window_t *_FW;
+
+         헤더
+hanwcord.h, hancoord.h
+
+         해설
+전화면 출력창 포인터 _FW는, 매개 변수로 좌표를 취하는 h... 계열 
+함수에서 절대 좌표를 지정할 때 참조되는 전화면 출력창을 가리킨다.
+각종 출력 함수 중에서 매개 변수로 좌표를 취하는 것들이 있다. 
+hprintfxy나 hputsxy같은 것들을 예로 들 수 있다. 이런 함수들에 지
+정된 좌표가 절대 좌표라면, 그 함수들은 _CW가 가리키는 현재 출력창
+에서 오직 출력창 경계에 관련된 정보만 _FW가 가리키는 전화면 출력
+창을 참조한다. 다른 정보들은 현재 출력창을 여전히 참조한다. 그렇
+게 함으로써 현재 출력창의 경계만 전화면으로 일시 확장시키는 효과
+를 낸다. 단, 이런 작업은 x, y 좌표 독립적으로 행해진다.
+절대 좌표를 지정할 때 _FW에서 참조되는 정보는 다음과 같다.
+
+   x 좌표: _FW->left, _FW->top, _FW->width
+   y 좌표: _FW->right, _FW->bottom, _FW->height
+
+특별히 전화면 출력창의 자간 및 행간은 출력창 또는 출력창 경계를 
+텍스트 좌표로 정의할 때, 즉 창 좌표를 텍스트 좌표로 지정할 때에만 
+참조된다. 즉, _FW->charspace와 _FW->linespace는 hsetwindow, 
+hwindow, htempwindow 함수에 의해서만 참조된다. 다른 함수의 경우 
+텍스트 절대 좌표를 지정할 때 _CW->charspace와 _CW->linespace가 참
+조되는 것에 유의한다. _FW->charspace와 _FW->linespace의 내정값은 
+각각 8, 16이다.
+
+   관련 함수
+hsetwindow...
+
+   관련 변수
+_CW
+
+ 관련 자료형
+window_t
+
+         주의
+_FW가 가리키는 출력창 정보는 출력창 경계와 자간 및 행간에 관련된 
+것 이외의 모든 정보가 정의되어 있지 않다(0의 값을 가짐). 그러므로 
+_FW는 절대로 현재 출력창이 될 수 없다. 이 말은 곧 hsetcurwindow 
+함수의 매개 변수로 _FW를 절대 지정할 수 없다는 뜻이다.
+_hookputch
+═════════════════════════════════════════════════
+
+         기능
+문자 출력을 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookputch)(window_t *win, byte c, int apx,
+                          int apy);
+
+         헤더
+hanwout.h, hanout.h
+
+         해설
+모든 한글 출력 함수는 문자 하나가 출력될 때 함수 포인터 
+_hookputch가 NULL이 아니면 _hookputch가 가리키는 함수를 호출한다. 
+여기서 문자 하나는 문자 코드의 한 바이트 단위를 일컫는다. 그래서 
+한글과 같은 2바이트 문자가 출력되면 _hookputch는 두 번 연이어 호
+출된다. 예를 들어,
+
+    _hookputch = hookputch;
+
+위와 같이 _hookputch가 설정되었다면, 문자를 출력할 때 문자 코드 1
+바이트가 출력될 때마다 hookputch가 호출된다.
+매개 변수 win은 어느 출력창에 문자 코드 c가 출력되었는지를 지
+정한다. _hookputch는 모든 문자 출력시에 호출되므로 특정 출력창에
+서만 문자 출력을 가로채고 싶다면, 처리하고자 하는 출력창과 win을 
+비교하여 일치할 때에만 원하는 작업을 하도록 조치해야 한다.
+절대 그래픽 좌표 (apx, apy)는 문자 코드 c가 출력될 위치를 지
+정한다. 화면 버퍼를 구현하기 위해서는 apx2wx와 apy2wy 등의 좌표 
+변환 함수를 써서 출력창 win에 대한 상대 텍스트 좌표를 구해야 할 
+것이다.
+_hookputch를 쓰면 별도의 코드로 일일이 문자 출력을 추적할 필
+요가 없으므로, 통신 응용 프로그램 등에서 화면 버퍼 등을 간단하게 
+구현하기 위하여 주로 쓰인다.
+
+   관련 함수
+모든 한글 출력 함수, 출력창 기반의 좌표 변환 함수, hgetch(입력)
+
+   관련 변수
+_clearblank(출력), _hookhwaitkey(입력), _hookscroll, 
+_islinefeednewline(출력)
+
+ 관련 자료형
+window_t
+
+         주의
+한글 코드와 같이 2바이트로 구성된 문자의 경우 두 번에 걸쳐 
+hookputch가 호출된다. 그럴 경우 2바이트의 문자 코드가 1바이트씩 
+나뉘어져 건네 지므로 이 문자 코드를 그대로 화면에 출력하려면, 2바
+이트 문자 코드를 1바이트 단위로 처리 가능한 hputch 함수를 쓰던가, 
+아니면 2바이트가 모두 건네질 때까지 기다렸다가 그 문자 코드가 조
+합된 후에 여타 출력 함수를 써야 한다.
+_hookputch를 써서 화면 버퍼를 구현할 경우 일반적으로 화면 버
+퍼는 텍스트 좌표를 기본 개념으로 하기 때문에 _hookputch로 건네진 
+절대 그래픽 좌표를 상대 텍스트 좌표로 변환할 필요가 있다. 그래야
+만 화면 버퍼의 적절한 공간에 문자 코드를 저장할 수가 있다.
+절대 그래픽 좌표 (apx, apy)는 문자의 출력 위치가 아니라 문자 
+코드의 출력 위치를 의미한다. 따라서, 예컨대 한글 코드의 두번째 바
+이트의 경우, (apx, apy)는 두번째 바이트에 대응하는 위치를 지정하
+지 한글 문자의 위치(첫번째 바이트 위치)를 지정하는 것은 아니므로 
+혼동하지 않도록 한다.
+
+     사용 예
+    _hookputch = hookputch;
+
+예를 들어 위와 같이 _hookputch가 설정되어 있다면, 문자를 출력할 
+때 문자 코드 1바이트가 출력될 때마다 hookputch가 호출된다. 만약 
+어떤 화면 버퍼 scrbuf가 아래와 같이 정의되어 있을 때(외부 변수이
+어야 함),
+
+byte scrbuf[25 + 1][80 + 1];  ←  +1은 좌표와 첨자를 일치시키기 위한 것임
+
+모든 문자 출력 내용을 화면 버퍼에 저장하려면 hookputch를 다음과 
+같이 작성하면 된다. 아래에서는 내정 출력창의 문자 출력만을 가로채
+어 화면 버퍼 scrbuf에 저장하는 것으로 가정한다.
+
+void hookputch(window_t *win, byte c, int apx, int apy)
+{
+    if (win != DEFWIN) return;  ←  내정 출력창에서만 동작하도록
+
+    scrbuf[apy2wy(win, apy)][apx2wx(win, apx)] = c;
+}
+
+이와 같이 화면 버퍼를 구현할 경우에 보다 완벽하게 하려면 화면 스
+크롤도 가로채서 처리해 주어야 한다. 그 경우는 외부 변수 
+_hookscroll을 참조한다.
+_hookscroll
+═════════════════════════════════════════════════
+
+         기능
+출력창의 스크롤을 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookscroll)(wincoord_t *wc, window_t *win);
+
+         헤더
+hanwout.h, hanout.h
+
+         해설
+모든 문자 출력 함수들은 문자 출력 도중에 화면이 스크롤될 때 함수 
+포인터 _hookscroll이 NULL이 아니면 _hookscroll이 가리키는 함수를 
+호출한다. 예를 들어,
+
+    _hookscroll = hookscroll;
+
+위와 같이 _hookscroll이 설정되었다면, 문자를 출력할 때 화면이 스
+크롤될 때마다 hookscroll이 호출된다.
+이 함수는 자동 스크롤이 허용되어 있는 모든 출력창에 대해서 동
+작한다. 매개 변수 win은 그와 같이 자동 스크롤이 허용되어 있는 출
+력창 중에서 문자 출력 도중에 스크롤이 발생한 출력창을 가리킨다. 
+win은 조치를 취할 출력창인지의 여부를 판단하는 데 주로 참조된다.
+매개 변수 wc는 스크롤 영역을 지정한다. wc의 멤버인 left, top, 
+right, bottom, height, width는 각각 출력창의 해당 크기를 지정한다. 
+각 멤버에 대한 의미는 hget... 함수의 설명을 참조한다.
+좌표를 지정할 수 있는 문자 출력 함수(hprintfxy, hputsxy 등등)
+에서 만약 절대 좌표를 지정했다면 경우에 따라 전화면도 스크롤될 수 
+있다. 그와 같은 상황에서 전화면이 스크롤될 경우 wc는 전화면의 경
+계값을 가지는 출력창 경계 정보(wincoord_t형)를 가리킨다. 이 출력
+창 경계 정보는 출력 함수 내부적으로 마련되는 것이며 전화면 출력창 
+자체는 아니다.
+그렇지 않고 지정된 모든 좌표가 상대 좌표였거나 커서에 의존한 
+문자 출력(hprintf, hputs 등등)이었다면 wc는 현재 출력창(h... 계열 
+함수) 또는 지정된 출력창(w... 계열 함수)을 가리킨다. 이 때 wc는 
+win과 같은 출력창을 가리키게 된다.
+
+   관련 함수
+모든 한글 출력 함수, hallowautoscroll(출력), hgetch(입력), 
+wallowautoscroll(출력창 기반의 속성 설정 함수)
+
+   관련 변수
+_clearblank(출력), _hookhwaitkey(입력), _hookputch, 
+_islinefeednewline(출력)
+
+ 관련 자료형
+wincoord_t, window_t
+
+         주의
+_hookscroll이 가리키는 함수가 자동 스크롤이 금지되어 있는 출력창
+에서는 어떠한 경우에도 호출되지 않는다.
+
+     사용 예
+화면 버퍼를 구현할 때, 문자 출력을 가로채 주는 _hookputch만으로는 
+불완전하고 화면(출력창) 스크롤까지 처리해 주어야 하는데, 이를 위
+해서 _hookscroll을 사용한다.
+
+    _hookscroll = hookscroll;
+
+예를 들어 위와 같이 _hookscroll이 설정되어 있다면, 문자 출력을 출
+력할 때 문자 코드 1바이트가 출력될 때마다 hookscroll이 호출된다. 
+만약 어떤 화면 버퍼 scrbuf가 아래와 같이 정의되어 있다면(외부 변
+수이어야 함),
+
+byte scrbuf[25 + 1][80 + 1];  ←  +1은 좌표와 첨자를 일치시키기 위한 것임
+
+화면이 스크롤될 때 화면 버퍼도 같이 스크롤시키기 위해서는 
+hookscroll을 다음과 같이 작성한다. 아래에서는 내정 출력창의 스크
+롤만을 가로채어 화면 버퍼 scrbuf를 스크롤시키는 것으로 가정한다.
+
+void hookscroll(wincoord_t *wc, window_t *win)
+{
+    if (wc != (wincoord_t *)win) return; ←  상대 좌표에서만 동작
+    if (win != DEFWIN) return;           ←  내정 출력창에서만 동작
+
+    memcpy(scrbuf[0], scrbuf[1],
+           sizeof(scrbuf) - sizeof(scrbuf[0]));
+    memset(scrbuf[wgetmaxy(win)], ' ', sizeof(scrbuf[0]));
+}
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제3장 상수
+
+
+DEFWIN
+═════════════════════════════════════════════════
+
+         기능
+내정 출력창을 가리킨다.
+
+         문법
+매크로 상수
+#define DEFWIN (&_defwin)
+
+         헤더
+hanwcord.h, hancoord.h
+
+         해설
+내정 출력창 포인터 DEFWIN은 한글 라이브가 초기화되었을 때 현재 출
+력창으로 내정되는 내정 출력창 _defwin을 가리키는 매크로 상수이다. 
+hsetcurwindow 함수 등으로 현재 출력창을 변경하지 않는 한, DEFWIN
+이 가리키는 내정 출력창을 대상으로 모든 h... 계열 함수가 동작하게 
+된다.
+주로 hsetwindow... 함수에서 속성을 물려받을 출력창을 지정할 
+때나 hsetcurwindow을 써서 내정 출력창으로 되돌아갈 때 쓰인다.
+
+   관련 함수
+changehan(초기화), hlastcurwindow, hsetcurwindow, hsetwindow..., 
+htempcurwindow
+
+   관련 변수
+_CW, _defwin
+
+ 관련 자료형
+window_t
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+
+
+제4장 자료형
+
+
+wincoord_t
+═════════════════════════════════════════════════
+
+         기능
+출력창의 경계 정보를 가지는 구조체의 자료형을 정의한다.
+
+         문법
+형 정의
+typedef struct {
+    int left, top, right, bottom;
+    int width, height;
+} wincoord_t;
+
+         헤더
+hantypes.h
+
+         해설
+출력창(output window)의 경계 정보를 가지는 구조체의 자료형을 정
+의한다. 각 구조체 멤버의 의미는 다음과 같다.
+
+∘  left   출력창 경계 좌상단의 절대 그래픽 x 좌표
+∘  top    출력창 경계 좌상단의 절대 그래픽 y 좌표
+∘  right  출력창 경계 우하단의 절대 그래픽 x 좌표
+∘  bottom 출력창 경계 우하단의 절대 그래픽 y 좌표
+∘  width  출력창의 점 단위 폭
+∘  height 출력창의 점 단위 높이
+
+이 자료형은 window_t형 구조체에서 출력창 경계 정보만을 추출하고자 
+할 때에도 쓰인다.
+
+   관련 변수
+_hookscroll
+
+ 관련 자료형
+window_t
+
+     사용 예
+다음은 현재 출력창에서 출력창의 경계 정보를 추출해 내는 예이다.
+
+    wincoord_t wincoord;
+
+    wincoord = *(wincoord_t *)_CW;
+    hprintf("폭: %d, 높이: %d\n", wincoord.width,
+            wincoord.height);
+window_t
+═════════════════════════════════════════════════
+
+         기능
+속성 독립적 출력창을 정의한다.
+
+         문법
+형 정의
+typedef struct {
+
+    /* Coordinates */
+
+    int left, top, right, bottom;
+    int width, height;
+    int charspace, linespace;
+
+    /* Cursor */
+
+    int apx, apy;
+
+    /* Colors */
+
+    int forecolor, backcolor;
+
+    /* Virtual Coordinates */
+
+    shortbool vcoord;
+    shortbool reserved1;
+
+    /* Attributes */
+
+    shortbool isnormattr;
+    shortbool lastattr;
+    attrfuncp_t hanattr;
+    attrfuncp_t engattr;
+
+    /* Enlarge */
+
+    int xmag, ymag;
+
+    /* Fonts */
+
+    hanfont_t HAN;  /* Hangul font            */
+    engfont_t ENG;  /* English font           */
+    auxfont_t AUX;  /* English auxiliary font */
+    hgrfont_t HGR;  /* Hangul graphics font   */
+    egrfont_t EGR;  /* English graphics font  */
+    kssfont_t KSS;  /* KS special font        */
+    usrfont_t USR;  /* User font              */
+    hjafont_t HJA;  /* Hanja font             */
+    void *reserved2;
+
+    /* Pointers to functions which make font images */
+
+    int (*hputchapxy)(codeidx_t *codeidx, int apx, int apy);
+    int (*eputchapxy)(byte c, int apx, int apy);
+
+    /* Pointers to low level output functions */
+
+    void (far **hputfont)(int px, int py, void far *font,
+                          int forecolor, int backcolor,
+                          int xmag, int ymag);
+    void (far **eputfont)(int px, int py, void far *font,
+                          int forecolor, int backcolor,
+                          int xmag, int ymag);
+
+    /* Pointer to autoscroll function */
+
+    void (*autoscroll)(void);
+
+    /* Other options */
+
+    int tabsize;
+    int textjustify;
+
+    /* Internal use */
+
+    byte hputchbuf;
+
+} window_t;
+
+         헤더
+hantypes.h, hanwout.h, hanwcord.h, hancoord.h
+
+         해설
+문자 출력에 관련된 모든 정보를 한 곳에 모아 놓은 출력창 정보를 정
+의한다. 문자 출력에 관련된 모든 정보를 문자 출력 속성이라고 했을 
+때 출력창 정보는 문자 출력 속성의 집합이라고 할 수 있다.
+출력창 정보는 hsetwindow... 함수에 의해 각종 문자 출력 속성들
+이 설정되며, 설정된 출력창 정보는 hsetcurwindow 함수에 의해 현재 
+출력창으로 전환되거나 아니면 w... 계열 함수에 의해 참조된다.
+출력창 정보는 다음과 같이 정의한다.
+
+window_t 출력창정보1, 출력창정보2, ......;
+
+예) window_t win_input, win_output, win_status;
+
+출력창 정보가 포함하고 있는 각종 정보들은 다음 표와 같다.
+┌───────────────┬─────────────────────────────────────────────────────┐ 
+│  분 류        │  정 보                                              │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  좌표         │  출력창 경계의 좌상단 및 우하단의 절대 그래픽 좌표  │ 
+│               │  출력창의 점 단위 폭과 높이                         │ 
+│               │  점 단위의 자간 및 행간                             │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  커서         │  현재 커서 위치의 절대 그래픽 좌표                  │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  색상         │  전경색 및 배경색                                   │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  가상 좌표    │  가상 좌표 설정 여부                                │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  문자 속성    │  각종 문자 속성 설정 여부                           │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  문자 확대    │  문자 확대 배율                                     │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  문자 글꼴    │  한글, 영문, 영문 보조                              │ 
+│               │  한글 그래픽, 영문 그래픽, KS 특수 문자 글꼴 등     │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  저수준 함수  │  저수준 한글·영문 단일 문자 출력 함수와             │ 
+│               │  저수준 한글·영문 글꼴 출력 함수                    │ 
+├───────────────┼─────────────────────────────────────────────────────┤ 
+│  기타         │  자동 스크롤 여부                                   │ 
+│               │  탭 크기                                            │ 
+│               │  행 정렬 방식                                       │ 
+│               │  hputch 함수의 내부 버퍼                            │ 
+└───────────────┴─────────────────────────────────────────────────────┘ 
+
+   관련 함수
+모든 창출력 함수, hlastcurwindow, hsetcurwindow, hsetwindow..., 
+htempcurwindow 
+
+   관련 변수
+_CW, _defwin, _FW
+
+   관련 상수
+DEFWIN
+
+ 관련 자료형
+wincoord_t

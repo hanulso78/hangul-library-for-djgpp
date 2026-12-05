@@ -1,0 +1,10 @@
+src/obj/
+src/lib/
+demo/bin/
+/HLPRO30/*
+!/HLPRO30/HLIB/
+/HLPRO30/HLIB/*
+!/HLPRO30/HLIB/FONTS/
+__pycache__/
+*.pyc
+.claude/

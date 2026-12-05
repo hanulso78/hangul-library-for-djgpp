@@ -1,0 +1,576 @@
+﻿출력 라이브러리 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 출력 라이브러리
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+제2장 외부 변수
+
+
+_allowmodesetting
+═════════════════════════════════════════════════
+
+         기능
+초기화 시 그래픽 모드 설정 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _allowmodesetting;
+
+         헤더
+hanmode.h, haninit.h
+
+         해설
+한글 라이브를 초기화하고 종료시킬 때 그래픽 모드를 설정(전환)할 
+것인가의 여부를 지정한다. 그 값이 true이면 한글 라이브를 초기화하
+고 종료시킬 때 그래픽 모드를 설정하지만, false이면 한글 라이브를 
+초기화하고 종료시킬 때 그래픽 모드를 설정하지 않는다. false일 때 
+한글 라이브는 다른 어떠한 방법으로 그래픽 모드가 설정된다고 가정
+한다.
+내정값은 true이다. 즉, 초기화 또는 종료할 때 그래픽 모드를 설
+정하도록 한다.
+
+   관련 함수
+changehan(초기화), hrestorecrtmode, hsetgraphmode, 
+inithan(초기화), inithanlib
+
+         주의
+그래픽 모드를 초기화하기 직전 또는 종료하기 직전에 이 변수에 설정
+된 값만이 유효하다.
+
+     사용 예
+    _allowmodesetting = false;
+    inithanlib(STDMODE, HANDETECT, DEFHANFONT, DEFENGFONT);
+
+한글 라이브를 초기화할 때 그래픽 모드를 inithanlib 함수가 설정하
+지 않도록(못하도록) 한다. 그럼으로써 다른 그래픽 라이브러리와 한
+글 라이브가 공존할 수 있도록 한다.
+또한 어떤 모(mother) 프로그램이 그래픽 화면을 공유하는 자
+(child) 프로그램(외부 실행 파일)을 spawn... 함수 등으로 호출하려
+면, 자 프로그램은 그래픽 화면을 공유하기 위해서 그래픽 모드를 설
+정해서는 안 된다. 그래픽 모드를 설정하면 그래픽 화면이 소거되기 
+때문이다.
+그럴 경우 자 프로그램은 _allowmodesetting이 false로 지정된 상
+태에서 한글 라이브를 초기화해야 하며 종료할 때에도 그 값이 유지되
+어야 한다. 모 프로그램은 자 프로그램을 직접 spawn... 함수로 호출
+해야 한다. 이 때 물론 hrestorecrtmode 함수 등을 써서 텍스트 모드
+로 전환해서는 안 되지만 마우스는 아래와 같이 수동으로 종료시켜 주
+어야 한다.
+
+    meq_close();
+    spawn...(......);  ←  자 프로그램을 호출
+    meq_init(MOU_ARROW);
+_blockheight
+═════════════════════════════════════════════════
+
+         기능
+부분 역상 속성에서 반전될 부분의 높이를 지정한다.
+
+         문법
+외부 변수(int형 변수)
+extern int _blockheight;
+
+         헤더
+hanout.h
+
+         해설
+hsetblock 함수로 설정되는 부분 역상 속성은 점 단위로 글꼴의 맨 아
+래 줄부터 정해진 줄까지만 역상이 되는데, 그 맨 아래 줄부터 정해진 
+줄까지의 높이가 _blockheight에 의해 지정된다.
+_blockheight의 내정값은 8이다. 따라서 내정적으로 문자의 절반 
+아래쪽만 역상으로 된다. 만약 _blockheight의 값이 16이면 역상 속성
+과 동일한 결과를 나타낸다. 그리고 이 외부 변수는 전역적이므로 모
+든 한글 출력 함수에 영향을 미친다.
+
+   관련 함수
+hset..., hsetbufcursor(입력)
+
+   관련 상수
+...CURSOR(입력)
+
+     사용 예
+    _blockheight = 2;
+    hsetbufcursor(BLOCKCURSOR, BLOCKCURSOR, HWHITE);
+
+부분 역상 속성에서 반전되는 부분의 높이를 2로 지정한다. 그런 다음
+에 hsetbufcursor 함수를 사용하여 이 속성을 커서 속성에 지정한다. 
+그러면 커서의 모양이 굵은 밑줄(두 줄 두께의 부분 역상) 속성으로 
+설정된다. 텍스트 모드에서의 커서(하드웨어 커서)의 내정 속성이 바
+로 이 속성임을 참고한다.
+_checknumpicture
+═════════════════════════════════════════════════
+
+         기능
+규정 양식과 입력 버퍼 크기의 검사 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _checknumpicture;
+
+         헤더
+hanout.h, hanin.h
+
+         해설
+이 변수의 값이 true이면 hputnumdata, hgetnumdata, hstrnumtopic, 
+hchecknumpicture 함수에 지정된 규정 양식(picture)과 입력 버퍼 크
+기(hputnumdata 제외)가 규칙에 적법한지의 여부를 검사하도록 한다. 
+이 값이 false이면 그러한 검사를 행하지 않도록 한다. 내정값은 true
+이며, 위에 언급된 함수들에 동일한 영향을 미친다.
+규정 양식은 보통 고정적이므로 규정 양식 자체가 틀릴 일은 없을 
+것이다. 따라서 이 외부 변수는 주로 입력 버퍼 크기의 검사 여부를 
+지정하는 데 쓰이는 것이 일반적이다.
+
+   관련 함수
+hchecknumpicture, hgetnumdata(입력), hputnumdata, 
+hstrnumtopic(입력)
+
+   관련 변수
+_filltailblankzero
+
+         주의
+_checknumpicture가 false일 때, 만에 하나 규정 양식이 그 규칙에 적
+법하지 않거나 입력 버퍼가 필요한 크기보다 작거나 할 경우에는 예기
+치 않은 결과를 야기할 수 있다.
+_clearblank
+═════════════════════════════════════════════════
+
+         기능
+BS 코드에 의한 이전 문자 삭제 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _clearblank;
+
+         헤더
+hanout.h
+
+         해설
+제어 코드 중에서 백스페이스 '\b'(ASCII로 BS, 0x08)가 출력될 때, 
+바로 앞의 문자를 삭제할 것인지 아니면 커서만 한 문자만큼 앞으로 
+이동시킬지의 여부를 지정한다. 그 값이 true이면 커서 바로 앞의 한 
+문자를 삭제하고 커서를 한 문자만큼 앞으로 이동시키며, false이면 
+삭제하지 않고 커서만 이동시킨다. 여기서 한 문자의 삭제는 삭제될 
+문자 위치에 공백 문자(blank) ' '를 출력하는 것을 의미한다.
+일반적인 경우 BS 코드는 이전 문자를 삭제하는 편집 기능을 가
+지므로, BS 코드가 출력되면 바로 앞의 문자를 공백 문자로 삭제하는 
+것이 원칙이다. 그러나 통신 응용 프로그램 등에서 특별한 단말기 제
+어 코드를 구현하고자 할 때 BS 코드가 바로 앞의 문자를 삭제하면 
+안 되고 커서만 이동시켜야 하는 경우가 있다. 그럴 때에는 
+_clearblank를 false로 설정해야 한다.
+내정값은 true이다. 그리고 이 외부 변수는 전역적이므로 모든 한
+글 출력 함수에 영향을 미친다.
+
+   관련 함수
+모든 한글 출력 함수, hgetch(입력)
+
+   관련 변수
+_hookhwaitkey(입력), _hookputch(창출력), _hookscroll(창출력), 
+_islinefeednewline
+
+     사용 예
+   _clearblank = false;
+
+VT100 단말기 제어 코드를 구현하기 위해 BS 코드가 문자를 삭제하
+지 않고 커서만 이동시키도록 한다. 참고로, VT100같은 경우 이전 문
+자를 삭제할 때에는 BS, ' ', BS를 연속해서 출력하는 방법을 쓴다.
+_clearblankline
+═════════════════════════════════════════════════
+
+         기능
+출력창이 스크롤되어 비는 공간의 소거 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _clearblanklink;
+
+         헤더
+hanout.h
+
+         해설
+출력창이 상방향 또는 하방향으로 스크롤되면 하단 또는 상단에 빈 공
+간이 생기는데, 이 공간의 소거 여부를 지정한다. 그 값이 true이면 
+빈 공간을 소거하고 false이면 소거하지 않는다.
+내정값은 true이다. 그리고 이 외부 변수는 전역적이므로 모든 한
+글 출력 함수에 영향을 미친다.
+
+   관련 함수
+hbackscroll..., hscroll
+
+     사용 예
+다음은 <x1, y1>-<x2, y2>로 주어진 직사각형 영역을 회전시켜 주는 함
+수의 예이다.
+
+void hrotate(int x1, int y1, int x2, int y2)
+{
+    _clearblankline = false;
+    hgettext(x1, y1, x2, y1, buffer);
+    hscrollxy(x1, y1, x2, y2, 1);
+    hputtext(x1, y2, x2, y2, buffer);
+    _clearblankline = true;
+}
+
+위와 같이 직사각형 영역을 회전(rotate)시키고자 할 경우에는, 그 빈 
+공간의 반대쪽에서 밀려난 부분이 빈 공간으로 옮겨지므로, 빈 공간을 
+소거하지 않도록 하는 것이 처리 속도상 유리하다.
+_filltailblankzero
+═════════════════════════════════════════════════
+
+         기능
+수치 문자열에서 소수점 이후의 공백을 '0'으로 채울 것인지의 여부를 
+결정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _filltailblankzero;
+
+         헤더
+hanout.h, hanin.h
+
+         해설
+hputnumdata, hgetnumdata나 hstrnumtopic 함수 등에서 수치 문자열을 
+출력, 입력 또는 변환할 때, 처리할 수치 문자열에서 소수점 '.' 이후
+의 공백들을 '0'으로 채울 것인지의 여부를 결정한다. 이 값이 true이
+면 '0'으로 채우고 false이면 공백인 채로 놓아둔다. 물론 수치 문자
+열에 소수부가 없이 정수부만 있으면 아무런 영향도 미치지 않는다.
+내정값은 true이다. 즉, 소수부의 공백을 '0'으로 채우게 한다.
+
+   관련 함수
+hgetnumdata(입력), hputnumdata, hstrnumtopic(입력)
+
+   관련 변수
+_checknumpicture
+
+     사용 예
+hputnumdata나 hgetnumdata 함수 설명의 사용 예를 참고한다.
+_hanmode
+═════════════════════════════════════════════════
+
+         기능
+설정된 그래픽 모드값을 가진다.
+
+         문법
+외부 변수(int형 변수)
+extern const int _hanmode;
+
+         헤더
+hanmode.h, haninit.h
+
+         해설
+한글 라이브의 각종 초기화 함수에 의해 설정된 그래픽 모드값을 가진
+다. 그래픽 모드가 HANDETECT로 지정되어 자동 검출되었을 때 실제로 
+어느 그래픽 모드가 설정되었는지 알아내고자 할 때 쓰인다.
+이 변수는 읽기 전용이며 사용자가 수정할 수 없다.
+
+   관련 함수
+changehan(초기화), inithan(초기화), inithanlib
+
+   관련 변수
+_isgraphmode, _stdmode
+
+     사용 예
+#include "hanlib.h"
+
+    inithanlib(STDMODE, HANDETECT, DEFHANFONT, DEFENGFONT);
+    if (hgraphresult() < NOERROR) ......
+
+    hprintf("Selected graphics mode is %s\r\n",
+            (_hanmode == HANVGA) ? "VGA640x480" :
+            "HGC640x400");
+_hooknocode
+═════════════════════════════════════════════════
+
+         기능
+한글 출력 함수가 인식하지 못하는 2바이트 문자 코드가 출력될 때를 
+가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern int (*_hooknocode)(byte code1, byte code2,
+                          void *fontbuf, int width,
+                          int height);
+
+         헤더
+hancode.h
+
+         해설
+각종 한글 출력 함수들의 문자 코드 해석 루틴이 인식하지 못하는 2바
+이트 문자 코드를 출력시키려 하면, 문자 코드 해석 루틴은 함수 포인
+터 _hooknocode가 NULL이 아니면 그 포인터가 가리키는 함수를 호출한
+다. 예를 들어,
+
+    _hooknocode = hooknocode;
+
+위와 같이 _hooknocode가 설정되었다면, 인식할 수 없는 2바이트 문자 
+코드를 출력시키려 할 때마다 hooknocode가 호출된다.
+매개 변수 code1과 code2는 인식할 수 없는 문자 코드의 첫번째 
+바이트와 두번째 바이트이다. fontbuf는 글꼴 버퍼를 가리키는 포인터
+이며, 그 글꼴 버퍼가 수용할 수 있는 문자 글꼴의 점 단위 크기는 
+width와 height이다. 예를 들어 16× 16 크기의 문자 글꼴이라면 
+width와 height는 둘 다 16의 값을 가지게 된다. 글꼴 버퍼는 줄 단위
+로 바이트 정렬되므로 그 바이트 크기는 다음과 같이 계산된다. 이 때 
+계산은 모두 정수 연산이다.
+
+    (width + 7) / 8 * height;
+
+_hooknocode는 사용자 정의 코드 및 글꼴을 추가하고자 할 때 쓰인다. 
+만약 가로챈 문자 코드를 사용자가 인식할 수 있다면, 글꼴 버퍼에 적
+절하게 글꼴을 저장한 다음에 NOERROR를 반환하면 된다. 그렇지 않고 
+사용자가 인식할 수 없는 문자 코드라면 ERROR를 반환한다. 그러면 문
+자 코드 해석 루틴은 아무 일도 하지 않는다.
+다른 예로서 통신 응용 프로그램 등에서 잡음으로 인해 인식할 수 
+없는 문자 코드가 수신되었을 때, 그 문자 코드를 특별한 글꼴로 대치
+하는 데 쓸 수도 있다.
+
+         반환
+사용자가 가로챈 문자 코드를 인식하고 글꼴 버퍼에 해당 글꼴을 저장
+했으면 NOERROR를 반환하여 그 글꼴을 화면에 출력하도록 한다. 인식
+할 수 없는 문자 코드라면 ERROR를 반환하여 아무 일도 하지 않도록 
+한다.
+
+   관련 함수
+모든 문자 출력 함수
+_hookxfmt
+═════════════════════════════════════════════════
+
+         기능
+hprintxf... 함수가 인식 못하는 확장 서식이 처리될 때를 가로챈다.
+
+         문법
+외부 변수(함수 포인터 변수)
+extern void (*_hookxfmt)(bool enable, int num, char xfmt);
+
+         헤더
+hanout.h
+
+         해설
+hprintxf... 함수는 자신이 인식하지 못하는 확장 서식(extended 
+format), 즉 미인식 확장 서식을 처리할 차례가 되면, 함수 포인터 
+_hookxfmt가 NULL이 아니면 그 포인터가 가리키는 함수를 호출한다. 
+이 기능에 의해 hprintxf...가 제공하지 않는 새로운 확장 서식을 추
+가할 수 있다.
+
+$[+|-][n]spec
+
+확장 서식의 문법이 위와 같다고 하면, _hookxfmt이 가리키는 함수가 
+호출되었을 때 각 매개 변수들이 가지는 값은 다음과 같다.
+
+∘  enable +/-값, +이면 true, -이면 false(생략 시 true).
+∘  num    n값, 0～32767(생략 시 -1).
+∘  xfmt   미인식 서식 지정 문자 spec(영문자, 대소문자 구별 있음)
+
+   관련 함수
+hprintxf...
+
+     사용 예
+다음은 미인식 서식을 가로채는 함수의 예이다.
+
+void hookxfmt(bool enable, int num, char xfmt)
+{
+    if (xfmt == 'D') delay(num);
+    else if (xfmt == 'S') {
+        if (enable) sound(num);
+        else nosound();
+    }
+}
+
+이 함수에서 $S와 $D 서식을 정의하는데 그 용법은 다음과 같다.
+
+$[[+]n|-]S +이면 nHz의 주파수의 음을 스피커에 발생시킨다.
+             -이면 음을 끈다.
+$nD          n밀리초(millisec) 동안 지연(delay)시킨다.
+             즉, 그 동안 음의 발생을 지속시킨다.
+
+이 가로채기 함수는 다음과 같이 설치한다. 이후부터 hprintxf... 함
+수에서 $S와 $D 서식을 사용할 수 있다.
+
+    _hookxfmt = hookxfmt;
+
+다음은 사용자 정의 서식을 사용한 예이다. 500Hz의 음을 500밀리초, 
+즉 0.5초 동안 발생시킨다.
+
+코드
+    hprintxf("$500S$500D$-S");
+출력
+'삑~~'
+_isgraphmode
+═════════════════════════════════════════════════
+
+         기능
+그래픽 모드인지의 여부를 가진다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _isgraphmode;
+
+         헤더
+hanmode.h, haninit.h
+
+         해설
+현재의 비디오 모드가 그래픽 모드이면 true를, 텍스트 모드이면 
+false를 가진다.
+이 변수의 값은 hsetgraphmode 함수에 의해 true로 설정되며 
+hrestorecrtmode 함수에 의해 false로 설정된다. 따라서 내부적으로 
+이 함수들을 호출하는 모든 함수(예컨대 inithanlib, closehan 등등)
+에 의해 설정값이 변한다.
+이 변수는 읽기 전용이다.
+
+   관련 함수
+changehan(초기화), closehan(초기화), hrestorecrtmode, 
+hsetgraphmode, inithan(초기화), inithanlib
+
+   관련 변수
+_hanmode, _stdmode
+
+         주의
+설명에서 그래픽 모드는 한글 라이브에 의해 초기화되는 그래픽 모드
+를 의미한다. 텍스트 모드는 그렇게 초기화되기 직전의 비디오 모드를 
+의미한다. 그렇기 때문에 _isgraphmode가 false이더라도 경우에 따라 
+텍스트 모드가 아닐 수 있으므로 유의한다.
+_islinefeednewline
+═════════════════════════════════════════════════
+
+         기능
+'\n'이 개행 문자로 기능할 것인지의 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _islinefeednewline;
+
+         헤더
+hanout.h
+
+         해설
+제어 코드 중에서 '\n'(ASCII로 LF, 0x0a)이 출력될 때 CR/LF 조합
+으로 기능할 것이지 아니면 그냥 원래 의미대로 LF로 기능할 것이지
+를 결정한다. 그 값이 true이면 '\n'이 CR/LF 조합이 되고 false이면 
+LF가 된다. CR/LF 조합은 개행(newline)이 되도록 다음 행의 첫번째 
+열로 커서를 이동시키고 LF는 다음 행의 같은 열 위치로 커서를 이동
+시킨다.
+내정값은 true이다. 즉, '\n'이 CR/LF 조합에 의해 개행 문자로 
+기능하도록 한다. 그리고 이 외부 변수는 전역적이므로 모든 한글 출
+력 함수에 영향을 미친다.
+
+   관련 함수
+모든 한글 출력 함수, hgetch(입력)
+
+   관련 변수
+_clearblank, _hookhwaitkey(입력), _hookputch(창출력), 
+_hookscroll(창출력)
+
+         주의
+호환성 면에서 볼 때, 예를 들어 hprintf를 텍스트 모드용의 printf와 
+같이 동작시키려면 _islinefeednewline이 true이어야 하고, cprintf와 
+같이 동작시키려면 false이어야 한다.
+
+     사용 예
+    _islinefeednewline = false;
+
+통신 응용 프로그램의 경우 '\n'은 오직 LF의 기능만 수행해야 하므
+로 위와 같이 _islinefeednewline이 false로 설정되어야 한다.
+_isstdmode
+═════════════════════════════════════════════════
+
+         기능
+표준 방식인지의 여부를 가진다.
+
+         문법
+외부 변수(bool형 변수)
+extern const bool _isstdmode;
+
+         헤더
+hanmode.h, haninit.h
+
+         해설
+현재의 초기화 방식이 표준 방식 중의 하나이면 true를, BGI 방식 중
+의 하나이면 false를 가진다.
+이 변수는 읽기 전용이며 사용자가 수정할 수 없다.
+
+   관련 함수
+changehan(초기화), inithan(초기화), inithanlib
+
+   관련 변수
+_hanmode, _isgraphmode
+
+ 관련 자료형
+initmode_t
+_noctrlcode
+═════════════════════════════════════════════════
+
+         기능
+문자 출력 시 제어 코드의 인식 여부를 지정한다.
+
+         문법
+외부 변수(bool형 변수)
+extern bool _noctrlcode;
+
+         헤더
+hanout.h
+
+         해설
+문자를 출력할 때 제어 코드의 인식 여부를 지정한다. 이 값이 false
+이면 문자 출력 함수들은 제어 코드 중에서 '\n', '\r', '\t', '\b' 등
+을 인식한다(ASCII로 각각 LF, CR, HT, BS). 그 밖의 모든 제어 코
+드는 무시한다. 반면에 이 값이 true이면 모든 제어 코드를 무시하고 
+그 대신 제어 코드에 해당하는 1바이트 크기의 영문 그래픽 문자가 표
+시된다. ASCII 코드값으로 0x00～0x1f와 0x7f의 영역에 할당되어 있
+는 그래픽 문자를 표시하려면 이 값을 true로 설정해야 한다.
+내정값은 false이다. 그리고 이 외부 변수는 전역적이므로 모든 
+한글 출력 함수에 영향을 미친다.
+
+   관련 함수
+eputch, eputs...
+
+         주의
+이 외부 변수의 값이 true이면 모든 출력 함수에서 제어 코드를 일체 
+사용할 수가 없다. 따라서 영문 그래픽 문자를 출력하고자 할 때, 
+_noctrlcode는 그 출력 전후에 일시적으로만 true로 설정되어야 하며, 
+그 외의 경우에는 false이어야 한다.
+코드값으로 0x80～0xff의 그래픽 문자들은 한글 코드와 겹치므로 
+h... 계열의 함수로는 출력할 수 없고, 그 대신 e... 계열의 함수들을 
+써야 한다. e... 계열의 함수로는 eputs, eputsxy, eputspxy, eputch 
+등이 있다.
+
+     사용 예
+    _noctrlcode = true;
+    hputs("□");
+    _noctrlcode = false;
+
+1바이트 크기의 영문 그래픽 문자 '□'(0x09)를 출력한다. 출력 후에 
+_noctrlcode를 다시 false로 되돌린 것에 유의한다.
+_page
+═════════════════════════════════════════════════
+
+         기능
+그래픽 페이지를 지정한다.
+
+         문법
+외부 변수(int형 변수)
+extern int _page;
+
+         헤더
+hanmode.h, haninit.h
+
+         해설
+그래픽 모드를 초기화할 때 어느 그래픽 페이지를 사용할지를 지정한
+다. 그래픽 페이지는 HANHGC와 HANEGA 모드에서만 지정할 수 있으면 0 
+또는 1의 값이 의미를 가진다.
+_page의 내정값은 0이다.
+
+   관련 함수
+changehan(초기화), hrestorecrtmode, hsetgraphmode, 
+inithan(초기화), inithanlib
+
+         주의
+그래픽 모드를 초기화하기 이전에 설정된 값만이 유효하다.
+
+     사용 예
+    _page = 1;
+    inithanlib(STDMODE, HANHGC, DEFHANFONT, DEFENGFONT);
+
+HANHGC 모드에서 한글 라이브가 동작하도록 하는데, 이 때 페이지 1을 
+쓰도록 한다. HGC에서 페이지 1은 절대 번지로 0xb8000～0xbffff에 
+위치하는 메모리 영역이다. HANEGA에서도 페이지 1의 사용이 가능하
+다. 그 외의 다른 모드에서는 페이지 지정이 무시된다.
+
+┌─────────────────────┐ 
+│  원래 빈 쪽입니다.  │ 
+└─────────────────────┘ 
+

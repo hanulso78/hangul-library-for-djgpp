@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글꼴 라이브러리 - 한라프로 3.0 DJGPP 판</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top">
+<a class="home" href="index.html">한라프로 3.0 <small>DJGPP 판</small></a>
+<div class="search"><input id="q" type="search" placeholder="함수, 변수, 상수, 낱말 찾기 (/ 누르기)" autocomplete="off"><div id="results"></div></div>
+</header>
+<div class="wrap">
+<nav class="side"><ul><li class="top"><a href="index.html">차례</a></li>
+<li class="guide"><a href="readme.html">먼저 읽어 보기</a></li>
+<li class="guide"><a href="install.html">설치와 컴파일</a></li>
+<li class="guide"><a href="examples.html">예제 컴파일 방법</a></li>
+<li class="guide"><a href="source.html">소스 컴파일과 라이브러리화</a></li>
+<li class="guide"><a href="port.html">DJGPP 판에서 달라진 점</a></li>
+<li class="part"><a href="out.html">출력 라이브러리</a></li>
+<li class="part"><a href="in.html">입력 라이브러리</a></li>
+<li class="part"><a href="font.html" class="cur">글꼴 라이브러리</a></li>
+<li class="part"><a href="mouse.html">마우스 라이브러리</a></li>
+<li class="part"><a href="win.html">창출력 라이브러리</a></li>
+<li class="part"><a href="dev.html">초기화·링크 라이브러리</a></li>
+<li class="top"><a href="names.html">찾아보기</a></li></ul></nav>
+<main>
+<h1>글꼴 라이브러리 <small>Font Library</small></h1>
+<div class="toc"><ul>
+<li><a href="#ch제1장">제1장 함수</a><ul class="names">
+<li><a href="#change_font">change...font</a></li>
+<li><a href="#get_font">get...font</a></li>
+<li><a href="#load_font">load...font...</a></li>
+<li><a href="#loadhanjafont">loadhanjafont...</a></li>
+<li><a href="#release_font">release...font</a></li>
+<li><a href="#releasehanjafont">releasehanjafont</a></li>
+<li><a href="#register_font">register...font</a></li>
+<li><a href="#restore_font">restore...font</a></li>
+<li><a href="#store_font">store...font</a></li>
+</ul></li>
+<li><a href="#ch제2장">제2장 외부 변수</a><ul class="names">
+<li><a href="#checkfontsize">_checkfontsize</a></li>
+<li><a href="#fontindex">_fontindex...</a></li>
+<li><a href="#max_font">_max...font</a></li>
+<li><a href="#maxstore_font">_maxstore...font</a></li>
+</ul></li>
+<li><a href="#ch제3장">제3장 상수</a><ul class="names">
+<li><a href="#DEF_FONT">DEF...FONT</a></li>
+<li><a href="#FNT">FNT...</a></li>
+<li><a href="#FSG">FSG...</a></li>
+<li><a href="#HINFO">HINFO...</a></li>
+</ul></li>
+<li><a href="#ch제4장">제4장 자료형</a><ul class="names">
+<li><a href="#font_t">...font_t</a></li>
+</ul></li>
+</ul></div>
+<h2 id="ch제1장">제1장 함수</h2>
+<section class="entry" id="change_font">
+<h3>change...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>적재되어 있는 다른 글꼴로 변경 등록한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+int changeauxfont(int id);
+int changeegrfont(int id);
+int changeengfont(int id);
+int changehanfont(int id);
+int changehgrfont(int id);
+int changekssfont(int id);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>현재의 글꼴을 적재되어 있는 다른 글꼴로 변경 등록한다. 이 때 변경될 글꼴은 load...font... 함수로 적재된 것이라야 한다. 매개 변수 id는 load...font... 함수에 사용자가 지정했던 글꼴 식별 번호이다. change...font로 변경되는 글꼴 종류는 각각 다음 표와 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.</p>
+<table class="box"><tr><td>글꼴 변경 함수</td><td>변경되는 글꼴 종류</td></tr><tr><td><a href="font.html#change_font">changeauxfont</a><br><a href="font.html#change_font">changeegrfont</a><br><a href="font.html#change_font">changeengfont</a><br><a href="font.html#change_font">changehanfont</a><br><a href="font.html#change_font">changehgrfont</a><br><a href="font.html#change_font">changekssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td></tr></table>
+</div>
+<div class="sec">
+<h4>반환</h4>
+<p>성공적으로 글꼴이 변경되면 NOERROR를 반환한다. 만약 id가 적재되어 있지 않은 글꼴의 식별 번호라면 ERROR를 반환한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">load...font..., release...font</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code"><a href="font.html#load_font">loadhanfont</a>(1, "han10md1.fnt", <a href="font.html#HINFO">HINFO10X4X4</a>);
+<a href="font.html#load_font">loadhanfont</a>(2, "han8md1.fnt", <a href="font.html#HINFO">HINFO8X4X4</a>);
+......
+switch (c) {
+case <a href="in.html#확장글쇠코드">ALT_1</a>:
+    changehanfont(1);
+    break;
+case <a href="in.html#확장글쇠코드">ALT_2</a>:
+    changehanfont(2);
+    break;
+    ......
+}
+<a href="out.html#hputs">hputs</a>("한글 라이브");</pre>
+</div>
+</section>
+<section class="entry" id="get_font">
+<h3>get...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>현재 등록되어 있는 글꼴을 알아낸다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+<a href="font.html#font_t">auxfont_t</a> getauxfont(void);
+<a href="font.html#font_t">egrfont_t</a> getegrfont(void);
+<a href="font.html#font_t">engfont_t</a> getengfont(void);
+<a href="font.html#font_t">hanfont_t</a> gethanfont(void);
+<a href="font.html#font_t">hgrfont_t</a> gethgrfont(void);
+<a href="font.html#font_t">kssfont_t</a> getkssfont(void);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>현재 등록되어 있는 글꼴이 무엇인지 알아낸다. get...font의 반환값은 각종 글꼴 매크로 상수와 비교하거나 해당 ...font_t형 변수에 대입하거나 할 수 있다. 각종 글꼴에 대응하는 글꼴 질의 함수는 다음 표와 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.</p>
+<table class="box"><tr><td>글꼴 질의 함수</td><td>반환값 자료형</td><td>반환하는 글꼴 종류</td></tr><tr><td><a href="font.html#get_font">getauxfont</a><br><a href="font.html#get_font">getegrfont</a><br><a href="font.html#get_font">getengfont</a><br><a href="font.html#get_font">gethanfont</a><br><a href="font.html#get_font">gethgrfont</a><br><a href="font.html#get_font">getkssfont</a></td><td><a href="font.html#font_t">auxfont_t</a><br><a href="font.html#font_t">egrfont_t</a><br><a href="font.html#font_t">engfont_t</a><br><a href="font.html#font_t">hanfont_t</a><br><a href="font.html#font_t">hgrfont_t</a><br><a href="font.html#font_t">kssfont_t</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td></tr></table>
+</div>
+<div class="sec">
+<h4>반환</h4>
+<p>현재 등록되어 있는 글꼴을 반환한다. 이 반환값은 글꼴 매크로 상수와 비교하거나 해당 ...font_t형 변수에 대입하거나 할 수 있다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">load...font..., register...font, restore...font, store...font</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">FNT..., FSG...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>다른 함수와 달리 gethanfont는 <a href="font.html#load_font">loadhanfont</a> 함수에 의해 적재된 글꼴을 인식하지 못한다. 구체적으로 말해서 현재 한글 표준 글꼴이 <a href="font.html#load_font">loadhanfont</a> 함수에 의해 적재되었다면 gethanfont는 NULL을 반환한다. <a href="font.html#load_font">loadhanfont</a> 함수에 의해 적재된 한글 표준 글꼴을 알아낼 수 있는 명시적인 방법은 없다.</p>
+<p>만약 글꼴이 load...font... 함수에 의해 적재되었다면, 당연히 get...font 함수에 의해 반환된 값은 글꼴 매크로 상수와 비교될 수 없다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">if (c == ' ')
+    if (gethanfont() == <a href="font.html#FNT">FNT16_HAN10MD1</a>)
+        <a href="font.html#register_font">registerhanfont</a>(HAN8GD1);
+    else <a href="font.html#register_font">registerhanfont</a>(<a href="font.html#FNT">FNT16_HAN10MD1</a>);</pre>
+<p>위의 예는 c가 ' '일 때 한글 표준 글꼴을 명조체에서 고딕체로 또는 고딕체에서 명조체로 서로 전환(toggle)한다.</p>
+<pre class="code"><a href="font.html#font_t">hanfont_t</a> hanfont;
+
+hanfont = gethanfont();
+<a href="font.html#register_font">registerhanfont</a>(<a href="font.html#FNT">FNT16_HAN8GD1</a>);
+<a href="out.html#hputs">hputs</a>("한글 고딕체");
+<a href="font.html#register_font">registerhanfont</a>(hanfont);</pre>
+<p>위의 예는 임시로 한글 글꼴을 고딕체로 지정하여 문자열을 출력한 후에 다시 글꼴을 원상 복귀시켜 놓는다. 이전의 글꼴은 변수 hanfont에 대피되어 있다가 <a href="font.html#register_font">registerhanfont</a>(hanfont)에 의해 다시 복귀된다. 다만 이러한 용도로는 store...font와 restore...font 함수를 쓰는 것이 더욱 간결하고 편리하므로 참고한다.</p>
+</div>
+</section>
+<section class="entry" id="load_font">
+<h3>load...font...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>외부 글꼴 파일을 적재하여 등록한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+int loadauxfont(int id, char *engfont);
+int loadegrfont(int id, char *egrfont);
+int loadengfont(int id, char *engfont);
+int loadhanfont(int id, char *hanfont, haninfo_t *hinfo);
+int loadhgrfont(int id, char *hgrfont);
+int loadkssfont(int id, char *egrfont);
+
+int loadauxfont24(int id, char *auxfont);
+int loadegrfont24(int id, char *egrfont);
+int loadengfont24(int id, char *engfont);
+int loadhanfont24(int id, char *hanfont, haninfo_t *hinfo);
+int loadhgrfont24(int id, char *hgrfont);
+int loadkssfont24(int id, char *kssfont);
+
+int loadengfontseg(int id, char *engfont);
+int loadhanfontseg(int id, char *hanfont);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>외부 글꼴 파일을 적재(load)하여 등록한다. 이 함수에 의해 등록되는 글꼴은 모두 외부 적재 글꼴이며 register...font 함수로 등록되는 내장 글꼴과 구별된다. 등록된 글꼴은 각종 문자 출력 함수로 즉시 출력 가능하다. 적재할 수 있는 글꼴을 분류하면 다음과 같다.</p>
+<table class="box"><tr><td>형식</td><td>표준 글꼴(보조 및 그래픽 포함)<br>글꼴 세그먼트</td></tr><tr><td>크기</td><td>16 크기(8× 16 및 16× 16)<br>24 크기(12× 24 및 24× 24)</td></tr><tr><td>종류</td><td>한글, 한글 그래픽,<br>영문, 영문 보조, 영문 그래픽<br>KS 특수 문자</td></tr></table>
+<p>각종 글꼴에 대응하는 글꼴 적재 함수는 다음 표와 같다. 여기서 다른 함수들과 달리 load...font... 함수는 글꼴 종류뿐만 아니라 글꼴 형식과 크기에 따라서도 달라짐에 유의한다.</p>
+<table class="box"><tr><td>글꼴 적재 함수</td><td>글꼴 형식 및 종류</td><td>글꼴 크기</td><td>글꼴 파일</td></tr><tr><td><a href="font.html#load_font">loadauxfont</a><br><a href="font.html#load_font">loadegrfont</a><br><a href="font.html#load_font">loadengfont</a><br><a href="font.html#load_font">loadhanfont</a><br><a href="font.html#load_font">loadhgrfont</a><br><a href="font.html#load_font">loadkssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 표준 글꼴<br>한글 표준 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td><td>반각  8× 16<br>반각  8× 16<br>반각  8× 16<br>전각 16× 16<br>전각 16× 16<br>전각 16× 16</td><td>engaux?.fnt<br>egr?.fnt<br>eng???.fnt<br>han?????.fnt<br>hgr?.fnt, ispc.fnt<br>kss?.fnt, iks.fnt</td></tr><tr><td><a href="font.html#load_font">loadauxfont24</a><br><a href="font.html#load_font">loadegrfont24</a><br><a href="font.html#load_font">loadengfont24</a><br><a href="font.html#load_font">loadhanfont24</a><br><a href="font.html#load_font">loadhgrfont24</a><br><a href="font.html#load_font">loadkssfont24</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 표준 글꼴<br>한글 표준 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td><td>반각 12× 24<br>반각 12× 24<br>반각 12× 24<br>전각 24× 24<br>전각 24× 24<br>전각 24× 24</td><td>engaux?.f24<br>미제공<br>미제공<br>han?????.f24<br>ispc.f24<br>iks.f24</td></tr><tr><td><a href="font.html#load_font">loadhanfontseg</a></td><td>한글 글꼴 세그먼트</td><td>반각 16× 16<br>전각 24× 24</td><td>hg??16.fsg<br>hg??24.fsg</td></tr><tr><td><a href="font.html#load_font">loadengfontseg</a></td><td>영문 글꼴 세그먼트</td><td>반각  8× 16<br>전각 12× 24</td><td>en??16.fsg<br>en??24.fsg</td></tr></table>
+<hr>
+<p>외부 글꼴 파일로부터 적재된 각종 글꼴을 구별하기 위하여, 새로운 글꼴을 적재할 때마다 글꼴 종류별로 고유한 식별 번호(ID number) id를 매개 변수로 지정해야 한다. 이 식별 번호는 차후에 글꼴을 변경하거나 글꼴을 해제하고자 할 때 쓰인다. 식별 번호의 값은 사용자가 임의로 정할 수 있는데, 다만 그 식별 번호의 범위는 외부 변수 _max...font의 값에 의해 제한된다.</p>
+<p>외부 글꼴 파일의 명칭은 매개 변수 ...font에 문자열로 지정한다. 이 때 파일명은 경로(path)를 포함할 수도 있으며, 경로가 생략되면 현재 디렉토리에서 파일을 찾는다. 확장자(extension)는 생략할 수 없다.</p>
+<p>특별히 한글 표준 글꼴의 경우 글꼴 파일명과 동시에 글꼴 구조 정보를 지정해 주어야 한다. 이는 글꼴 파일 내에 글꼴 구조에 대한 정보가 내장되어 있지 않기 때문이다. 글꼴 구조 정보는 매개 변수 hinfo에 매크로 상수로 지정하는데, 지정할 수 있는 매크로 상수와 해당 글꼴 구조는 다음 표와 같다. 여기서 글꼴 크기는 상관없음에 유의한다.</p>
+<table class="box"><tr><td>매크로 상수</td><td>초성</td><td>중성</td><td>종성</td></tr><tr><td><a href="font.html#HINFO">HINFO10X4X4</a><br><a href="font.html#HINFO">HINFO8X4X4</a><br><a href="font.html#HINFO">HINFO7X2X3</a><br><a href="font.html#HINFO">HINFO7X2X2</a><br><a href="font.html#HINFO">HINFO5X2X2</a><br><a href="font.html#HINFO">HINFO4X1X2</a><br><a href="font.html#HINFO">HINFO2X1X3</a><br><a href="font.html#HINFO">HINFO2X1X2</a><br><a href="font.html#HINFO">HINFO1X1X3</a><br><a href="font.html#HINFO">HINFO1X2X1</a></td><td>10벌<br>8벌<br>7벌<br>7벌<br>5벌<br>4벌<br>2벌<br>2벌<br>1벌<br>1벌</td><td>4벌<br>4벌<br>2벌<br>2벌<br>2벌<br>1벌<br>1벌<br>1벌<br>1벌<br>2벌</td><td>4벌<br>4벌<br>3벌<br>2벌<br>2벌<br>2벌<br>3벌<br>2벌<br>3벌<br>1벌</td></tr></table>
+<hr>
+<p>각 함수별로, 즉 하나의 함수에 대하여, 일단 새로운 글꼴이 등록되면 이전의 글꼴은 비활성화된다. 즉, 이전의 글꼴이 새로운 글꼴로 대치(변경)된다. 그렇다고 이전의 글꼴이 메모리에서까지 완전히 사라지는 것은 아니므로 차후에 얼마든지 다시 재등록할 수 있다. load...font...에 의해 적재된 글꼴은 release...font 함수에 의해 해제될 때까지는 메모리에 그대로 존재한다.</p>
+<p>이 때 글꼴을 재등록(글꼴 변경)을 하고 싶으면 load...font...가 아니라 change...font에 의하여 행해야 한다. 내장 글꼴의 경우 register...font가 등록과 변경을 같이 행하지만, 외부 적재 글꼴의 경우에 적재 및 등록은 load...font...로, 변경은 change...font로, 해제는 release...font로 행하도록 각기 용도가 분리되어 있다.</p>
+<hr>
+<p>글꼴은 그 형식, 크기 및 종류에 상관없이 언제든지 적재할 수 있다. 다만 각 글꼴 종류별로 가장 최근에 적재된 글꼴은 동일한 글꼴 형식과 크기를 가져야 하며, hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수에 의해서 설정된 글꼴의 형식 및 크기와 동일해야 함에 유의한다. 그렇지 않으면 화면에 글꼴이 깨져서 출력된다.</p>
+<p>예를 들어 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수에 의해서 24 크기의 글꼴 세그먼트가 설정되어 있다면(또는 설정할 예정이면), 글꼴 종류별로 가장 최근에 적재된 글꼴은 load...fontseg 함수로 적재된 24 크기의 글꼴이어야 한다.</p>
+<pre class="code">load...fontseg(0, ......);  ←  24 크기의 글꼴
+......
+<a href="out.html#hsetoutputmode">hsetoutputmode</a>(OVERWRITE24);  ←  적재하기 전에 설정해도 됨
+<a href="out.html#hsetputch">hsetputch</a>(PUTCH24_FSG);</pre>
+<hr>
+<p>load...font... 함수는 외부 글꼴 파일을 적재하기 전에 그 파일의 바이트 크기가 해당 글꼴의 전체 바이트 크기와 일치하는지 검사한다. 만약 이러한 검사를 수행하지 않도록 하려면 외부 변수 _checkfontsize를 false로 설정하면 된다.</p>
+</div>
+<div class="sec">
+<h4>반환</h4>
+<p>외부 글꼴 파일을 성공적으로 적재했을 경우 NOERROR를 반환한다. 그렇지 않으면 상황에 따라 다음과 같은 값을 반환한다.</p>
+<p>ERR_NOTFOUND   글꼴 파일을 찾을 수 없다.</p>
+<p>ERR_OUTOFMEM   글꼴 파일을 적재하는 데 필요한 메모리가 부족하다. ERR_OUTOFRANGE id의 값이 제한 범위를 벗어났거나 해제되어 있지 않은 id를 지정했다.</p>
+<p>ERR_READERROR  글꼴 파일을 읽는 도중에 오류가 발생했다.</p>
+<p>ERR_WRONGSIZE  글꼴 파일의 바이트 크기가 틀리다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">change...font, <a href="out.html#eputs">eputs</a>...(출력), get...font, <a href="out.html#hprintf">hprintf</a>...(출력), <a href="out.html#hputs">hputs</a>...(출력), <a href="out.html#hsetoutputmode">hsetoutputmode</a>(출력), <a href="out.html#hsetputch">hsetputch</a>(출력), <a href="font.html#loadhanjafont">loadhanjafont</a>..., register...font, release...font, <a href="font.html#releasehanjafont">releasehanjafont</a>, restore...font, store...font</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel"><a href="font.html#checkfontsize">_checkfontsize</a>, _max...font</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">HINFO...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t, <a href="out.html#error_t">error_t</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>글꼴은 그 형식, 크기 및 종류에 상관없이 언제든지 적재할 수 있다. 다만 각 글꼴 종류별로 가장 최근에 적재된 글꼴은 동일한 글꼴 형식과 크기를 가져야 하며, hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수에 의해서 설정된 글꼴의 형식 및 크기와 동일해야 한다.</p>
+<p>식별 번호 id는 글꼴 종류별로 고유해야 한다. 각 함수별로 고유한 게 아니다.</p>
+<p>사용자는 load...font... 함수를 호출할 때 그 반환값인 ERR_NOTFOUND, ERR_READERROR, ERR_WRONGSIZE와 ERR_OUTOFMEM을 반드시 검사해 주어야 한다. 이는 입출력 및 메모리 할당 오류들이기 때문이다.</p>
+<p>영문 보조 글꼴을 비활성화시키기 위해서는 <a href="font.html#register_font">registerauxfont</a> 함수에 NULL을 지정해야 한다. 이 때 다음 번 영문 출력 직전까지는 반드시 영문 표준 글꼴이 적재 또는 등록되어 있어야 함에 유의한다. 최초의 사용자 동적 메모리 할당이 있기 이전에 필요한 글꼴 종류별로 load...font... 함수를 한 번씩 호출해 주는 것이 좋다. 그렇지 않으면 그 함수 내부에서 동적으로 할당하는 메모리로 인해서 힙(heap) 영역이 단편화되는(fragmented)되어 ...coreleft 함수의 반환값이 남은 메모리의 총량을 반영하지 못하는 일이 생긴다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">result = loadhanfont(1, "han8gd1.fnt", <a href="font.html#HINFO">HINFO8X4X4</a>);
+if (result &lt; <a href="out.html#ERROR">NOERROR</a>) ......</pre>
+<p>외부 글꼴 파일 han8gd1.fnt를 현재 디렉토리에서 찾아서 메모리에 적재하고 16 크기의 한글 표준 글꼴로 등록한다. han8gd1.fnt는 내장 글꼴 <a href="font.html#FNT">FNT16_HAN8GD1</a>(초성 8벌 복선 고딕체 1)에 상당한다.</p>
+<pre class="code">result = loadengfont(1, "engmd1.fnt");
+if (result &lt; <a href="out.html#ERROR">NOERROR</a>) ......</pre>
+<p>이 예는 외부 글꼴 파일 engmd1.fnt를 적재하고 16 크기의 영문 표준 글꼴로 등록한다. engmd1.fnt는 내장 글꼴 <a href="font.html#FNT">FNT16_ENGMD1</a>(복선 명조체</p>
+<div class="lines">1)에 상당한다.</div>
+<pre class="code">result = loadauxfont(1, "engaux5.fnt");
+if (result &lt; <a href="out.html#ERROR">NOERROR</a>) ......</pre>
+<p>외부 글꼴 파일 engaux5.fnt를 적재하고 16 크기의 영문 보조 글꼴로 등록한다. engaux5.fnt는 내장 글꼴 <a href="font.html#FNT">FNT16_ENGAUX5</a>(이탤릭체)에 상당한다. 이후부터 ASCII 코드 0x21～0x7e 범위의 문자들은 이탤릭체로 출력된다.</p>
+<p>그 외 범위의 문자들은 이미 등록되어 있는 영문 표준 글꼴(0x7f이하) 또는 영문 그래픽 글꼴(0x80 이상)로 출력된다. 만약 영문 표준 글꼴이나 그래픽 글꼴이 등록되어 있지 않으면 공백으로 출력된다.</p>
+<pre class="code"><a href="font.html#register_font">registerauxfont</a>(NULL);</pre>
+<p>위의 예는 영문 보조 글꼴을 비활성화시킨다. 이 때 다음 번 영문 출력 직전까지는 반드시 영문 표준 글꼴이 적재 또는 등록되어 있어야 함에 유의한다.</p>
+<pre class="code">loadhanfontseg(0, "hgmj24.fsg");
+loadengfontseg(0, "enmj24.fsg");
+......
+<a href="out.html#hsetoutputmode">hsetoutputmode</a>(OVERWRITE24);  ←  적재하기 전에 설정해도 됨
+<a href="out.html#hsetputch">hsetputch</a>(PUTCH24_FSG);</pre>
+<p>외부 글꼴 파일 hgmj24.fsg와 enmj24.fsg를 적재하고 24 크기의 한글 및 영문 글꼴 세그먼트로 등록한다. 각 글꼴 파일은 내장 글꼴 <a href="font.html#FSG">FSG24_HGMJ</a>(명조체)와 <a href="font.html#FSG">FSG24_ENMJ</a>(명조체)에 상당한다. 글꼴의 형식과 크기가 바뀌었으므로 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수를 호출하여 24 크기의 글꼴 세그먼트로 설정하였음에 유의한다.</p>
+<pre class="code">loadhanfont24(0, "han7md1.f24", <a href="font.html#HINFO">HINFO7X2X3</a>);
+loadauxfont24(0, "engaux1.f24");  ←  보조 글꼴만 적재
+......
+<a href="out.html#hsetoutputmode">hsetoutputmode</a>(OVERWRITE24);  ←  적재하기 전에 설정해도 됨
+<a href="out.html#hsetputch">hsetputch</a>(PUTCH24);</pre>
+<p>외부 글꼴 파일 han7md1.f24와 engaux1.f24를 적재하고 24 크기의 한글 표준 및 영문 보조 글꼴로 등록한다. 각 글꼴 파일은 내장 글꼴 FNT24_HAN7MD1과 FNT24_ENGAUX1에 상당한다. 글꼴의 형식과 크기가 바뀌었으므로 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수를 호출하여 24 크기의 표준 글꼴로 설정하였음에 유의한다.</p>
+</div>
+</section>
+<section class="entry" id="loadhanjafont">
+<h3>loadhanjafont...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>한자 글꼴 파일을 적재하여 등록한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+int loadhanjafont(char *hanjafont);
+int loadhanjafont24(char *hanjafont);
+int loadhanjafontseg(char *hanjafont);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>한자 글꼴 파일을 적재(load)하여 등록한다. 한자 글꼴은 외부 적재만 가능하며 그 크기상 실행 파일에 내장시키는 것은 불가능하다. 또한 다른 load...font... 함수와 달리 한자 글꼴은 한 번에 하나의 글꼴만을 등록할 수 있으므로 별도의 식별 번호를 부여받지 않는다. 다음 표는 각 함수에 대응하는 한자 글꼴의 형식, 크기 및 제공되는 파일을 나타낸다.</p>
+<table class="box"><tr><td>글꼴 적재 함수</td><td>글꼴 형식</td><td>글꼴 크기</td><td>글꼴 파일</td></tr><tr><td><a href="font.html#loadhanjafont">loadhanjafont</a></td><td>표준 글꼴</td><td>전각 16× 16</td><td>hanja.fnt</td></tr><tr><td><a href="font.html#loadhanjafont">loadhanjafont24</a></td><td>표준 글꼴</td><td>전각 24× 24</td><td>hanja.f24</td></tr><tr><td><a href="font.html#loadhanjafont">loadhanjafontseg</a></td><td>글꼴 세그먼트</td><td>전각 16× 16<br>전각 24× 24</td><td>hjmj16.fsg<br>hjmj24.fsg</td></tr></table>
+<p>글꼴 파일명은 매개 변수 hanjafont에 문자열로 지정한다. 이 때 파일명은 경로(path)를 포함할 수도 있으며, 경로가 생략되면 현재 디렉토리에서 파일을 찾는다. 확장자(extension)는 생략할 수 없다.</p>
+<p>loadhanjafont... 함수는 외부 글꼴 파일을 적재하기 전에 그 파일의 바이트 크기가 해당 글꼴의 전체 바이트 크기와 일치하는지 검사한다. 만약 이러한 검사를 수행하지 않도록 하려면 외부 변수 _checkfontsize를 false로 설정하면 된다.</p>
+<p>한자 글꼴 파일은 KS 또는 KSSM 코드에 규정된 4888자의 한자 글꼴로 구성된다.</p>
+</div>
+<div class="sec">
+<h4>반환</h4>
+<p>한자 글꼴 파일을 성공적으로 적재했을 경우 NOERROR를 반환한다. 그렇지 않으면 상황에 따라 다음과 같은 값을 반환한다.</p>
+<p>ERR_NOTFOUND  글꼴 파일을 찾을 수 없다.</p>
+<p>ERR_WRONGSIZE 글꼴 파일의 바이트 크기가 틀리다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="out.html#hsetoutputmode">hsetoutputmode</a>(출력), <a href="out.html#hsetputch">hsetputch</a>(출력), load...font..., register...font, <a href="font.html#releasehanjafont">releasehanjafont</a></p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel"><a href="font.html#checkfontsize">_checkfontsize</a></p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel"><a href="out.html#error_t">error_t</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>적재된 글꼴 형식과 크기는 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수에 의해서 설정된 글꼴의 형식 및 크기와 동일해야 한다.</p>
+<p>사용자는 loadhanjafont... 함수를 호출할 때 ERR_NOTFOUND, ERR_WRONGSIZE를 반드시 검사해 주어야 한다. 이는 입출력 및 메모리 할당 오류이기 때문이다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">result = loadhanjafont("hanja.fnt");
+if (result &lt; <a href="out.html#ERROR">NOERROR</a>) ......</pre>
+<p>16 크기의 한자 글꼴 파일 hanja.fnt를 현재 디렉토리에서 적재하여 등록시킨다. 이후부터 각종 문자·문자열 출력 함수로 한자를 출력할 수 있다.</p>
+</div>
+</section>
+<section class="entry" id="release_font">
+<h3>release...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>적재되어 있는 글꼴을 메모리에서 해제한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void releaseauxfont(int id);
+void releaseegrfont(int id);
+void releaseengfont(int id);
+void releasehanfont(int id);
+void releasehgrfont(int id);
+void releasekssfont(int id);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>적재되어 있는 글꼴을 메모리에서 해제한다. 이 때 해제될 글꼴은 load...font... 함수로 적재된 것이라야 하며, 또한 반드시 비활성화되어 있는 글꼴, 즉 사용중이 아닌 글꼴이어야만 한다. 매개 변수 id는 load...font... 함수에 사용자가 지정했던 글꼴 식별 번호이다. release...font로 해제되는 글꼴 종류는 각각 다음 표와 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.</p>
+<table class="box"><tr><td>글꼴 해제 함수</td><td>해제되는 글꼴 종류</td></tr><tr><td><a href="font.html#release_font">releaseauxfont</a><br><a href="font.html#release_font">releaseegrfont</a><br><a href="font.html#release_font">releaseengfont</a><br><a href="font.html#release_font">releasehanfont</a><br><a href="font.html#release_font">releasehgrfont</a><br><a href="font.html#release_font">releasekssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td></tr></table>
+<p>만약 id가 적재되어 있는 글꼴의 식별 번호가 아니거나 id가 제한 범위를 벗어나면 release...font는 아무 일도 하지 않는다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">change...font, load...font...</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>현재 등록되어 있는(사용중인) 글꼴을 해제하면 절대로 안 된다. 만약 등록되어 있는 글꼴을 해제하면 화면에 의도하지 않은 결과가 출력될 수 있다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">releasehanfont(id);</pre>
+<p>메모리에 적재되어 있던 식별 번호 id의 한글 글꼴을 해제한다. 결과적으로 여유 메모리(free memory)가 해제된 만큼 증가한다.</p>
+<pre class="code">for (id = 0; id &lt; <a href="font.html#max_font">_maxhanfont</a>; id++)
+    releasehanfont(id);</pre>
+<p>위의 예는 적재되어 있던 모든 한글 글꼴을 해제한다. 모든 한글 글꼴이 해제되기 때문에 프로그램이 종료될 때까지 단 한 번도 한글을 출력할 일이 없을 경우에만 행해야 한다.</p>
+</div>
+</section>
+<section class="entry" id="releasehanjafont">
+<h3>releasehanjafont</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>적재되어 있는 한자 글꼴을 출력하기 위한 메모리를 해제한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void releasehanjafont(void);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>적재되어 있는 한자 글꼴을 출력하기 위한 메모리를 해제한다. 이전에 <a href="font.html#loadhanjafont">loadhanjafont</a>... 함수로 한자 글꼴을 적재한 적이 없으면 아무 일도 하지 않는다.</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>한자 글꼴 자체는 메모리에 적재되지 않는다. 따라서 releasehanjafont 함수는 한자 글꼴을 출력하는 데 필요해서 내부적으로 할당되었던 각종 버퍼 메모리들을 해제할 뿐이다.</p>
+<p>한자 글꼴 출력을 위하여 <a href="font.html#loadhanjafont">loadhanjafont</a>... 함수가 내부적으로 할당하는 메모리는 소량이므로 굳이 해제할 필요는 없으나, 만약 메모리 단편(fragmentation) 등의 문제가 발생할 경우에는 해제할 필요가 있다. 아예 메모리 단편 문제가 원천적으로 생기지 않도록 하려면, 라이브러리 초기화 이후에 사용자의 메모리를 아무것도 할당하지 않은 상태에서 <a href="font.html#loadhanjafont">loadhanjafont</a>... 함수를 호출하면 된다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">load...font..., <a href="font.html#loadhanjafont">loadhanjafont</a>...</p>
+</div>
+</section>
+<section class="entry" id="register_font">
+<h3>register...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>각종 글꼴을 등록한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void registerauxfont(<a href="font.html#font_t">auxfont_t</a> auxfont);
+void registeregrfont(<a href="font.html#font_t">egrfont_t</a> egrfont);
+void registerengfont(<a href="font.html#font_t">engfont_t</a> engfont);
+void registerhanfont(<a href="font.html#font_t">hanfont_t</a> hanfont);
+void registerhgrfont(<a href="font.html#font_t">hgrfont_t</a> hgrfont);
+void registerkssfont(<a href="font.html#font_t">kssfont_t</a> kssfont);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>각종 글꼴을 등록한다. 여기서 등록이란 글꼴을 새로 등록하거나 또는 이미 등록되어 있는 것을 다른 글꼴로 변경함을 일컫는다. 이 함수에 의해 등록되는 글꼴은 모두 내장 글꼴이며 이는 load...font... 함수로 등록되는 외부 적재 글꼴과 구별된다. 등록된 글꼴은 각종 문자 출력 함수로 즉시 출력 가능하다.</p>
+<p>register...font 함수로 등록할 수 있는 글꼴을 분류하면 다음 표와 같다.</p>
+<table class="box"><tr><td>형식</td><td>표준 글꼴(보조 및 그래픽 포함)<br>글꼴 세그먼트</td></tr><tr><td>크기</td><td>16 크기(8× 16 및 16× 16)<br>24 크기(12× 24 및 24× 24)</td></tr><tr><td>종류</td><td>한글, 한글 그래픽,<br>영문, 영문 보조, 영문 그래픽<br>KS 특수 문자</td></tr></table>
+<p>각종 글꼴에 대응하는 글꼴 등록 함수는 다음 표와 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.</p>
+<table class="box"><tr><td>글꼴 등록 함수</td><td>등록되는 글꼴 종류</td></tr><tr><td><a href="font.html#register_font">registerauxfont</a><br><a href="font.html#register_font">registeregrfont</a><br><a href="font.html#register_font">registerengfont</a><br><a href="font.html#register_font">registerhanfont</a><br><a href="font.html#register_font">registerhgrfont</a><br><a href="font.html#register_font">registerkssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td></tr></table>
+<p>각 함수에 지정할 수 있는 글꼴은 종류별로 다음 표와 같다. 표에서 매크로 상수의 정확한 명칭은 FNT...와 FSG...의 설명을 참고한다.</p>
+<table class="box"><tr><td>글꼴 형식 및 종류</td><td>글꼴 매크로 상수</td></tr><tr><td>한글 표준 글꼴<br>영문 표준 글꼴<br>한글 그래픽 글꼴<br>영문 그래픽 글꼴<br>영문 보조 글꼴<br>KS 특수 문자 글꼴</td><td>FNT16_HAN..., FNT24_HAN...<br>FNT16_ENG..., 24 크기 미제공<br>FNT16_HGR..., <a href="font.html#FNT">FNT16_ISPC</a>, <a href="font.html#FNT">FNT24_ISPC</a><br>FNT16_EGR..., 24 크기 미제공<br>FNT16_ENGAUX..., FNT24_ENGAUX...<br>FNT16_KSS..., <a href="font.html#FNT">FNT16_IKS</a>, <a href="font.html#FNT">FNT24_IKS</a></td></tr><tr><td>한글 글꼴 세그먼트<br>영문 글꼴 세그먼트</td><td>FSG16_HG..., FSG24_HG...<br>FSG16_EN..., FSG24_EN...</td></tr></table>
+<p>하나의 함수에 대하여 일단 새로운 글꼴이 등록되면 이전의 글꼴은 비활성화된다. 즉, 이전의 글꼴이 새로운 글꼴로 대치(변경)된다. 그렇다고 이전의 글꼴이 메모리에서까지 완전히 사라지는 것은 아니므로 차후에 얼마든지 다시 재등록할 수 있다. 여기서 비활성화는 메모리에서의 해제를 뜻하지 않음에 유의한다.  외부 적재 글꼴과 달리 구조적으로 내장 글꼴은 메모리에서 해제할 수 없다.</p>
+<p>이는 register...font에 의해 단 한 번이라도 등록이 된 글꼴은 링커에 의해 자동적으로 실행 파일 내에 내장(linked-in)되기 때문이다. 그래서 그런 글꼴을 내장 글꼴(linked-in font)이라고 부른다. 예를 들어 프로그램 전체에 걸쳐 register...font로 10개의 글꼴을 등록했다면 그 10개의 글꼴 전부가 실행 파일 내에 내장된다. 이처럼 사용하는 글꼴이 지나치게 많아서 실행 파일 내에 전부 내장시키는 것이 바람직하지 않을 때에는 load...font... 함수를 써서 외부 파일로부터 필요한 때에 적재하는 방법을 쓴다.</p>
+<hr>
+<p>글꼴은 그 형식, 크기 및 종류에 상관없이 언제든지 등록할 수 있다. 다만 각 글꼴 종류별로 가장 최근에 등록된 글꼴은 동일한 글꼴 형식과 크기를 가져야 하며, hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수에 의해서 설정된 글꼴의 형식 및 크기와 동일해야 함에 유의한다. 그렇지 않으면 화면에 글꼴이 깨져서 출력된다.</p>
+<p>예를 들어 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수에 의해서 24 크기의 글꼴 세그먼트가 설정되어 있다면(또는 설정할 예정이면), 글꼴 종류별로 가장 최근에 등록된 글꼴 역시 24 크기이어야 한다.</p>
+<pre class="code">register...font(FSG24_...);  ←  24 크기의 글꼴
+......
+<a href="out.html#hsetoutputmode">hsetoutputmode</a>(OVERWRITE24);  ←  등록하기 전에 설정해도 됨
+<a href="out.html#hsetputch">hsetputch</a>(PUTCH24_FSG);</pre>
+<hr>
+<p>글꼴명으로 NULL을 지정하면 해당 글꼴을 비활성화시킨다. 주로 영문 보조 글꼴을 비활성화시키고자 할 때 쓴다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">get...font, <a href="out.html#eputs">eputs</a>...(출력), <a href="out.html#hprintf">hprintf</a>...(출력), <a href="out.html#hputs">hputs</a>...(출력), <a href="out.html#hsetoutputmode">hsetoutputmode</a>(출력), <a href="out.html#hsetputch">hsetputch</a>(출력), <a href="dev.html#inithan">inithan</a>(초기화), <a href="out.html#inithanlib">inithanlib</a>(출력), load...font..., <a href="font.html#loadhanjafont">loadhanjafont</a>..., restore...font, store...font</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">DEF...FONT, FNT..., FSG...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>inithanlib이나 <a href="dev.html#inithan">inithan</a> 함수로 한글 라이브를 초기화했을 때 한글 글꼴과 영문 글꼴은 초기화와 동시에 등록이 된다(물론 글꼴명으로 NULL을 쓰지 않았을 경우). 그 외의 글꼴, 예컨대 한글 그래픽 글꼴은 자동으로 등록되거나 하지 않는다. 따라서 그런 글꼴을 쓰고 싶으면 사용 이전에 명시적으로 register...font나 load...font... 함수를 써서 등록 또는 적재해 주어야만 한다. 만약, 예를 들어 한글 그래픽 글꼴을 등록 또는 적재하지 않는 상태에서 한글 그래픽 문자를 출력하려 하면, 화면에 의도하지 않는 결과가 출력된다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">registerhanfont(<a href="font.html#FNT">FNT16_HAN8GD1</a>);
+registerhgrfont(<a href="font.html#FNT">FNT16_HGR1</a>);</pre>
+<p>한글 글꼴은 16 크기의 표준 글꼴인 <a href="font.html#FNT">FNT16_HAN8GD1</a>(초성 8벌 복선 고딕체 1)으로, 한글 그래픽 글꼴은 16 크기의 FNT16_HGR1로 지정한다. 한글 그래픽 글꼴은 모든 한글 출력 함수로 출력할 수 있다.</p>
+<pre class="code">registerengfont(<a href="font.html#FNT">FNT16_ENGMD1</a>);
+registeregrfont(<a href="font.html#FNT">FNT16_EGR1</a>);</pre>
+<p>영문 글꼴은 16 크기의 표준 글꼴인 <a href="font.html#FNT">FNT16_ENGMD1</a>(복선 명조체 1)으로, 영문 그래픽 글꼴은 16 크기의 FNT16_EGR1로 지정한다. 영문 그래픽 글꼴은 <a href="out.html#eputs">eputs</a>... 함수로 출력할 수 있다.</p>
+<pre class="code">registerauxfont(<a href="font.html#FNT">FNT16_ENGAUX5</a>);</pre>
+<p>영문 보조 글꼴을 <a href="font.html#FNT">FNT16_ENGAUX5</a>(이탤릭체)로 지정한다. 이후부터 ASCII 코드 0x21～0x7e 범위의 문자들은 이탤릭체로 출력된다. 그 외 범위의 문자들은 이미 등록되어 있는 영문 표준 글꼴(0x7f이하) 또는 영문 그래픽 글꼴(0x80 이상)로 출력된다. 만약 영문 표준 글꼴이나 그래픽 글꼴이 등록되어 있지 않으면 공백으로 출력된다.</p>
+<pre class="code">registerauxfont(NULL);</pre>
+<p>영문 보조 글꼴을 비활성화시킨다. 이후부터 영문은 영문 표준 글꼴로 출력된다. 이 때 다음 번 영문 출력 직전까지는 반드시 영문 표준 글꼴이 적재 또는 등록되어 있어야 함에 유의한다.</p>
+<pre class="code">registerkssfont(<a href="font.html#FNT">FNT16_KSS1</a>);</pre>
+<p>KS 특수 문자 글꼴을 등록시킨다.</p>
+<pre class="code">registerhanfont(<a href="font.html#FSG">FSG24_HGMJ</a>);
+registerengfont(<a href="font.html#FSG">FSG24_ENMJ</a>);
+......
+<a href="out.html#hsetoutputmode">hsetoutputmode</a>(OVERWRITE24);  ←  등록하기 전에 설정해도 됨
+<a href="out.html#hsetputch">hsetputch</a>(PUTCH24_FSG);</pre>
+<p>내장 글꼴 <a href="font.html#FSG">FSG24_HGMJ</a>(명조체)와 <a href="font.html#FSG">FSG24_ENMJ</a>(명조체)를 등록하고 24 크기의 한글 및 영문 글꼴 세그먼트로 등록한다. 글꼴의 형식과 크기가 바뀌었으므로 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수를 호출하여 24 크기의 글꼴 세그먼트로 설정하였음에 유의한다.</p>
+<pre class="code">registerhanfont(<a href="font.html#FNT">FNT24_HAN7MD1</a>);
+registerauxfont(<a href="font.html#FNT">FNT24_ENGAUX1</a>);  ←  보조 글꼴만 등록
+......
+<a href="out.html#hsetoutputmode">hsetoutputmode</a>(OVERWRITE24);  ←  등록하기 전에 설정해도 됨
+<a href="out.html#hsetputch">hsetputch</a>(PUTCH24);</pre>
+<p>내장 글꼴 FNT24_HAN7MD1과 FNT24_ENGAUX1을 등록하고 24 크기의 한글 표준 및 영문 보조 글꼴로 등록한다. 글꼴의 형식과 크기가 바뀌었으므로 hsetoutputmode와 <a href="out.html#hsetputch">hsetputch</a> 함수를 호출하여 24 크기의 표준 글꼴로 설정하였음에 유의한다.</p>
+</div>
+</section>
+<section class="entry" id="restore_font">
+<h3>restore...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>대피된 글꼴 정보를 복구한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+int restoreauxfont(void);
+int restoreegrfont(void);
+int restoreengfont(void);
+int restorehanfont(void);
+int restorehgrfont(void);
+int restorekssfont(void);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>store...font 함수에 의해 마지막으로 대피됐던 글꼴 정보를 하나를 복구한다. 글꼴 정보가 대피, 복구되는 영역은 스택(stack)과 동일한 LIFO(Last In First Out)의 자료 구조를 가진다. 따라서 가장 늦게 대피된 글꼴 정보가 가장 먼저 복구된다.</p>
+<p>각각의 restore...font에 대응되는 글꼴 종류 및 store...font 함수는 다음과 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.</p>
+<table class="box"><tr><td>글꼴 복구 함수</td><td>글꼴 대피 함수</td><td>글 꼴  종 류</td></tr><tr><td><a href="font.html#restore_font">restoreauxfont</a><br><a href="font.html#restore_font">restoreegrfont</a><br><a href="font.html#restore_font">restoreengfont</a><br><a href="font.html#restore_font">restorehanfont</a><br><a href="font.html#restore_font">restorehgrfont</a><br><a href="font.html#restore_font">restorekssfont</a></td><td><a href="font.html#store_font">storeauxfont</a><br><a href="font.html#store_font">storeegrfont</a><br><a href="font.html#store_font">storeengfont</a><br><a href="font.html#store_font">storehanfont</a><br><a href="font.html#store_font">storehgrfont</a><br><a href="font.html#store_font">storekssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td></tr></table>
+</div>
+<div class="sec">
+<h4>반환</h4>
+<p>글꼴 정보가 성공적으로 복구되면 NOERROR를 반환한다. 만약 복구할 글꼴 정보가 하나도 없으면, 즉 스택이 비어 있으면 ERR_TOPOFSTACK을 반환한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">get...font, load...font..., register...font, store...font</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel">_maxstore...font</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel"><a href="out.html#error_t">error_t</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code"><a href="font.html#register_font">registerhanfont</a>(<a href="font.html#FNT">FNT16_HAN10MD1</a>);
+<a href="font.html#store_font">storehanfont</a>();
+<a href="font.html#register_font">registerhanfont</a>(<a href="font.html#FNT">FNT16_HAN8GD1</a>);
+<a href="out.html#hputs">hputs</a>("한글 고딕체");
+restorehanfont();
+<a href="out.html#hputs">hputs</a>("한글 명조체");</pre>
+<p>위의 예는 임시로 16 크기의 한글 표준 글꼴을 고딕체로 지정하여 문자열을 출력한 후에 다시 글꼴을 원상 복귀시켜 놓는다.</p>
+</div>
+</section>
+<section class="entry" id="store_font">
+<h3>store...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>현재 등록되어 있는 글꼴 정보를 대피시킨다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+int storeauxfont(void);
+int storeegrfont(void);
+int storeengfont(void);
+int storehanfont(void);
+int storehgrfont(void);
+int storekssfont(void);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>현재 등록되어 있는 글꼴 정보를 대피시킨다. 이 때 글꼴 정보의 대피는 내포 가능하다. 즉, 동일한 종류의 글꼴 정보를 연거푸 대피시킬 수 있다. 이렇게 대피된 글꼴 정보는 restore...font 함수에 의해 다시 복구되는데, 복구되면 다시 그 글꼴로 문자가 출력된다.</p>
+<p>글꼴 정보가 대피, 복구되는 영역은 스택(stack)과 동일한 LIFO(Last In First Out)의 자료 구조를 가진다. 따라서 가장 늦게 대피된 글꼴 정보가 가장 먼저 복구된다.</p>
+<table class="box"><tr><td>함 수</td><td>글 꼴  종 류</td><td>외 부  변 수</td><td>내정값</td></tr><tr><td><a href="font.html#store_font">storeauxfont</a><br><a href="font.html#store_font">storeegrfont</a><br><a href="font.html#store_font">storeengfont</a><br><a href="font.html#store_font">storehanfont</a><br><a href="font.html#store_font">storehgrfont</a><br><a href="font.html#store_font">storekssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td><td><a href="font.html#maxstore_font">_maxstoreauxfont</a><br><a href="font.html#maxstore_font">_maxstoreegrfont</a><br><a href="font.html#maxstore_font">_maxstoreengfont</a><br><a href="font.html#maxstore_font">_maxstorehanfont</a><br><a href="font.html#maxstore_font">_maxstorehgrfont</a><br><a href="font.html#maxstore_font">_maxstorehgrfont</a></td><td>4<br>4<br>8<br>8<br>4<br>4</td></tr></table>
+<p>대피시킬 수 있는 글꼴 정보의 최대 개수는 외부 변수 _maxstore...font에 의해 제한된다. _maxstore...font 변수의 내정값과 대응되는 store...font 함수는 위의 표와 같다. 여기서 글꼴의 형식이나 크기에는 상관없음에 유의한다.</p>
+<p>이 함수들은 register...font 함수나 load...font... 함수에 의해 등록된 글꼴들을 모두 대피시킬 수 있다.</p>
+</div>
+<div class="sec">
+<h4>반환</h4>
+<p>글꼴 정보가 성공적으로 대피되었으면 NOERROR를 반환한다. 그렇지 않으면 상황에 따라 다음과 같은 값을 반환한다.</p>
+<p>ERR_OUTOFMEM  글꼴 정보 대피를 위해 필요한 메모리가 부족하다. ERR_STACKOVER 최대로 대피시킬 수 있는 글꼴 정보의 개수 이상으로 글꼴을 대피시키려 했다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">get...font, load...font..., register...font, restore...font</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel">_maxstore...font</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel"><a href="out.html#error_t">error_t</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code"><a href="font.html#register_font">registerhanfont</a>(<a href="font.html#FNT">FNT16_HAN10MD1</a>);
+storehanfont();
+<a href="font.html#register_font">registerhanfont</a>(<a href="font.html#FNT">FNT16_HAN8GD1</a>);
+<a href="out.html#hputs">hputs</a>("한글 고딕체");
+<a href="font.html#restore_font">restorehanfont</a>();
+<a href="out.html#hputs">hputs</a>("한글 명조체");</pre>
+<p>위의 예는 임시로 16 크기의 한글 표준 글꼴을 고딕체로 지정하여 문자열을 출력한 후에 다시 글꼴을 원상 복귀시켜 놓는다. 이전의 글꼴은 restorehanfont에 의해 다시 복귀된다. 아래는 loadhanfont에 의해 글꼴을 적재했을 경우의 예이다.</p>
+<pre class="code"><a href="font.html#load_font">loadhanfont</a>(2, "han8md1.fnt", <a href="font.html#HINFO">HINFO8X4X4</a>);
+<a href="font.html#load_font">loadhanfont</a>(1, "han10md1.fnt", <a href="font.html#HINFO">HINFO10X4X4</a>);
+storehanfont();
+<a href="font.html#change_font">changehanfont</a>(2);
+<a href="out.html#hputs">hputs</a>("ID2: 한글 고딕체");
+<a href="font.html#restore_font">restorehanfont</a>();
+<a href="out.html#hputs">hputs</a>("ID1: 한글 명조체");</pre>
+</div>
+</section>
+<h2 id="ch제2장">제2장 외부 변수</h2>
+<section class="entry" id="checkfontsize">
+<h3>_checkfontsize</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>글꼴 파일 크기의 확인 여부를 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">외부 변수(bool형 변수)
+extern bool _checkfontsize;</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>load...font... 함수로 외부 글꼴 파일을 적재할 때 글꼴 파일 크기의 확인 여부를 지정한다. 이 값이 true이면 적재할 때마다 크기를 확인하도록 하고, false이면 확인하지 않도록 한다. 내정값은 true이다. 다만, 이러한 글꼴 크기의 확인은 표준 글꼴 파일에 한해 이루어진다. 이것은 모든 표준 글꼴 파일들이 파일에 관련된 정보를 가지는 헤더를 포함하지 않고 있기 때문이다. 그래서 올바른 표준 글꼴인지의 여부를 글꼴 파일의 크기만으로 확인하는 것이다.</p>
+<p>반면에 글꼴 세그먼트 파일들은 선두에 파일에 관련된 정보를 가지는 헤더를 포함하고 있으므로, 그 헤더에 의해서 파일이 정상적인지 파악한다. 따라서 글꼴 세그먼트 파일의 경우에 _checkfontsize의 값은 효과가 없다.</p>
+<p>16 크기 표준 글꼴 파일의 바이트 크기는 각각의 글꼴별로 다음 표와 같다. 여기서 16 크기란 영문 등의 반각 문자가 점 단위로 8× 16이고 한글 등의 전각 문자가 16× 16임을 뜻한다.</p>
+<table class="box"><tr><td>글 꼴  종 류</td><td>글자수(벌 수)</td><td>글 꼴  파 일 명</td><td>바이트 크기</td></tr><tr><td>한글 글꼴<br>영문 글꼴<br>영문 보조 글꼴<br>한글 그래픽 글꼴<br>영문 그래픽 글꼴<br>KS 특수 문자 글꼴<br>KS 한자 글꼴</td><td>382(10× 4× 4)<br>344(8× 4× 4)<br>151(4× 1× 2)<br>140(2× 1× 3)<br>113(2× 1× 2)<br>121(1× 1× 3)<br>88(1× 2× 1)<br>128<br>94<br>128<br>128<br>1128<br>4888</td><td>HAN?????.FNT<br>ENG???.FNT<br>ENGAUX?.FNT<br>HGR?.FNT, ISPC.FNT<br>EGR?.FNT<br>KSS?.FNT, IKS.FNT<br>HANJA.FNT</td><td>12224<br>11008<br>4832<br>4480<br>3616<br>3872<br>2816<br>2048<br>1504<br>4096<br>2048<br>36096<br>156416</td></tr></table>
+<p>24 크기 표준 글꼴 파일의 바이트 크기는 각각의 글꼴별로 다음 표와 같다. 여기서 24 크기란 영문 등의 반각 문자가 점 단위로 12× 24이고 한글 등의 전각 문자가 24× 24임을 뜻한다.</p>
+<table class="box"><tr><td>글 꼴  종 류</td><td>글자수(벌 수)</td><td>글 꼴  파 일 명</td><td>바이트 크기</td></tr><tr><td>한글 글꼴<br>영문 보조 글꼴<br>KS 특수 문자 글꼴<br>KS 한자 글꼴</td><td>256(7× 2× 3)<br>229(7× 2× 2)<br>191(5× 2× 2)<br>94<br>846(1128)<br>4888</td><td>HAN?????.F24<br>ENGAUX?.F24<br>KSS?.F24, IKS.F24<br>HANJA.F24</td><td>18432<br>16488<br>13752<br>4512<br>60912<br>351936</td></tr></table>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">load...font..., <a href="font.html#loadhanjafont">loadhanjafont</a>...</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>_checkfontsize의 값이 false이면, 만약 한글 라이브에 맞지 않는 구조를 가진 글꼴을 적재하려고 할 경우에 예기치 못한 상황을 초래할 수 있다.</p>
+</div>
+</section>
+<section class="entry" id="fontindex">
+<h3>_fontindex...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>한글 표준 글꼴의 조합표를 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">외부 변수(fontindextbl_t형 변수)
+extern fontindextbl_t _fontindex10x4x4;
+extern fontindextbl_t _fontindex8x4x4;
+extern fontindextbl_t _fontindex7x2x3;
+extern fontindextbl_t _fontindex7x2x2;
+extern fontindextbl_t _fontindex5x2x2;
+extern fontindextbl_t _fontindex4x1x2;
+extern fontindextbl_t _fontindex2x1x3;
+extern fontindextbl_t _fontindex2x1x2;
+extern fontindextbl_t _fontindex1x1x3;
+extern fontindextbl_t _fontindex1x2x1;</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>한글 표준 글꼴의 조합표를 지정한다. 이 조합표들는 한글 표준 글꼴의 벌 수에 따라 다음과 같이 기정의되어 있다.</p>
+<table class="box"><tr><td>변 수 명</td><td>초성</td><td>중성</td><td>종성</td></tr><tr><td>_fontindex10X4X4<br>_fontindex8X4X4<br>_fontindex7X2X3<br>_fontindex7X2X2<br>_fontindex5X2X2<br>_fontindex4X1X2<br>_fontindex2X1X3<br>_fontindex2X1X2<br>_fontindex1X1X3<br>_fontindex1X2X1</td><td>10벌<br>8벌<br>7벌<br>7벌<br>5벌<br>4벌<br>2벌<br>2벌<br>1벌<br>1벌</td><td>4벌<br>4벌<br>2벌<br>2벌<br>2벌<br>1벌<br>1벌<br>1벌<br>1벌<br>2벌</td><td>4벌<br>4벌<br>3벌<br>2벌<br>2벌<br>2벌<br>3벌<br>2벌<br>3벌<br>1벌</td></tr></table>
+<p>이 표는 주로 한글 표준 글꼴을 등록하거나 적재할 때 필요한 글꼴 구조 정보를 나타내는 자료를 정의하는 데 지정된다. 그러한 자료에는 <a href="font.html#register_font">registerhanfont</a> 함수에 쓰이는 각종 내장 한글 표준 글꼴의 매크로 상수 FNT..._HAN...의 원래 자료형인 hanfontinfo_t형 구조체를 비롯하여, <a href="font.html#load_font">loadhanfont</a>... 함수에 쓰이는 매크로 상수 HINFO...의 원래 자료형인 haninfo_t형 구조체 등이 있다. 그 구조체의 멤버로 글꼴 조합표인 _fontindex...가 지정된다.</p>
+<hr>
+<p>기정의되어 있는 조합 방식과 다른 한글 글꼴을 쓰려면 hanfontinfo_t형이나 haninfo_t형 구조체를 사용자가 직접 정의해야 하는데, 그 중에서 조합표의 정의가 가장 중요하고도 복잡·섬세하다.</p>
+<p>조합표는 아래와 같이 fontindextbl_t형으로 정의된 byte형 삼차원 배열로 구성되어 있다. 참고로 매크로 상수 MAXFONTINDEX는 hantypes.h에 정의되어 있으며 그 값은 21로서 중성의 개수와 같다.</p>
+<p>typedef const byte fontindextbl_t[3][2][MAXFONTINDEX + 1];</p>
+<p>이 삼차원 배열의 각 배열 요소들이 가지는 의미는 다음 표와 같다.</p>
+<table class="box"><tr><td>배열 첨자</td><td>받침 여부</td><td>배열 요소</td></tr><tr><td>[0][0][...]<br>[0][1][...]</td><td>없을 때<br>있을 때</td><td>중성에 따른 초성의 벌</td></tr><tr><td>[1][0][...]<br>[1][1][...]</td><td>없을 때<br>있을 때</td><td>초성에 따른 중성의 벌</td></tr><tr><td>[2][0][...]<br>[2][1][...]</td><td>없을 때<br>있을 때</td><td>중성에 따른 종성의 벌</td></tr></table>
+<p>참고로 [...]에 지정할 값은 중성 또는 초성의 색인(index, 일련 번호)이며 그 값은 코드 순서대로 1~(음소 개수)의 범위를 가진다. 0의 값은 해당 음소가 없을 때, 즉 채움 코드(fill code)를 의미한다.</p>
+<hr>
+<p>다음 코드는 한글 표준 글꼴을 조합하는 알고리즘을 나타낸 것이다. 글꼴 조합표를 정의할 때 참고한다.</p>
+<pre class="code"><a href="out.html#han_t">initial</a>   = (초성의 색인, 1~19, 0은 초성 없음);
+medial    = (중성의 색인, 1~21, 0은 중성 없음);
+final     = (종성의 색인, 1~27, 0은 종성 없음);
+hasfinal  = (종성이 없으면 0, 있으면 1);
+fontindex = (현재 한글 표준 글꼴의 조합표);
+if (<a href="out.html#han_t">initial</a> != 0) {
+    set = fontindex[0][hasfinal][medial];
+    index = set * 19 + <a href="out.html#han_t">initial</a> - 1;
+    (index번째 초성 글꼴을 글꼴 버퍼에 복사);
+} else (글꼴 버퍼 소거);
+
+if (medial != 0) {
+    set = fontindex[1][hasfinal][<a href="out.html#han_t">initial</a>];
+    index = set * 21 + medial - 1;
+    (index번째 중성 글꼴을 글꼴 버퍼에 추가(비트 OR));
+}
+if (final != 0) {
+    set = fontindex[3][hasfinal][medial];
+    index = set * 27 + final - 1;
+    (index번째 종성 글꼴을 글꼴 버퍼에 추가(비트 OR));
+}</pre>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">HINFO...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>실제로 동일한 벌 수에 대하여 서로 다른 조합 방법이 있을 수 있다. 다만 일반적으로, 동일한 벌 수에 대해서는 조합 방법이 똑같은 경우가 많을 뿐이다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>다음은 가장 널리 쓰이는 8× 4× 4벌의 한글 표준 글꼴을 위한 조합표인 _fontindex8x4x4의 실제 정의 내용이다.</p>
+<p>const byte _fontindex8x4x4[3][2][MAXFONTINDEX + 1] = {</p>
+<pre class="code">    {
+        {1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3,
+         3, 3, 1, 2, 4, 4, 4, 2, 1, 3, 0},
+        {6, 5, 5, 5, 5, 5, 5, 5, 5, 6, 7,
+         7, 7, 6, 6, 7, 7, 7, 6, 6, 7, 5},
+    }, {
+        {1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 0, 1, 1, 1, },
+        {3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+         3, 3, 3, 3, 3, 2, 3, 3, 3, },
+    }, {
+        {3, 0, 2, 0, 2, 1, 2, 1, 2, 3, 0,
+         2, 1, 3, 3, 1, 2, 1, 3, 3, 1, 1},
+        {3, 0, 2, 0, 2, 1, 2, 1, 2, 3, 0,
+         2, 1, 3, 3, 1, 2, 1, 3, 3, 1, 1},
+    }
+};</pre>
+</div>
+</section>
+<section class="entry" id="max_font">
+<h3>_max...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>적재 가능한 최대 글꼴 수를 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">외부 변수(int형 변수)
+extern int _maxauxfont;
+extern int _maxegrfont;
+extern int _maxengfont;
+extern int _maxhgrfont;
+extern int _maxhanfont;
+extern int _maxkssfont;</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>외부 글꼴 파일을 load...font... 함수로 적재(load)할 때, 동시에 적재 가능한 최대 글꼴 수를 지정한다. _max...font의 값은 사용자가 임의로 변경할 수 있는데, 변경하는 시점은 load...font... 함수를 최초로 호출하기 이전이어야 한다.</p>
+<p>_max...font에 대응하는 글꼴, 내정값 및 내정값에 따른 식별 번호의 범위는 다음 표와 같다.</p>
+<table class="box"><tr><td>외부 변수</td><td>글꼴 종류</td><td>내정값</td><td>식별 번호</td></tr><tr><td><a href="font.html#max_font">_maxauxfont</a><br><a href="font.html#max_font">_maxegrfont</a><br><a href="font.html#max_font">_maxengfont</a><br><a href="font.html#max_font">_maxhanfont</a><br><a href="font.html#max_font">_maxhgrfont</a><br><a href="font.html#max_font">_maxkssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td><td>4<br>4<br>8<br>8<br>4<br>4</td><td>0 ～ 3<br>0 ～ 3<br>0 ～ 7<br>0 ～ 7<br>0 ～ 3<br>0 ～ 3</td></tr></table>
+<p>load...font... 함수는 최초로 호출될 때 _max...font의 값을 참조하여 글꼴 정보를 저장하는 데 쓰일 메모리를 할당한다. 이 메모리는 프로그램이 종료될 때까지 유지되며, 그 이전에 해제할 수 없다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">load...font...</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>최초로 load...font... 함수를 호출한 이후에 _max...font의 값을 변경하는 것은 아무런 효과가 없다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">_maxengfont = 12;
+if (<a href="font.html#load_font">loadengfont</a>(0, "engmd1.fnt") == <a href="out.html#ERROR">ERROR</a>)
+    <a href="out.html#puterr">puterr</a>("Font file not found!", 1);</pre>
+<p>동시에 적재 가능한 최대 영문 글꼴의 개수 12개로 설정하고, engmd1.fnt라는 영문 글꼴에 식별 번호 0을 부여하여 적재한다. 여기서 반드시 최초로 <a href="font.html#load_font">loadengfont</a> 함수를 호출한 것이어야 설정한 _maxengfont값이 의미가 있다.</p>
+<p>이렇게 하면 loadengfont는 글꼴 정보를 저장하는 데 쓸 메모리를 할당한다. 만약 한글 라이브를 초기화한 직후에(정확히는 사용자가 메모리를 할당하기 이전에) 이와 같이 해 주면, 내부적으로 메모리를 할당함으로써 메모리가 단편화(fragment)되는 일을 피할 수 있다.</p>
+</div>
+</section>
+<section class="entry" id="maxstore_font">
+<h3>_maxstore...font</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>대피 가능한 최대 글꼴 수를 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">외부 변수(int형 변수)
+extern int _maxstoreauxfont;
+extern int _maxstoreegrfont;
+extern int _maxstoreengfont;
+extern int _maxstorehgrfont;
+extern int _maxstorehanfont;
+extern int _maxstorekssfont;</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>등록 또는 적재된 글꼴을 store...font 함수로 대피시킬 때, 대피시킬 수 있는 글꼴 정보의 최대 개수를 지정한다. _maxstore...font의 값은 사용자가 임의로 변경할 수 있는데, 변경하는 시점은 store...font 함수를 최초로 호출하기 이전이어야 한다. _maxstore...font에 대응하는 함수, 글꼴 종류 및 내정값은 다음 표와 같다.</p>
+<table class="box"><tr><td>외 부  변 수</td><td>대응 함수</td><td>글 꼴  종 류</td><td>내정값</td></tr><tr><td><a href="font.html#maxstore_font">_maxstoreauxfont</a><br><a href="font.html#maxstore_font">_maxstoreegrfont</a><br><a href="font.html#maxstore_font">_maxstoreengfont</a><br><a href="font.html#maxstore_font">_maxstorehanfont</a><br><a href="font.html#maxstore_font">_maxstorehgrfont</a><br><a href="font.html#maxstore_font">_maxstorekssfont</a></td><td><a href="font.html#store_font">storeauxfont</a><br><a href="font.html#store_font">storeegrfont</a><br><a href="font.html#store_font">storeengfont</a><br><a href="font.html#store_font">storehanfont</a><br><a href="font.html#store_font">storehgrfont</a><br><a href="font.html#store_font">storekssfont</a></td><td>영문 보조 글꼴<br>영문 그래픽 글꼴<br>영문 글꼴<br>한글 글꼴<br>한글 그래픽 글꼴<br>KS 특수 문자 글꼴</td><td>4<br>4<br>8<br>8<br>4<br>4</td></tr></table>
+<p>store...font 함수는 최초로 호출될 때 _maxstore...font의 값을 참조하여 글꼴 정보를 대피시키는 데 쓰일 내부 스택을 위한 메모리를 할당한다. 이 메모리는 프로그램이 종료될 때까지 유지되며 그 이전에 해제할 수 없다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">store...font</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>최초로 store...font 함수를 호출한 이후에 _maxstore...font의 값을 변경하는 것은 아무런 효과가 없다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">_maxstoreengfont = 20;
+<a href="font.html#store_font">storeengfont</a>();
+<a href="font.html#restore_font">restoreengfont</a>();</pre>
+<p>영문 글꼴 정보를 최대 20개까지 대피시킬 수 있도록 한 다음에, 아무 영문 글꼴이나 일시적으로 대피시켰다가 곧바로 복구한다. 그럼으로써 <a href="font.html#store_font">storeengfont</a> 함수가 내부 스택을 할당하도록 한다. 이 작업을 한글 라이브 초기화 직후에(정확히는 사용자가 메모리를 할당하기 이전에) 행하면, 내부 스택을 할당함에 따라 메모리가 단편화(fragment)되는 현상을 없앨 수 있다.</p>
+</div>
+</section>
+<h2 id="ch제3장">제3장 상수</h2>
+<section class="entry" id="DEF_FONT">
+<h3>DEF...FONT</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>내정 내장 글꼴을 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">매크로 상수
+#define DEFHANFONT <a href="font.html#FNT">FNT16_HAN10MD1</a>
+#define DEFENGFONT <a href="font.html#FNT">FNT16_ENGMD1</a></pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">haninit.h, hanlib.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>내정 글꼴(default font)을 지정한다. 주로 <a href="out.html#inithanlib">inithanlib</a> 함수에 지정하여 초기화에 필요한 한글 및 영문 글꼴을 설정하는 데 쓰이며, 굳이 특정한 한영 글꼴을 지정할 필요가 없을 때 사용하면 편리하다. 이 내정 글꼴들은 둘 다 실행 파일에 링크되는 내장(linked-in) 글꼴이다. 그리고 한글 및 영문 글꼴 모두 16 크기의 명조체이다. 그 이외의 글꼴에 대해서는 FNT...와 FSG...의 설명을 참고한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#inithan">inithan</a>(초기화), <a href="out.html#inithanlib">inithanlib</a>(출력), register...font</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">FNT..., FSG...</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">#include "hanlib.h"
+
+    <a href="out.html#inithanlib">inithanlib</a>(STDMODE, HANDETECT, DEFHANFONT, DEFENGFONT);</pre>
+<p>위의 예는 초기화할 때 16 크기의 명조체인 DEFHANFONT와 DEFENGFONT를 글꼴로 설정한다.</p>
+</div>
+</section>
+<section class="entry" id="FNT">
+<h3>FNT...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>내장 표준 글꼴을 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">매크로 상수
+
+① <a href="font.html#register_font">registerhanfont</a> 함수의 매개 변수
+
+#define FNT16_HAN10MD1  (&amp;_han10md1)
+#define FNT16_HAN8MD1   (&amp;_han8md1)
+#define FNT16_HAN8MD2   (&amp;_han8md2)
+#define FNT16_HAN8GD1   (&amp;_han8gd1)
+#define FNT16_HAN8GS1   (&amp;_han8gs1)
+#define FNT16_HAN8GD2   (&amp;_han8gd2)
+#define FNT16_HAN8GS2   (&amp;_han8gs1)
+#define FNT16_HAN8GD3   (&amp;_han8gd3)
+#define FNT16_HAN412GS1 (&amp;_han412gs1)
+#define FNT16_HAN213GD1 (&amp;_han213gd1)
+#define FNT16_HAN212MD1 (&amp;_han212md1)
+#define FNT16_HAN212GD1 (&amp;_han212gd1)
+#define FNT16_HAN113GD1 (&amp;_han113gd1)
+#define FNT16_HAN121GD1 (&amp;_han121gd1)
+
+#define FNT24_HAN7MD1 (&amp;_han7md1_font24)  /* 명조체 */
+#define FNT24_HAN7GD1 (&amp;_han7gd1_font24)  /* 고딕체 */
+#define FNT24_HAN5GD1 (&amp;_han5gd1_font24)  /* 샘물체 */
+
+#define FNT24_DEFHAN FNT24_HAN7MD1
+
+② <a href="font.html#register_font">registerengfont</a> 함수의 매개 변수
+
+#define FNT16_ENGMD1 _ENGMD1_font
+#define FNT16_ENGMD2 _ENGMD2_font
+#define FNT16_ENGMD3 _ENGMD3_font
+#define FNT16_ENGMD4 _ENGMD4_font
+#define FNT16_ENGGD5 _ENGGD5_font
+#define FNT16_ENGMD6 _ENGMD6_font
+#define FNT16_ENGGS6 _ENGGS6_font
+
+#define FNT24_DEFENG NULL
+
+③ <a href="font.html#register_font">registerauxfont</a> 함수의 매개 변수
+
+#define FNT16_ENGAUX1 _ENGAUX1_font  /* 명조체   */
+#define FNT16_ENGAUX2 _ENGAUX2_font  /* 고딕체   */
+#define FNT16_ENGAUX3 _ENGAUX3_font  /* 위첨자   */
+#define FNT16_ENGAUX4 _ENGAUX4_font  /* 아래첨자 */
+#define FNT16_ENGAUX5 _ENGAUX5_font  /* 이탤릭체 */
+#define FNT16_ENGAUX6 _ENGAUX6_font  /* 필기체   */
+
+#define FNT24_ENGAUX1 _ENGAUX1_font24  /* 명조체   */
+#define FNT24_ENGAUX2 _ENGAUX2_font24  /* 고딕체   */
+#define FNT24_ENGAUX3 _ENGAUX3_font24  /* 위첨자   */
+#define FNT24_ENGAUX4 _ENGAUX4_font24  /* 아래첨자 */
+#define FNT24_ENGAUX5 _ENGAUX5_font24  /* 이탤릭체 */
+#define FNT24_ENGAUX6 _ENGAUX6_font24  /* 필기체   */
+
+④ <a href="font.html#register_font">registerhgrfont</a> 함수의 매개 변수
+
+#define FNT16_HGR1 _HGR1_font
+#define FNT16_ISPC _ISPC_font
+
+#define FNT24_ISPC _ISPC_font24
+
+⑤ <a href="font.html#register_font">registeregrfont</a> 함수의 매개 변수
+
+#define FNT16_EGR1 _EGR1_font
+#define FNT16_EGR2 _EGR2_font
+#define FNT16_EGR3 _EGR3_font
+#define FNT16_EGR4 _EGR4_font
+#define FNT16_EGR5 _EGR5_font
+#define FNT16_EGR6 _EGR6_font
+
+⑥ <a href="font.html#register_font">registerkssfont</a> 함수의 매개 변수
+
+#define FNT16_KSS1 _KSS1_font
+#define FNT16_IKS  _IKS_font
+
+#define FNT24_IKS _IKS_font24</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>inithanlib이나 register...font 함수 등에 내장(linked-in) 표준 글꼴을 지정한다. 다음 표는 표준 글꼴 중에서 한글과 영문 글꼴들이다.</p>
+<table class="box"><tr><td>글꼴 종류</td><td>매크로 상수</td><td>크기</td><td>글꼴명</td></tr><tr><td>한글 글꼴</td><td><a href="font.html#FNT">FNT16_HAN10MD1</a><br><a href="font.html#FNT">FNT16_HAN8MD1</a><br><a href="font.html#FNT">FNT16_HAN8MD2</a><br><a href="font.html#FNT">FNT16_HAN8GD1</a><br><a href="font.html#FNT">FNT16_HAN8GS1</a><br><a href="font.html#FNT">FNT16_HAN8GD2</a><br><a href="font.html#FNT">FNT16_HAN8GS2</a><br><a href="font.html#FNT">FNT16_HAN8GD3</a><br><a href="font.html#FNT">FNT16_HAN412GS1</a><br><a href="font.html#FNT">FNT16_HAN213GD1</a><br><a href="font.html#FNT">FNT16_HAN212MD1</a><br><a href="font.html#FNT">FNT16_HAN212GD1</a><br><a href="font.html#FNT">FNT16_HAN113GD1</a><br><a href="font.html#FNT">FNT16_HAN121GD1</a></td><td>16</td><td>10× 4× 4벌 명조체 복선 1<br>8× 4× 4벌 명조체 복선 1<br>8× 4× 4벌 명조체 복선 2<br>8× 4× 4벌 고딕체 복선 1<br>8× 4× 4벌 고딕체 단선 1<br>8× 4× 4벌 고딕체 복선 2<br>8× 4× 4벌 고딕체 복선 2<br>8× 4× 4벌 고딕체 복선 3<br>4× 1× 2벌 신고딕체<br>2× 1× 3벌<br>2× 1× 2벌 빨래꼴 명조<br>2× 1× 2벌 빨래꼴 고딕<br>1× 1× 3벌 샘물체 고딕<br>1× 2× 1벌</td></tr><tr><td></td><td><a href="font.html#FNT">FNT24_HAN7MD1</a><br><a href="font.html#FNT">FNT24_HAN7GD1</a><br><a href="font.html#FNT">FNT24_HAN5GD1</a></td><td>24</td><td>7× 2× 3벌 명조체 복선 1<br>7× 2× 2벌 고딕체 복선 1<br>5× 2× 2벌 고딕체 복선 1</td></tr><tr><td>영문 글꼴</td><td><a href="font.html#FNT">FNT16_ENGMD1</a><br><a href="font.html#FNT">FNT16_ENGMD2</a><br><a href="font.html#FNT">FNT16_ENGMD3</a><br><a href="font.html#FNT">FNT16_ENGMD4</a><br><a href="font.html#FNT">FNT16_ENGGD5</a><br><a href="font.html#FNT">FNT16_ENGMD6</a><br><a href="font.html#FNT">FNT16_ENGGS6</a></td><td>16</td><td>명조체 복선 1 - 다벌체용<br>명조체 복선 2<br>명조체 복선 3 - 단벌체용<br>명조체 복선 4<br>고딕체 복선 5 - 단벌체용<br>명조체 복선 6<br>고딕체 단선 6</td></tr></table>
+<p>참고로, 표의 매크로 상수명에서 HAN, ENG 등은 글꼴의 종류를, M과 G는 명조, 고딕 등의 서체를, S와 D는 단선, 복선 등의 선 굵기를 의미한다. 한글 글꼴에서 중간 숫자는 벌 수(중성·종성의 벌 수가 모두 4일 때에는 초성 벌 수만 표시)를, 끝 숫자는 일련 번호를 뜻한다. 그리고 다벌체와 단벌체는 중성이 각각 4벌, 1벌인 글꼴을 일컫는다. 가장 많이 쓰이는 한글 및 영문 글꼴은 표에 강조 문자로 표시해 놓았으며, 그 글꼴 조합은 명조체의 경우에 FNT16_HAN10MD1(== <a href="font.html#DEF_FONT">DEFHANFONT</a>), FNT16_ENGMD1(== <a href="font.html#DEF_FONT">DEFENGFONT</a>)이고, 고딕체의 경우에 HAN8GD1, ENGMD1이며, 단벌체인 샘물체류의 경우에 HAN212GD1, ENGMD3이다. 다음 표는 표준 글꼴 중에서 그래픽, 영문 보조 및 KS 특수 문자 글꼴들을 나타낸다.</p>
+<table class="box"><tr><td>글꼴 종류</td><td>16 크기</td><td>24 크기</td></tr><tr><td>한글 그래픽 글꼴</td><td><a href="font.html#FNT">FNT16_HGR1</a><br><a href="font.html#FNT">FNT16_ISPC</a></td><td><a href="font.html#FNT">FNT24_ISPC</a></td></tr><tr><td>영문 그래픽 글꼴</td><td><a href="font.html#FNT">FNT16_EGR1</a><br><a href="font.html#FNT">FNT16_EGR2</a><br><a href="font.html#FNT">FNT16_EGR3</a><br><a href="font.html#FNT">FNT16_EGR4</a><br><a href="font.html#FNT">FNT16_EGR5</a><br><a href="font.html#FNT">FNT16_EGR6</a></td><td>미제공</td></tr><tr><td>영문 보조 글꼴</td><td><a href="font.html#FNT">FNT16_ENGAUX1</a><br><a href="font.html#FNT">FNT16_ENGAUX2</a><br><a href="font.html#FNT">FNT16_ENGAUX3</a><br><a href="font.html#FNT">FNT16_ENGAUX4</a><br><a href="font.html#FNT">FNT16_ENGAUX5</a><br><a href="font.html#FNT">FNT16_ENGAUX6</a></td><td><a href="font.html#FNT">FNT24_ENGAUX1</a><br><a href="font.html#FNT">FNT24_ENGAUX2</a><br><a href="font.html#FNT">FNT24_ENGAUX3</a><br><a href="font.html#FNT">FNT24_ENGAUX4</a><br><a href="font.html#FNT">FNT24_ENGAUX5</a><br><a href="font.html#FNT">FNT24_ENGAUX6</a></td></tr><tr><td>KS 특수 문자 글꼴</td><td><a href="font.html#FNT">FNT16_KSS1</a><br><a href="font.html#FNT">FNT16_IKS</a></td><td><a href="font.html#FNT">FNT24_IKS</a></td></tr></table>
+<p>한글 그래픽 글꼴은 구 NKP 한글에서 쓰인 2바이트 크기의 128개 그래픽 문자들이고, 영문 그래픽 글꼴은 1바이트 코드값이 0x80~0xff 범위인 128개의 특수 문자들이다. 영문 보조 글꼴은 1바이트 코드값이 0x21~0x7e인 ASCII 문자들이고, KS 특수 문자 글꼴은 KS 및 KSSM 코드에 정의되어 있는 1128자 분량의 특수 문자들이다. 참고로, 그래픽 문자와 특수 문자는 서로 같은 의미이다.</p>
+<p>그리고 매크로 상수명이 FNT..._I...인 글꼴들은 통신 프로그램인 이야기 6.1에서 제공되는 특수 문자들이다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="out.html#inithanlib">inithanlib</a>(출력), register...font</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">DEF...FONT, FSG...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t</p>
+</div>
+</section>
+<section class="entry" id="FSG">
+<h3>FSG...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>내장 글꼴 세그먼트를 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">매크로 상수
+#define FSG16_HGMJ (&amp;_hgmj16_fontseg)
+#define FSG16_HGGT (&amp;_hggt16_fontseg)
+#define FSG16_HGSM (&amp;_hgsm16_fontseg)
+#define FSG16_HGPG (&amp;_hgpg16_fontseg)
+#define FSG24_HGMJ (&amp;_hgmj24_fontseg)
+#define FSG24_HGGT (&amp;_hggt24_fontseg)
+#define FSG24_HGSM (&amp;_hgsm24_fontseg)
+#define FSG24_HGPG (&amp;_hgpg24_fontseg)
+
+#define FSG16_ENMJ _ENMJ16_fontseg
+#define FSG16_ENGT _ENGT16_fontseg
+#define FSG16_ENSS _ENSS16_fontseg
+#define FSG16_ENPG _ENPG16_fontseg
+#define FSG24_ENMJ _ENMJ24_fontseg
+#define FSG24_ENGT _ENGT24_fontseg
+#define FSG24_ENSS _ENSS24_fontseg
+#define FSG24_ENPG _ENPG24_fontseg
+
+#define FSG16_DEFHAN FSG16_HGMJ
+#define FSG24_DEFHAN FSG24_HGMJ
+
+#define FSG16_DEFENG FSG16_ENMJ
+#define FSG24_DEFENG FSG24_ENMJ</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfntsg.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>내장(linked-in) 글꼴 세그먼트를 지정한다. 글꼴 세그먼트는 한글 2.1의 비트맵 글꼴 구조를 가지는 16 또는 24 크기의 글꼴을 뜻한다. 내장 글꼴 세그먼트는 글꼴 세그먼트 파일(*.FSG)에서 선두 128바이트의 헤더가 제외된 구조를 가지며, 라이브러리 파일 libhanla.a에 포함되어 있다.</p>
+<p>글꼴 세그먼트는 한글의 경우에 글꼴을 표현하는 데 충분한 만큼의 벌 수가 있으므로 조합된 글꼴이 미려하다. 예를 들어 초성은 최대 14벌까지 있다. 다만 벌 수가 많으므로 당연히 메모리를 상당히 많이 차지한다는 단점이 있다. 다음 표는 한글 및 영문 글꼴 세그먼트들을 나열한 것이다.</p>
+<table class="box"><tr><td>글꼴 종류</td><td>매크로 상수</td><td>크기</td><td>글꼴명</td></tr><tr><td>한글 글꼴</td><td><a href="font.html#FSG">FSG16_HGMJ</a><br><a href="font.html#FSG">FSG16_HGGT</a><br><a href="font.html#FSG">FSG16_HGSM</a><br><a href="font.html#FSG">FSG16_HGPG</a></td><td>16</td><td>명조체<br>고딕체<br>샘물체<br>필기체</td></tr><tr><td></td><td><a href="font.html#FSG">FSG24_HGMJ</a><br><a href="font.html#FSG">FSG24_HGGT</a><br><a href="font.html#FSG">FSG24_HGSM</a><br><a href="font.html#FSG">FSG24_HGPG</a></td><td>24</td><td>명조체<br>고딕체<br>샘물체<br>필기체</td></tr><tr><td>영문 글꼴</td><td><a href="font.html#FSG">FSG16_ENMJ</a><br><a href="font.html#FSG">FSG16_ENGT</a><br><a href="font.html#FSG">FSG16_ENSS</a><br><a href="font.html#FSG">FSG16_ENPG</a></td><td>16</td><td>명조체<br>고딕체<br>샘물체<br>필기체</td></tr><tr><td></td><td><a href="font.html#FSG">FSG24_ENMJ</a><br><a href="font.html#FSG">FSG24_ENGT</a><br><a href="font.html#FSG">FSG24_ENSS</a><br><a href="font.html#FSG">FSG24_ENPG</a></td><td>24</td><td>명조체<br>고딕체<br>샘물체<br>필기체</td></tr></table>
+<p>다음의 매크로 상수 FSG..._DEF...는 글꼴의 크기와 종류별로 마련된 내정 글꼴 세그먼트들이다. 이 글꼴들은 특별히 글꼴 종류를 지정할 필요가 없을 때 사용한다. 이 상수들은 주로 <a href="out.html#inithanlib">inithanlib</a> 함수에 지정하는 데 쓰인다.</p>
+<div class="lines">∘  FSG16_DEFHAN: 16 크기의 내정 한글 글꼴 세그먼트
+∘  FSG16_DEFENG: 16 크기의 내정 영문 글꼴 세그먼트
+∘  FSG24_DEFHAN: 24 크기의 내정 한글 글꼴 세그먼트
+∘  FSG24_DEFENG: 24 크기의 내정 영문 글꼴 세그먼트</div>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="out.html#inithanlib">inithanlib</a>(출력), register...font</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">DEF...FONT, FNT...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t</p>
+</div>
+</section>
+<section class="entry" id="HINFO">
+<h3>HINFO...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>한글 표준 글꼴의 글꼴 구조 정보를 지정한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">매크로 상수
+#define HINFO10X4X4 (&amp;_hinfo10x4x4)
+#define HINFO8X4X4 (&amp;_hinfo8x4x4)
+#define HINFO7X2X3 (&amp;_hinfo7x2x3)
+#define HINFO7X2X2 (&amp;_hinfo7x2x2)
+#define HINFO5X2X2 (&amp;_hinfo5x2x2)
+#define HINFO4X1X2 (&amp;_hinfo4x1x2)
+#define HINFO2X1X3 (&amp;_hinfo2x1x3)
+#define HINFO2X1X2 (&amp;_hinfo2x1x2)
+#define HINFO1X1X3 (&amp;_hinfo1x1x3)
+#define HINFO1X2X1 (&amp;_hinfo1x2x1)</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfont.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>한글 표준 글꼴의 글꼴 구조 정보를 지정한다. 주로 <a href="font.html#load_font">loadhanfont</a>... 함수에 한글 표준 글꼴과 더불어 지정된다. 한글 표준 글꼴 파일 내에는 글꼴 구조에 대한 정보가 내장되어 있지 않기 때문에 반드시 HINFO...를 지정해 주어야 한다.</p>
+<p>다음 표는 한글 표준 글꼴의 구조에 따라 지정할 기정의 매크로 상수들을 나열한 것이다.</p>
+<table class="box"><tr><td>매크로 상수</td><td>초성</td><td>중성</td><td>종성</td></tr><tr><td><a href="font.html#HINFO">HINFO10X4X4</a><br><a href="font.html#HINFO">HINFO8X4X4</a><br><a href="font.html#HINFO">HINFO7X2X3</a><br><a href="font.html#HINFO">HINFO7X2X2</a><br><a href="font.html#HINFO">HINFO5X2X2</a><br><a href="font.html#HINFO">HINFO4X1X2</a><br><a href="font.html#HINFO">HINFO2X1X3</a><br><a href="font.html#HINFO">HINFO2X1X2</a><br><a href="font.html#HINFO">HINFO1X1X3</a><br><a href="font.html#HINFO">HINFO1X2X1</a></td><td>10벌<br>8벌<br>7벌<br>7벌<br>5벌<br>4벌<br>2벌<br>2벌<br>1벌<br>1벌</td><td>4벌<br>4벌<br>2벌<br>2벌<br>2벌<br>1벌<br>1벌<br>1벌<br>1벌<br>2벌</td><td>4벌<br>4벌<br>3벌<br>2벌<br>2벌<br>2벌<br>3벌<br>2벌<br>3벌<br>1벌</td></tr></table>
+<p>이 표에서 주로 글꼴 구조는 초·중·종성의 벌 수에 따라 정해지며 글꼴 크기는 상관없음에 유의한다.</p>
+<p>매크로 상수 HINFO...의 실제인 외부 변수 _hinfo...는 아래와 같이 헤더 파일에 선언되어 있다.</p>
+<p>extern haninfo_t _hinfo...;</p>
+<p>위에서 haninfo_t형은 다음과 같이 정의되어 있는 구조체이다.</p>
+<p>typedef struct {</p>
+<pre class="code">byte <a href="out.html#han_t">initial</a>, medial, final;
+fontindex_t fontindex;</pre>
+<p>} haninfo_t;</p>
+<p>멤버 <a href="out.html#han_t">initial</a>, medial, final은 각각 초성, 중성, 종성의 벌 수이다. 그리고 fontindex는 한글 글꼴의 조합표를 가지는 삼차원 배열을 가리키는 포인터이다. fontindex_t형의 정의는 다음과 같다.</p>
+<p>typedef const byte (*fontindex_t)[2][MAXFONTINDEX + 1];</p>
+<p>멤버 fontindex에는 한글 표준 글꼴의 벌 수에 따라 기정의되어 있는 조합표인 외부 변수 _fontindex...가 주로 지정된다. 자세한 사항은 해당 설명을 참고한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel">load...font...</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel">_fontindex...</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t, haninfo_t</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>다음은 8× 4× 4벌 한글 표준 글꼴에 대응하는 매크로 상수 HINFO8X4X4의 실제인 외부 변수 _hinfo8x4x4의 정의 내용이다.</p>
+<p>haninfo_t _hinfo8x4x4 = {8, 4, 4, <a href="font.html#fontindex">_fontindex8x4x4</a>};</p>
+</div>
+</section>
+<h2 id="ch제4장">제4장 자료형</h2>
+<section class="entry" id="font_t">
+<h3>...font_t</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>내장 글꼴의 자료형을 정의한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">형 정의
+typedef hanfontinfo_t *hanfont_t;
+typedef linkedin_font_t engfont_t;
+typedef linkedin_font_t auxfont_t;
+typedef linkedin_font_t hgrfont_t;
+typedef linkedin_font_t egrfont_t;
+typedef linkedin_font_t kssfont_t;
+typedef linkedin_font_t usrfont_t;
+typedef linkedin_font_t hjafont_t;</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanfnt24.h, hanfntsg.h, hanfont.h, hantypes.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>내장 글꼴(linked-in font)의 자료형을 정의한다. 한글을 제외한 나머지 모든 글꼴들은 아래와 같이 정의되어 있는 linkedin_font_t형을 재정의한 것이다. linkedin_font_t형은 링크되어 있는 내장 글꼴의 선두 바이트를 가리키는 포인터를 의미한다.</p>
+<p>typedef void *linkedin_font_t;</p>
+<p>한글 글꼴의 자료형인 hanfont_t형은 한글 글꼴의 구조 정보를 가지는 아래와 같은 hanfontinfo_t형 구조체를 가리키는 포인터로 정의되어 있다.</p>
+<p>typedef struct {</p>
+<pre class="code">linkedin_font_t header;
+linkedin_font_t body;
+fontindex_t fontindex;
+byte <a href="out.html#han_t">initial</a>, medial, final;</pre>
+<p>} hanfontinfo_t;</p>
+<p>한글 글꼴 세그먼트의 경우에 header는 내장되어 있는 글꼴 헤더의 선두 바이트를 가리키는 포인터이고 나머지 멤버는 항상 NULL 또는 0의 값을 가진다.</p>
+<p>한글 표준 글꼴의 경우에 header는 항상 NULL이고, body는 내장되어 있는 글꼴의 선두 바이트를 가리키는 포인터, fontindex는 한글 글꼴의 조합표를 가지는 삼차원 배열을 가리키는 포인터이다. 그리고 <a href="out.html#han_t">initial</a>, medial, final은 각각 초성, 중성, 종성의 벌 수이다. fontindex_t형의 정의는 다음과 같다.</p>
+<p>typedef const byte (*fontindex_t)[2][MAXFONTINDEX + 1];</p>
+<p>멤버 fontindex에는 한글 표준 글꼴의 벌 수에 따라 기정의되어 있는 조합표인 외부 변수 _fontindex...가 주로 지정된다. 자세한 사항은 해당 설명을 참고한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#inithan">inithan</a>(초기화), <a href="out.html#inithanlib">inithanlib</a>(출력), load...font..., get...font, register...font</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel">_fontindex...</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">FNT..., FSG..., HINFO...</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>다음은 16 크기의 8× 4× 4벌 명조체 한글 표준 글꼴 중의 하나에 대응하는 매크로 상수 FNT16_HAN8MD1의 실제인 외부 변수 _han8md1의 정의 내용이다.</p>
+<p>extern byte _HAN8MD1_font[344][FS16X16];  ←  hanfont.h에 선언</p>
+<p>hanfontinfo_t _han8md1 = {</p>
+<pre class="code">    NULL, _HAN8MD1_font, <a href="font.html#fontindex">_fontindex8x4x4</a>, 8, 4, 4
+};</pre>
+<p>위에서 _HAN8MD1_font는 링크되어 있는 글꼴(배열)의 선두를 의미한다. 이 때 배열명이 수식 등에서 쓰이면 그 배열의 선두를 가리키는 포인터값으로 변환됨을 상기한다.</p>
+<p>다음은 16 크기의 명조체 한글 글꼴 세그먼트에 대응하는 매크로 상수 FSG16_HGMJ의 실제인 _hgmj16_fontseg의 정의 내용이다.</p>
+<p>extern byte _HGMJ16_fontseg[];  ←  hanfntsg.h에 선언</p>
+<p>hanfontinfo_t _hgmj16_fontseg = {</p>
+<pre class="code">    _HGMJ16_fontseg, NULL, NULL, 0, 0, 0
+};</pre>
+<p>이상과 같은 정의 내용과 비교하여, 새로운 내장 한글 글꼴을 register...font 등의 함수로 등록하고자 할 때 필요한 한글 글꼴의 구조 정보를 정의하는 데 참고한다. 예를 들어서 앞에서 예로 든 _han8md1을 직접 사용하여 등록하려면 다음과 같이 한다.</p>
+<pre class="code"><a href="font.html#register_font">registerhanfont</a>(&amp;_han8md1);</pre>
+</div>
+</section>
+</main>
+</div>
+<script src="search.js"></script>
+<script src="doc.js"></script>
+</body>
+</html>

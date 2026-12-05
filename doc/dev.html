@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초기화·링크 라이브러리 - 한라프로 3.0 DJGPP 판</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top">
+<a class="home" href="index.html">한라프로 3.0 <small>DJGPP 판</small></a>
+<div class="search"><input id="q" type="search" placeholder="함수, 변수, 상수, 낱말 찾기 (/ 누르기)" autocomplete="off"><div id="results"></div></div>
+</header>
+<div class="wrap">
+<nav class="side"><ul><li class="top"><a href="index.html">차례</a></li>
+<li class="guide"><a href="readme.html">먼저 읽어 보기</a></li>
+<li class="guide"><a href="install.html">설치와 컴파일</a></li>
+<li class="guide"><a href="examples.html">예제 컴파일 방법</a></li>
+<li class="guide"><a href="source.html">소스 컴파일과 라이브러리화</a></li>
+<li class="guide"><a href="port.html">DJGPP 판에서 달라진 점</a></li>
+<li class="part"><a href="out.html">출력 라이브러리</a></li>
+<li class="part"><a href="in.html">입력 라이브러리</a></li>
+<li class="part"><a href="font.html">글꼴 라이브러리</a></li>
+<li class="part"><a href="mouse.html">마우스 라이브러리</a></li>
+<li class="part"><a href="win.html">창출력 라이브러리</a></li>
+<li class="part"><a href="dev.html" class="cur">초기화·링크 라이브러리</a></li>
+<li class="top"><a href="names.html">찾아보기</a></li></ul></nav>
+<main>
+<h1>초기화·링크 라이브러리 <small>Initialization·Link Library</small></h1>
+<div class="toc"><ul>
+<li><a href="#ch제1장">제1장 함수</a><ul class="names">
+<li><a href="#changehan">changehan</a></li>
+<li><a href="#closehan">closehan</a></li>
+<li><a href="#inithan">inithan</a></li>
+<li><a href="#LINK">LINK_...</a></li>
+<li><a href="#SELECT">SELECT_...</a></li>
+</ul></li>
+<li><a href="#ch제2장">제2장 외부 변수</a><ul class="names">
+<li><a href="#hookclosehan">_hookclosehan</a></li>
+</ul></li>
+</ul></div>
+<h2 id="ch제1장">제1장 함수</h2>
+<section class="entry" id="changehan">
+<h3>changehan</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>그래픽 모드를 변경한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void changehan(initmode_t initmode, int hanmode,
+               <a href="win.html#window_t">window_t</a> *defwin);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">haninit.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>그래픽 모드를 변경한다. changehan을 호출하면, 일단 한글 라이브가 종료된 다음에 다시 지정된 방식으로 초기화된다.</p>
+<p>매개 변수 initmode와 hanmode를 지정하는 방법은 <a href="out.html#inithanlib">inithanlib</a> 함수와 동일하므로 그 설명을 참고한다.</p>
+<p>매개 변수 defwin에는 그래픽 모드를 변경한 후에 내정 출력창의 속성 초기화에 참조될 출력창을 지정한다. 속성(출력창 정보) 중에서 출력창 경계는 전화면의 경계로 초기화되고, 나머지들은 defwin이 가리키는 출력창의 속성을 그대로 물려받는다. 즉, 속성값들이 defwin으로부터 복사된다. 만약 defwin에 NULL을 지정하면 내정 출력창의 모든 속성이 내정값으로 초기화된다. 그 내정값은 <a href="win.html#hsetwindow">hsetwindow</a>... 함수 설명을 참조한다.</p>
+<p>한글 라이브가 초기화되어 있지 않은 상태에서 changehan이 호출되면 아무 일도 하지 않는다.</p>
+<p>changehan은 <a href="out.html#inithanlib">inithanlib</a> 함수와 달리 저수준 장치 구동 함수들을 자동으로 링크시키고 선택해 주지 않는다. 만약 저수준 함수들을 자동으로 링크시키고 선택해 주려면 <a href="dev.html#closehan">closehan</a> 함수로 한글 라이브를 종료시킨 다음에 inithanlib으로 한글 라이브를 재초기화한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#closehan">closehan</a>, <a href="out.html#hgraphresult">hgraphresult</a>(출력), <a href="win.html#hsetwindow">hsetwindow</a>...(창출력), <a href="dev.html#inithan">inithan</a>, <a href="out.html#inithanlib">inithanlib</a>(출력), <a href="mouse.html#meq_close">meq_close</a>(마우스), <a href="mouse.html#mou_close">mou_close</a>(마우스)</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel"><a href="out.html#allowmodesetting">_allowmodesetting</a>(출력), <a href="out.html#hanmode">_hanmode</a>(출력), <a href="out.html#isgraphmode">_isgraphmode</a>(출력), <a href="out.html#isstdmode">_isstdmode</a>(출력), <a href="out.html#page">_page</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel"><a href="win.html#DEFWIN">DEFWIN</a>(창출력)</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">initmode_t(출력), <a href="win.html#window_t">window_t</a>(창출력)</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p><a href="out.html#inithanlib">inithanlib</a> 함수는 저수준 장치 구동 함수들을 자동으로 링크시켜 주지만, changehan은 <a href="dev.html#inithan">inithan</a> 함수처럼 저수준 함수들을 자동으로 링크시켜 주지 않는다. 그러므로 사용자가 저수준 함수들을 직접 링크시켜 주어야 한다. 안 그러면, 어느 순간엔가 "Fatal error: Switch not selected"와 같은 실행시 오류(run-time error) 메시지가 텍스트 화면에 출력되고 프로그램 실행이 중단되어 버린다.</p>
+<p>다만 변경될 그래픽 모드와 이전 모드의 최대 색상수가 동일하다면, 이미 필요한 저수준 함수들이 링크되어 있는 상태가 되므로, 사용자가 별도로 링크시켜 줄 필요는 없다. 예를 들어 이전의 모드가 HANVGA이고 변경될 모드가 HANSVGA800LO라면, 두 그래픽 모드의 최대 색상수가 16개로 똑같기 때문에, 사용자가 저수준 함수들을 직접 링크시킬 필요가 없다.</p>
+<p>inithanlib과 마찬가지로 changehan을 호출한 후에도 반드시 <a href="out.html#hgraphresult">hgraphresult</a> 함수를 써서 그래픽 모드가 제대로 변경되었는지 확인해야 한다. 자세한 사항은 inithanlib의 주의를 참고한다.</p>
+<p>changehan 함수는 마우스 이벤트 핸들러나 마우스 이벤트 큐를 자동적으로 종료시켜 주지 않는다. 따라서 changehan 전후에 마우스 종료 및 재초기화를 반드시 해 주어야 한다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code"><a href="out.html#inithanlib">inithanlib</a>(STDMODE, HANVGA, <a href="font.html#DEF_FONT">DEFHANFONT</a>, <a href="font.html#DEF_FONT">DEFENGFONT</a>);
+if (<a href="out.html#hgraphresult">hgraphresult</a>(true) &lt; <a href="out.html#ERROR">NOERROR</a>) ......
+......
+changehan(HIRESSTDMODE, HANSVGA640HI, NULL);
+if (<a href="out.html#hgraphresult">hgraphresult</a>(true) &lt; <a href="out.html#ERROR">NOERROR</a>) ......
+......
+changehan(STDMOE, HANVGA, NULL);</pre>
+<p>위의 예는, 프로그램을 보통 때에는 16색의 HANVGA 모드에서 실행시키다가 특별한 경우에는, 이를테면 256색 그림을 보일 필요가 있을 때에는, HANSVGA640HI 모드로 전환해서 필요한 작업을 수행하고 다시 HANVGA 모드로 되돌아가도록 한다.</p>
+<p>만약 그래픽 모드 변경 전후에 속성이 그대로 유지되도록 하고 싶으면, defwin에 내정 출력창을 가리키는 DEFWIN을 지정하면 된다.</p>
+<pre class="code">changehan(HIRESSTDMODE, HANSVGA640HI, <a href="win.html#DEFWIN">DEFWIN</a>);</pre>
+<p>-다음은 마우스 이벤트 큐를 사용할 경우의 그래픽 모드 전환 예이다.</p>
+<pre class="code"><a href="mouse.html#meq_close">meq_close</a>();
+changehan(HIRESSTDMODE, HANSVGA640HI, <a href="win.html#DEFWIN">DEFWIN</a>);
+if (<a href="out.html#hgraphresult">hgraphresult</a>(true) &lt; <a href="out.html#ERROR">NOERROR</a>) ......
+<a href="mouse.html#meq_init">meq_init</a>(......);</pre>
+</div>
+</section>
+<section class="entry" id="closehan">
+<h3>closehan</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>한글 라이브를 종료시킨다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void closehan(void);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">haninit.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>한글 라이브를 종료(close)시키고 한글 라이브를 초기화하기 직전의 비디오 모드로 되돌아간다. 예를 들어 한글 라이브를 초기화하기 직전의 비디오 모드가 텍스트 모드였다면, 한글 라이브를 종료시킨 후 그 텍스트 모드로 되돌아간다.</p>
+<p>만약 한글 라이브가 초기화되어 있지 않았다면, closehan은 아무 일도 하지 않는다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#changehan">changehan</a>, <a href="dev.html#inithan">inithan</a>, <a href="out.html#inithanlib">inithanlib</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel"><a href="dev.html#hookclosehan">_hookclosehan</a>, <a href="out.html#isgraphmode">_isgraphmode</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<pre class="code">closehan();</pre>
+<p>한글 라이브를 종료시키고 텍스트 모드(정확히는 한글 라이브를 초기화하기 직전의 비디오 모드)로 되돌린다.</p>
+</div>
+<div class="sec port">
+<h4>DJGPP 판</h4>
+<p>한글 라이브는 초기화될 때 atexit 함수로 closehan을 등록한다. 따라서 프로그램이 main 함수에서 복귀하거나 exit 함수로 끝나면 closehan이 자동으로 호출된다. 그러나 abort 함수로 끝나거나 처리되지 않은 예외(예컨대 널 포인터 참조로 생기는 SIGSEGV)로 중단되면 호출되지 않으므로 그래픽 모드인 채로 도스로 돌아간다. 이 때에는 도스 명령 MODE CO80 등으로 텍스트 모드를 되찾는다.</p>
+</div>
+</section>
+<section class="entry" id="inithan">
+<h3>inithan</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>한글 라이브를 초기화한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void inithan(initmode_t initmode, int hanmode,
+             <a href="font.html#font_t">hanfont_t</a> hanfont, <a href="font.html#font_t">engfont_t</a> engfont);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">haninit.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>한글 라이브를 초기화한다. 초기화에 필요한 인자는 다음 네 가지이다. 이들 네 인자는 각각 매개 변수 initmode, hanmode, hanfont, engfont에 대응한다.</p>
+<div class="lines">① 초기화 방식:    한글 라이브를 초기화시키는 방식
+② 그래픽 모드:    한글 라이브의 출력 결과가 표시될 비디오 모드
+③ 한글 표준 글꼴: 한글 출력에 사용될 글꼴(font)
+④ 영문 표준 글꼴: ASCII 문자 출력에 사용될 글꼴</div>
+<p>각 매개 변수를 지정하는 방법은 <a href="out.html#inithanlib">inithanlib</a> 함수와 완전히 동일하므로 해당 설명을 참조한다.</p>
+<p>inithan이 inithanlib과 다른 유일한 차이점은 저수준 장치 구동 함수(이하 저수준 함수)들을 자동으로 링크시키고 선택해 주지 않는다는 것뿐이다. 저수준 함수들은 사용자가 손수 링크시키고 선택해 주어야 하며, 그 작업은 각각 LINK_... 함수와 SELECT_... 함수를 써서 행한다.</p>
+<p>inithan 함수의 호출 시점은 장치 연결기 LINK_... 함수에 의해 저수준 함수들이 모두 링크된 다음이어야 한다. 만약 그 전에 호출하면 경우에 따라 실행시 오류를 발생시킬 수 있다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#changehan">changehan</a>, <a href="dev.html#closehan">closehan</a>, <a href="out.html#hgraphresult">hgraphresult</a>(출력), <a href="out.html#inithanlib">inithanlib</a>(출력), LINK_..., register...font(글꼴), SELECT_...</p>
+</div>
+<div class="sec">
+<h4>관련 변수</h4>
+<p class="rel"><a href="out.html#allowmodesetting">_allowmodesetting</a>(출력), <a href="out.html#hanmode">_hanmode</a>(출력), <a href="out.html#isgraphmode">_isgraphmode</a>(출력), <a href="out.html#isstdmode">_isstdmode</a>(출력), <a href="out.html#page">_page</a>(출력)</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">DEF...FONT(글꼴), FNT...(글꼴), FSG...(글꼴)</p>
+</div>
+<div class="sec">
+<h4>관련 자료형</h4>
+<p class="rel">...font_t(글꼴)</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>inithan 함수는 <a href="out.html#inithanlib">inithanlib</a> 함수와 달리 저수준 함수들을 자동으로 링크시켜 주지 않는다. 그럼으로써 사용자가 저수준 함수들을 선택적으로 링크시킬 수 있도록 한다. 실제로 사용자가 꼭 필요한 저수준 함수들만 선택적으로 링크시키면, <a href="out.html#inithanlib">inithanlib</a> 함수를 쓸 때보다 적게는 수 K바이트에서 많게는 십 수 K바이트까지 실행 파일의 크기를 줄일 수 있다.</p>
+<p>반면에 <a href="out.html#inithanlib">inithanlib</a> 함수를 쓰면 사용된 그래픽 모드에 관련된 모든 저수준 함수들이 링크되므로 구조적으로 실행 파일이 커질 수밖에 없다. 예를 들어 16색을 쓸 수 있는 HANVGA 모드를 <a href="out.html#inithanlib">inithanlib</a> 함수로 초기화했다면 EGA_...라는 16색용 저수준 함수가 모조리 실행 파일에 달라붙어 버린다. 그래서 사용자가 선택적으로 저수준 함수들을 링크시키고자 할 때에는 <a href="out.html#inithanlib">inithanlib</a> 함수를 쓰면 안 되고, inithan 함수를 써야 한다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>다음은 hellohan.c를 사용자 선택적 링크 기법으로 사용하여 수정한 예제이다. 예제에서 userinithan이 간이 초기화 함수인 inithanlib을 대치하고 있다.</p>
+<pre class="code">#include "hanlib.h"</pre>
+<p>void userinithan(void)</p>
+<pre class="code">{
+    LINK_EGA_hputfont8x16();
+    LINK_EGA_hputfont16x16();
+
+    inithan(FIXRESMODE, HANDETECT, HAN212GD1, ENGMD3);
+
+    <a href="dev.html#SELECT">SELECT_hputfont8x16</a>(AUTOSELECT);
+    <a href="dev.html#SELECT">SELECT_hputfont16x16</a>(AUTOSELECT);
+}</pre>
+<p>void main(void)</p>
+<pre class="code">{
+    userinithan();
+
+    <a href="out.html#hgoto">hgotoxy</a>(<a href="out.html#hgetmax">hgetmaxx</a>() / 2 - 10, <a href="out.html#hgetmax">hgetmaxy</a>() / 2);
+    <a href="out.html#hputs">hputs</a>("자, 한글의 세계로...");
+
+    <a href="in.html#pause">pause</a>();
+}</pre>
+</div>
+</section>
+<section class="entry" id="LINK">
+<h3>LINK_...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>저수준 장치 구동 함수들을 사용자 선택적으로 링크시킨다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void LINK_..._hbackscroll(void);
+void LINK_..._hclrscr(void);
+void LINK_..._hgetimage(void);
+void LINK_..._hgetpixel(void);
+void LINK_..._hhline(void);
+void LINK_..._hloadregs(void);
+void LINK_..._hputfont12x24(void);
+void LINK_..._hputfont16nx16m(void);
+void LINK_..._hputfont16x16(void);
+void LINK_..._hputfont24x24(void);
+void LINK_..._hputfont8nx16m(void);
+void LINK_..._hputfont8x16(void);
+void LINK_..._hputimage(void);
+void LINK_..._hputORfont12x24(void);
+void LINK_..._hputORfont16nx16m(void);
+void LINK_..._hputORfont16x16(void);
+void LINK_..._hputORfont24x24(void);
+void LINK_..._hputORfont8nx16m(void);
+void LINK_..._hputORfont8x16(void);
+void LINK_..._hputpixel(void);
+void LINK_..._hputsprite(void);
+void LINK_..._hsaveregs(void);
+void LINK_..._hscroll(void);
+void LINK_..._hvline(void);
+
+void LINK_EGA_all(void);
+void LINK_V32_all(void);
+void LINK_E1K_all(void);
+void LINK_VGA_all(void);
+void LINK_HIC_all(void);
+void LINK_TRC_all(void);
+void LINK_XTR_all(void);
+
+void LINK_SVGA_all(void);
+void LINK_HICOL_all(void);
+void LINK_TRUECOL_all(void);
+void LINK_XTRUECOL_all(void);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanlink.h, haninit.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>저수준 장치 구동 함수들을 링크시킨다. 이 함수들은 사용자가 선택적으로 저수준 장치 구동 함수(이하 저수준 함수)들을 링크시키고자 할 때 쓰이며, 사용자 선택적 링크 개념에 따라 장치 연결기(device linker)라고 부른다.</p>
+<p>모든 저수준 함수마다 장치 연결기가 개별적으로 마련되어 있으며, 그 함수명은 다음과 같이 해당 저수준 함수명에 LINK_...라는 접두어를 붙인 형식을 따른다.</p>
+<pre class="code">LINK_저수준함수명();</pre>
+<p>저수준 함수의 명칭은 다시 장치 종류와 관련된 접두어와 기능에 따른 명칭으로 이루어진다. 여기서 기능에 따른 명칭은 선택자(switch)의 명칭과 일치한다.</p>
+<p>장치 종류를 나타내는 저수준 함수의 접두어는 색상수와 메모리 구조에 따라 구별된다. 각 그래픽 모드에 따른 접두어를 나열하면 다음과 같다.</p>
+<div class="lines">① 표준 VGA 모드</div>
+<div class="lines">∘  HANDETECT:     LINK_EGA_...
+∘  HANEGA:        LINK_EGA_...
+∘  HANVGA:        LINK_EGA_...
+∘  HANVGA320HI:   LINK_V32_...
+∘  HANVGA640X400: LINK_EGA_...</div>
+<div class="lines">② 고해상도 슈퍼 VGA 모드</div>
+<div class="lines">∘  HANSVGA640X400HI: LINK_VGA_...
+∘  HANSVGA640HI:     LINK_VGA_...
+∘  HANSVGA800LO:     LINK_EGA_...
+∘  HANSVGA800HI:     LINK_VGA_...
+∘  HANSVGA1024LO:    LINK_E1K_...
+∘  HANSVGA1024HI:    LINK_VGA_...
+∘  HANSVGA1280LO:    LINK_E1K_...
+∘  HANSVGA1280HI:    LINK_VGA_...</div>
+<div class="lines">③ Hi-Color 슈퍼 VGA 모드</div>
+<div class="lines">∘  HANHICOL640LO:  LINK_HIC_...
+∘  HANHICOL640HI:  LINK_HIC_...
+∘  HANHICOL800LO:  LINK_HIC_...
+∘  HANHICOL800HI:  LINK_HIC_...
+∘  HANHICOL1024LO: LINK_HIC_...
+∘  HANHICOL1024HI: LINK_HIC_...
+∘  HANHICOL1280LO: LINK_HIC_...
+∘  HANHICOL1280HI: LINK_HIC_...</div>
+<div class="lines">④ True-Color 슈퍼 VGA 모드</div>
+<div class="lines">∘  HANTRUE...LO: LINK_TRC_...  (24BPP)
+∘  HANTRUE...HI: LINK_XTR_...  (32BPP)</div>
+<p>LINK_... 함수와 관련된 고수준 함수와의 관계는 다음의 표와 같다.</p>
+<table class="box"><tr><td>LINK_... 함수</td><td>관 련  고 수 준  함 수</td></tr><tr><td>...<a href="dev.html#LINK">_hbackscroll</a><br>...<a href="dev.html#LINK">_hclrscr</a><br>...<a href="dev.html#LINK">_hgetimage</a><br>...<a href="dev.html#LINK">_hgetpixel</a><br>...<a href="dev.html#LINK">_hhline</a><br>...<a href="dev.html#LINK">_hloadregs</a><br>...<a href="dev.html#LINK">_hputfont12x24</a><br>...<a href="dev.html#LINK">_hputfont16nx16m</a><br>...<a href="dev.html#LINK">_hputfont16x16</a><br>...<a href="dev.html#LINK">_hputfont24x24</a><br>...<a href="dev.html#LINK">_hputfont8nx16m</a><br>...<a href="dev.html#LINK">_hputfont8x16</a><br>...<a href="dev.html#LINK">_hputimage</a><br>...<a href="dev.html#LINK">_hputORfont12x24</a><br>...<a href="dev.html#LINK">_hputORfont16nx16m</a><br>...<a href="dev.html#LINK">_hputORfont16x16</a><br>...<a href="dev.html#LINK">_hputORfont24x24</a><br>...<a href="dev.html#LINK">_hputORfont8nx16m</a><br>...<a href="dev.html#LINK">_hputORfont8x16</a><br>...<a href="dev.html#LINK">_hputpixel</a><br>...<a href="dev.html#LINK">_hputsprite</a><br>...<a href="dev.html#LINK">_hsaveregs</a><br>...<a href="dev.html#LINK">_hscroll</a><br>...<a href="dev.html#LINK">_hvline</a></td><td><a href="out.html#hbackscroll">hbackscroll</a>...<br><a href="out.html#hclrscr">hclrscr</a>..., <a href="out.html#hsolidbar">hsolidbar</a>...<br><a href="out.html#hscroll">hscroll</a>..., <a href="out.html#hbackscroll">hbackscroll</a>...<br><a href="out.html#hgetimage">hgetimage</a>, <a href="out.html#hgettext">hgettext</a>, 마우스 사용 시<br><a href="out.html#hgetpixel">hgetpixel</a><br><a href="out.html#hhline">hhline</a><br>마우스 사용할 때<br>모든 문자 입출력(OVERWRITE24 방식)<br>모든 문자 입출력(OVERWRITE_ENLARGE 방식)<br>모든 문자 입출력(OVERWRITE 방식)<br>모든 문자 입출력(OVERWRITE24 방식)<br>모든 문자 입출력(OVERWRITE_ENLARGE 방식)<br>모든 문자 입출력(OVERWRITE 방식)<br><a href="out.html#hputimage">hputimage</a>, <a href="out.html#hputtext">hputtext</a>, 마우스 사용할 때<br>모든 문자 입출력(OVERLAP24 방식)<br>모든 문자 입출력(OVERLAP_ENLARGE 방식)<br>모든 문자 입출력(OVERLAP 방식)<br>모든 문자 입출력(OVERLAP24 방식)<br>모든 문자 입출력(OVERLAP_ENLARGE 방식)<br>모든 문자 입출력(OVERLAP 방식)<br><a href="out.html#hputpixel">hputpixel</a><br><a href="out.html#hputsprite">hputsprite</a>, 마우스 사용 시<br>마우스 사용 시<br><a href="out.html#hscroll">hscroll</a>..., <a href="out.html#hallowautoscroll">hallowautoscroll</a><br><a href="out.html#hvline">hvline</a></td></tr></table>
+<hr>
+<p>장치 연결기 중에서 특별히 LINK_..._all 함수는 ...으로 지정된 장치 종류에 관계된 모든 저수준 함수들을 링크시켜 준다. 예를 들어 LINK_EGA_all 함수는 16색 모드에 관련된 모든 저수준 함수들을 링크시킨다. 이 함수는 <a href="out.html#inithanlib">inithanlib</a> 함수가 내부적으로 호출하는 함수이기도 하며, 사용자 선택적이지 못하므로 사용에 신중을 기한다.</p>
+<hr>
+<p>저수준 함수의 링크와 별개로 슈퍼 VGA 모드를 쓰려면 관련된 슈퍼 VGA 루틴을 추가로 더 링크시켜 주어야 한다.</p>
+<div class="lines">∘  16·256색 모드:  LINK_SVGA_all();
+∘  32K·64K색 모드: LINK_HICOL_all();
+∘  16M색 모드:     LINK_TRUECOL_all();  (24BPP)
+                   LINK_XTRUECOL_all(); (32BPP)</div>
+<p>슈퍼 VGA 루틴은 사용자가 링크만 시켜 주면 된다.</p>
+<hr>
+<p>모든 LINK_... 함수의 호출 시점은 inithan으로 한글 라이브와 그래픽 모드를 초기화하기 이전이어야 한다. 만약 그 후에 호출하면 경우에 따라 실행시 오류를 발생시킬 수 있다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#inithan">inithan</a>, SELECT_...</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>사용자 선택적 링크를 할 때 어떤 고수준 함수가 내부적으로 호출하는 저수준 함수를 사용자가 링크시켜 주지 않으면, 컴파일은 되지만, 프로그램을 실행시켰을 때 "Fatal error: Device not linked!"라는 치명적인 오류가 발생한다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>프로그램이 HANVGA640X400 모드에서 동작하고 텍스트 모드 모방(emulation) 수준의 화면 조작만 한다고 가정하자. 그러면 HANVGA640X400은 16색 모드이므로 링크시켜야 할 저수준 함수들의 접두어는 EGA_...이다. 그리고 텍스트 모드 모방에 필요한 저수준 함수들은 문자 출력, 화면 소거, 화면 스크롤 함수들이다. 종합하면, 링크시켜야 할 저수준 함수들은 다음과 같다.</p>
+<pre class="code">EGA_hputfont8x16, EGA_hputfont16x16
+EGA_hclrscr, EGA_hscroll</pre>
+<p>위의 함수들을 링크시키기 위해서는 다음과 같이 장치 연결기 함수들을 호출하면 된다. 호출 순서는 아무래도 상관없다.</p>
+<pre class="code">LINK_EGA_hputfont8x16();
+LINK_EGA_hputfont16x16();
+LINK_EGA_hclrscr();
+LINK_EGA_hscroll();</pre>
+<p>한 가지 예를 더 들어서, HANVGA 모드에서 풀다운 메뉴를 쓰는 프로그램을 사용한다고 하자. 그러면 일단 HANVGA는 16색 모드이므로 관련 접두어는 EGA_...이다. 그리고 풀다운 메뉴에 필요한 저수준 함수들로는 텍스트 모드 모방에 필요한 것 외에 화면 저장 복구 함수와 수직 수평선 함수가 더 필요할 것이다. 종합해서 아래와 같은 함수들을 링크시켜 주면 되겠다.</p>
+<pre class="code">LINK_EGA_hputfont8x16();
+LINK_EGA_hputfont16x16();
+LINK_EGA_hclrscr();
+LINK_EGA_hscroll();  ←  스크롤할 일 없으면 생략
+LINK_EGA_hgetimage();
+LINK_EGA_hputimgae();
+LINK_EGA_hhline();
+LINK_EGA_hvline();</pre>
+<p>풀다운 메뉴에서 마우스를 쓴다면, 위에다 추가로 마우스 커서를 표시하는 데 쓰이는 저수준 함수들을 더 링크시켜 주어야 한다.</p>
+<pre class="code">LINK_EGA_hgetimage();
+LINK_EGA_hputimgae();
+LINK_EGA_hputsprite();
+LINK_EGA_hsaveregs();
+LINK_EGA_hloadregs();</pre>
+<p>800× 600× 256 해상도의 HANSVGA800HI로 초기화하려면 다음과 같이 한다.</p>
+<pre class="code">LINK_VGA_h...();  ←  필요한 저수준 함수들만 선택적으로 링크
+LINK_SVGA_all();  ←  슈퍼 VGA 루틴을 모두 링크
+<a href="dev.html#inithan">inithan</a>(HIRESSTDMODE, HANSVGA800HI, <a href="font.html#DEF_FONT">DEFHANFONT</a>, <a href="font.html#DEF_FONT">DEFENGFONT</a>);
+SELECT_h...(AUTOSELECT);  ←  저수준 함수들의 선택</pre>
+</div>
+<div class="sec port">
+<h4>DJGPP 판</h4>
+<p>DJGPP 판도 장치 연결기와 장치 선택기의 인터페이스를 원래대로 유지한다. CGA, HGC, X 모드의 장치 연결기(LINK_CGA_..., LINK_HGC_..., LINK_XMD_...)는 옛 소스가 컴파일되도록 이름만 남아 있으며 아무 일도 하지 않는다. BGI 구동기를 링크시키는 LINK_..._BGIdriver 함수들은 없다. 슈퍼 VGA 루틴은 VESA BIOS를 쓰는 한 가지뿐이므로 LINK_SVGA_all 등은 실제로 아무 일도 하지 않지만, 원래대로 호출해 두어도 무방하다.</p>
+</div>
+</section>
+<section class="entry" id="SELECT">
+<h3>SELECT_...</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>설정되어 있는 그래픽 모드에 따라 링크된 저수준 함수들을 선택한다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">실제 함수
+void SELECT_hbackscroll(int mode);
+void SELECT_hclrscr(int mode);
+void SELECT_hgetimage(int mode);
+void SELECT_hgetpixel(int mode);
+void SELECT_hhline(int mode);
+void SELECT_hloadregs(int mode);
+void SELECT_hputfont12x24(int mode);
+void SELECT_hputfont16nx16m(int mode);
+void SELECT_hputfont16x16(int mode);
+void SELECT_hputfont24x24(int mode);
+void SELECT_hputfont8nx16m(int mode);
+void SELECT_hputfont8x16(int mode);
+void SELECT_hputimage(int mode);
+void SELECT_hputORfont12x24(int mode);
+void SELECT_hputORfont16nx16m(int mode);
+void SELECT_hputORfont16x16(int mode);
+void SELECT_hputORfont24x24(int mode);
+void SELECT_hputORfont8nx16m(int mode);
+void SELECT_hputORfont8x16(int mode);
+void SELECT_hputpixel(int mode);
+void SELECT_hputsprite(int mode);
+void SELECT_hsaveregs(int mode);
+void SELECT_hscroll(int mode);
+void SELECT_hvline(int mode);
+
+void SELECT_all(int mode);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">hanselct.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>링크되어 있는 저수준 장치 구동 함수들을 설정되어 있는 그래픽 모드에 따라 선택한다. 이 함수들은 사용자 선택적 링크를 할 때 쓰이며 장치 선택기(device selector)라고 부른다.</p>
+<p>장치 연결기는 모든 저수준 장치 구동 함수(이하 저수준 함수)의 기능별로 하나씩 마련되어 있으며, 그 함수명은 다음과 같이 해당 기능에 따른 명칭에 SELECT_...라는 접두어를 붙인 형식을 따른다. 여기서 기능에 따른 명칭은 선택자(switch)의 명칭과 일치한다.</p>
+<pre class="code">SELECT_선택자명(mode);</pre>
+<p>매개 변수 mode는 선택할 장치를 지정한다. mode에 지정할 수 있는 값은 다음 표와 같은 매크로로 정의되어 있는데, 통상적으로는 AUTOSELECT를 지정하면 된다.</p>
+<pre class="grid"><i>┌</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┬</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>─</i><i>┐</i>
+</pre>
+<table class="box"><tr><td>매크로</td><td>선 택 되 는  장 치</td></tr><tr><td>AUTOSELECT</td><td>설정되어 있는 그래픽 모드에 따라 자동 선택</td></tr><tr><td>EGAMODE</td><td>뱅크 전환 없는 16색 장치를 선택</td></tr><tr><td>V32MODE</td><td>뱅크 전환 없는 256색 장치를 선택</td></tr><tr><td>E1KMODE</td><td>뱅크 전환 있는 16색 장치를 선택</td></tr><tr><td>VGAMODE</td><td>뱅크 전환 있는 256색 장치를 선택</td></tr><tr><td>HICMODE</td><td>32K·64K색 장치를 선택</td></tr><tr><td>TRCMODE</td><td>16M색(24BPP) 장치를 선택</td></tr><tr><td>XTRMODE</td><td>16M색(32BPP) 장치를 선택</td></tr></table>
+<p>장치 선택기 중에서 특별히 SELECT_all 함수는 링크되어 있는 모든 저수준 함수들을 설정되어 있는 그래픽 모드에 맞게 선택해 준다. 이 함수는 <a href="out.html#inithanlib">inithanlib</a> 함수가 내부적으로 호출하는 함수이기도 하며, 사용자 선택적이지 못하므로 사용에 신중을 기한다.</p>
+<p>매개 변수 mode에 AUTOSELECT를 지정했을 경우에 SELECT_... 함수의 호출 시점은 inithan으로 한글 라이브와 그래픽 모드를 초기화한 이후이어야 한다. 안 그러면 그래픽 모드가 설정되어 있지 않으므로 저수준 함수들이 제대로 선택되지 않는다. AUTOSELECT가 아니라면 LINK_... 함수를 호출한 이후에 호출해야 한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#inithan">inithan</a>, LINK_...</p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">AUTOSELECT</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>사용자 선택적 링크를 할 때 어떤 고수준 함수가 내부적으로 호출하는 저수준 함수를 설정된 그래픽 모드에 따라 사용자가 SELECT_... 함수로 선택해 주지 않으면, 컴파일은 되지만, 프로그램을 실행시켰을 때 "Fatal error: Switch not selected!"라는 오류가 발생한다.</p>
+<p>슈퍼 VGA 관련 루틴을 링크해 주는 함수에 대응하</p>
+<p>는 SELECT_... 함수는, 존재는 하지만, 사용자가 직접 호출할 수는 없다. 그것은 초기화 루틴에서 내부적으로 호출하기 때문이다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>텍스트 모드 모방 프로그램의 경우 다음과 같이 한다. 이 때 관련 저수준 함수가 LINK_... 함수로 링크되어 있어야 한다.</p>
+<pre class="code">SELECT_hputfont8x16(AUTOSELECT);
+SELECT_hputfont16x16(AUTOSELECT);
+SELECT_hclrscr(AUTOSELECT);
+SELECT_hscroll(AUTOSELECT);</pre>
+<p>풀다운 메뉴를 쓰는 프로그램이라면 다음과 같이 한다. 물론 관련 저수준 함수가 LINK_... 함수로 링크되어 있어야 한다.</p>
+<pre class="code">SELECT_hputfont8x16(AUTOSELECT);
+SELECT_hputfont16x16(AUTOSELECT);
+SELECT_hclrscr(AUTOSELECT);
+SELECT_hscroll(AUTOSELECT);  ←  스크롤할 일 없으면 생략
+SELECT_hgetimage(AUTOSELECT);
+SELECT_hputimgae(AUTOSELECT);
+SELECT_hhline(AUTOSELECT);
+SELECT_hvline(AUTOSELECT);</pre>
+</div>
+</section>
+<h2 id="ch제2장">제2장 외부 변수</h2>
+<section class="entry" id="hookclosehan">
+<h3>_hookclosehan</h3>
+<div class="sec">
+<h4>기능</h4>
+<p>한글 라이브의 종료 전후 시점을 가로챈다.</p>
+</div>
+<div class="sec">
+<h4>문법</h4>
+<pre class="syntax">외부 변수(함수 포인터 변수)
+extern void (*_hookclosehan)(int when);</pre>
+</div>
+<div class="sec">
+<h4>헤더</h4>
+<p class="hdr">haninit.h</p>
+</div>
+<div class="sec">
+<h4>해설</h4>
+<p>한글 라이브의 종료 전후 시점을 가로챈다. 한글 라이브를 종료시켜 주는 <a href="dev.html#closehan">closehan</a> 함수는 종료 작업 직전과 직후에 _hookclosehan이 NULL이 아니면 _hookclosehan이 가리키는 함수를 호출한다.</p>
+<p>한글 라이브는 사용자가 <a href="dev.html#closehan">closehan</a> 함수를 직접 호출하지 않아도 프로그램이 종료될 때 함께 자동 종료된다. 예를 들어 main 함수에서 return문에 의해 종료하거나 exit 함수로 종료하거나 할 때, closehan은 atexit 함수로 등록된 종료 루틴에 의해 자동적으로 호출된다. 이와 같이 한글 라이브가 자동 종료될 때를 가로채는 데 _hookclosehan을 쓴다. _hookclosehan이 가리키는 함수가 hookclosehan이라고 가정했을 때, 매개 변수 when은 호출 시점을 알려 준다. when의 값이 CLOSEHAN_BEFORE이면 종료 작업 직전을 뜻하고, CLOSEHAN_AFTER이면 종료 작업 직후를 뜻한다.</p>
+<p>CLOSEHAN_BEFORE일 때에는 아직 그래픽 모드 상태이고, CLOSEHAN_AFTER일 때에는 텍스트 모드 상태(정확히는 한글 라이브를 초기화하기 직전의 비디오 모드)임을 참고한다.</p>
+</div>
+<div class="sec">
+<h4>관련 함수</h4>
+<p class="rel"><a href="dev.html#closehan">closehan</a></p>
+</div>
+<div class="sec">
+<h4>관련 상수</h4>
+<p class="rel">CLOSEHAN_BEFORE, CLOSEHAN_AFTER</p>
+</div>
+<div class="sec">
+<h4>주의</h4>
+<p>사용자가 <a href="dev.html#closehan">closehan</a> 함수를 직접 호출한다면 이 가로채기 기능은 사실상 불필요하다. <a href="dev.html#closehan">closehan</a> 함수 전후에 필요한 코드를 기술해 주면 그만이기 때문이다. 이 기능은 프로그램이 종료되는 곳이 여러 군데라서 자동 종료시키는 게 편리할 경우에 종료 전후 시점을 가로채는 데 쓰는 것이 좋다.</p>
+</div>
+<div class="sec">
+<h4>사용 예</h4>
+<p>char <a href="in.html#tpadinfo_t">buffer</a>[80 * 25 * 2];</p>
+<p>void main(void)</p>
+<pre class="code">{
+    gettext(1, 1, 80, 25, <a href="in.html#tpadinfo_t">buffer</a>);  ←  텍스트 화면의 대피
+
+    <a href="out.html#inithanlib">inithanlib</a>(......);
+    _hookclosehan = hookclosehan;  ←  가로채기 함수의 설치
+
+    ......
+}  ←  이 곳에서 한글 라이브는 자동 종료된다.</pre>
+<p>위와 같이 <a href="dev.html#inithan">inithan</a> 또는 inithanlib으로 그래픽 모드를 초기화하기 전에 텍스트 화면을 대피시켰다고 했을 때, 다음과 같이 종료 가로채기 루틴 hookclosehan을 작성해 주면 프로그램이 종료될 때 텍스트 화면이 다시 복구된다. 텍스트 모드를 복구해 주는 것이므로 CLOSEHAN_AFTER를 이용했음에 유의한다.</p>
+<p>void hookclosehan(int when)  ←  자동 종료 전후에 호출됨</p>
+<pre class="code">{
+    if (when != CLOSEHAN_AFTER) return;
+
+    puttext(1, 1, 80, 25, <a href="in.html#tpadinfo_t">buffer</a>);  ←  텍스트 화면의 복구
+}</pre>
+</div>
+</section>
+</main>
+</div>
+<script src="search.js"></script>
+<script src="doc.js"></script>
+</body>
+</html>
