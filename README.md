@@ -1,4 +1,4 @@
-# Hangul Library Pro 3.0 for DJGPP
+# Hanla Pro 3.0 for DJGPP
 
 **Hanla Pro 3.0** (한라프로 3.0, "Hangul Library Pro") is a Korean (Hangul)
 graphics library for DOS written by Inkeon Lim and published by Ganamsa in
